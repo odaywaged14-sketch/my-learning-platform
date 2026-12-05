@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unit Four - Web Design and Media</title>
+<title>Unit 4 - Web and Media Design</title>
 
 <style>
 * {
@@ -16,34 +16,36 @@ body {
   color: #252D3A;
   font-family: Georgia, serif;
   margin: 0;
-  padding: 20px;
   text-align: center;
 }
 
 header {
-  background: #1B2A41;
+  background-color: #1B2A41;
   color: white;
-  padding: 25px 15px;
-  border-radius: 12px;
-  margin-bottom: 25px;
+  padding: 25px 12px;
 }
 
-h1 {
+header h1 {
   margin: 5px;
   font-size: 30px;
 }
 
 header p {
-  color: #E8DFD2;
+  margin-bottom: 5px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
 }
 
 .lesson {
   background: white;
-  max-width: 750px;
-  margin: 18px auto;
-  padding: 22px;
   border-radius: 12px;
-  box-shadow: 0 3px 10px #00000012;
+  padding: 20px;
+  margin: 22px 0;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.10);
   text-align: left;
 }
 
@@ -52,65 +54,64 @@ header p {
   font-size: 21px;
 }
 
-button {
-  background: #1B2A41;
+.lesson p {
+  line-height: 1.6;
+}
+
+button, .youtube {
+  background-color: #1B2A41;
   color: white;
   border: none;
-  padding: 11px 17px;
+  padding: 12px 20px;
   border-radius: 7px;
-  margin: 7px 5px 0 0;
-  font-family: Georgia, serif;
-  font-size: 14px;
   cursor: pointer;
+  font-family: Georgia;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-block;
+  margin: 7px 3px;
 }
 
-button:hover {
-  background: #344966;
+button:hover, .youtube:hover {
+  opacity: 0.9;
 }
 
-.quiz-box {
+.quiz {
   display: none;
-  background: white;
-  max-width: 750px;
-  margin: 20px auto;
-  padding: 22px;
-  border-radius: 12px;
-  text-align: left;
+  margin-top: 18px;
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
 }
 
 .question {
-  border-bottom: 1px solid #ddd;
-  padding: 12px 0;
+  background: #F5F0E8;
+  padding: 14px;
+  margin: 14px 0;
+  border-radius: 8px;
 }
 
 .question p {
   font-weight: bold;
 }
 
-label {
+.question label {
   display: block;
-  margin: 9px 0;
+  padding: 7px;
   cursor: pointer;
 }
 
-#result {
+.result {
   font-weight: bold;
-  color: #1B2A41;
   font-size: 20px;
   margin-top: 20px;
-}
-
-.correct {
-  color: green;
-}
-
-.wrong {
-  color: #B3261E;
+  color: #1B2A41;
 }
 
 footer {
-  margin-top: 35px;
-  color: #555;
+  background: #1B2A41;
+  color: white;
+  padding: 15px;
+  margin-top: 30px;
 }
 </style>
 </head>
@@ -118,219 +119,240 @@ footer {
 <body>
 
 <header>
-  <h1>Unit Four</h1>
-  <h2>Web Design and Media</h2>
-  <p>Programming & AI - Second Baccalaureate</p>
+  <h1>Unit 4</h1>
+  <h2>Web and Media Design</h2>
+  <p>Programming and Artificial Intelligence</p>
 </header>
+
+<div class="container">
 
 <div id="lessons"></div>
 
-<div class="quiz-box" id="quizBox">
-  <h2 id="quizTitle"></h2>
-  <div id="questions"></div>
-  <button onclick="submitQuiz()">Submit Answers</button>
-  <button onclick="closeQuiz()">Close Quiz</button>
-  <div id="result"></div>
 </div>
 
 <footer>
-  All Rights Reserved
+  Unit 4 - Web and Media Design
 </footer>
 
 <script>
 
 const lessons = [
-  "Types and Characteristics of Media",
-  "Information Design and User Experience for Websites",
-  "Methods for Evaluating Websites",
-  "The Iterative Improvement Process for Websites"
-];
 
-const quizzes = [
+{
+title: "4-1 Types and Characteristics of Media",
+video: "Types and Characteristics of Media",
+questions: [
 
-/* LESSON 1 */
-[
-["What is media?",["A way to communicate information","A type of computer","A programming language","A database"],0],
-["Which is an example of visual media?",["Music","Video","Podcast","Radio"],1],
-["Which media mainly uses sound?",["Images","Text","Audio","Graphics"],2],
-["What does multimedia combine?",["One type of content","Different types of media","Only text","Only images"],1],
-["Which is an example of written media?",["Article","Song","Video","Animation"],0],
-["What is digital media?",["Media stored and shared digitally","Printed newspapers only","Handwritten notes","Paper books only"],0],
-["Which format is commonly used for images?",["MP3","JPG","MP4","WAV"],1],
-["Which format is commonly used for audio?",["PNG","JPG","MP3","HTML"],2],
-["Which format is commonly used for video?",["MP4","TXT","PDF","DOCX"],0],
-["What is animation?",["A moving sequence of images","A still image","A text document","A sound recording"],0],
-["What is a characteristic of good media?",["Poor quality","Clear communication","Unrelated content","Difficult access"],1],
-["Which media is best for showing movement?",["Video","Plain text","Still image","Spreadsheet"],0],
-["What is the purpose of media?",["To communicate information","To damage files","To slow websites","To delete data"],0],
-["Which is an example of interactive media?",["An interactive website","A printed poster","A paper letter","A static photograph"],0],
-["Why is choosing the right media important?",["To improve communication","To make information confusing","To remove content","To reduce understanding"],0]
-],
+["Which medium is mainly based on sound?",["Radio","Newspaper","Poster","Photograph"],0],
+["Which medium combines sound and moving images?",["Radio","Television","Book","Poster"],1],
+["Which medium is usually printed on paper?",["Website","Podcast","Newspaper","Video"],2],
+["What is digital media?",["Media stored and shared electronically","Printed paper only","Handwritten notes","Traditional painting only"],0],
+["Which is an example of visual media?",["Radio","Podcast","Photograph","Audio recording"],2],
+["Which medium can combine text, images, audio and video?",["Website","Radio only","Newspaper only","Printed letter"],0],
+["What is a major advantage of digital media?",["It cannot be updated","Easy sharing and distribution","It needs printing","It cannot include images"],1],
+["What is a limitation of radio?",["It has no sound","It cannot communicate information","It cannot display visual content","It always needs a screen"],2],
+["Which is an example of audio media?",["Podcast","Poster","Photograph","Infographic"],0],
+["Which media type uses moving pictures?",["Text","Video","Printed chart","Newspaper"],1],
+["What does multimedia mean?",["Using one type of media","Using multiple media types together","Using text only","Using sound only"],1],
+["Which medium usually requires an internet connection?",["Printed book","Website","Newspaper","Poster"],1],
+["Which is a characteristic of printed media?",["It is always interactive","It is physically printed","It always contains animation","It requires a browser"],1],
+["Why is choosing the right media important?",["To match the message and audience","To make files larger","To remove information","To prevent communication"],0],
+["Which is an example of interactive digital media?",["A static printed poster","An interactive website","A printed newspaper","A handwritten note"],1]
 
-/* LESSON 2 */
-[
-["What is information design?",["Organizing information clearly","Deleting website content","Writing code only","Changing passwords"],0],
-["What is UX?",["User Experience","Universal XML","User Extension","United Exchange"],0],
-["What is the main goal of good UX?",["Make websites easy to use","Make websites confusing","Add unnecessary steps","Hide information"],0],
-["What is navigation?",["Moving between website pages","Changing screen brightness","Editing images","Saving passwords"],0],
-["What does a website layout describe?",["How elements are arranged","The website password","The internet speed","The file size"],0],
-["Why are headings useful?",["They organize information","They delete text","They slow navigation","They hide content"],0],
-["What is readability?",["How easy text is to read","How fast a computer is","How large a file is","How secure a network is"],0],
-["Which improves readability?",["Clear fonts and spacing","Very small text","Crowded paragraphs","Random colors"],0],
-["What is a hyperlink?",["A clickable link to another resource","A type of image","A sound file","A computer screen"],0],
-["What is a consistent design?",["Using similar styles across pages","Changing every page randomly","Removing navigation","Using unreadable fonts"],0],
-["Why is color contrast important?",["It makes content easier to see","It deletes images","It changes the URL","It removes text"],0],
-["What is a user-friendly website?",["A website that is easy to use","A website with confusing menus","A website without content","A website that never loads"],0],
-["What should a website menu do?",["Help users find pages","Play music automatically","Delete information","Change the browser"],0],
-["Why should information be organized?",["To help users understand it","To make it harder to find","To hide important details","To confuse visitors"],0],
-["What is responsive design intended to support?",["Different screen sizes","Only one screen size","Only printers","Only audio files"],0]
-],
-
-/* LESSON 3 */
-[
-["What is website evaluation?",["Assessing a website's quality","Creating a password","Deleting a website","Installing a browser"],0],
-["What does usability measure?",["How easy a website is to use","The computer's weight","The website's color only","The internet provider"],0],
-["Why is accuracy important?",["To provide correct information","To increase errors","To hide sources","To confuse users"],0],
-["What does accessibility mean?",["Making content usable by different people","Blocking visitors","Removing navigation","Using images only"],0],
-["What is website performance?",["How well and quickly a website works","The number of colors","The keyboard type","The screen size"],0],
-["Which can affect loading speed?",["Large unoptimized files","Clear headings","Simple navigation","Readable text"],0],
-["Why should links be checked?",["To make sure they work","To change the website title","To remove images","To increase font size"],0],
-["What is a broken link?",["A link that does not work","A link to the homepage","A correct menu","A website image"],0],
-["What does credibility mean?",["Being trustworthy","Being colorful","Being animated","Being large"],0],
-["Why should website information be up to date?",["To keep it relevant and accurate","To make it confusing","To remove useful details","To slow the website"],0],
-["What is a website's target audience?",["The people it is designed for","The website's file size","The browser history","The website's password"],0],
-["Which is a useful evaluation method?",["Testing the website","Ignoring user feedback","Removing all links","Changing random colors"],0],
-["Why is user feedback useful?",["It helps identify problems","It prevents improvement","It hides errors","It removes content"],0],
-["What should be checked on mobile devices?",["Layout and usability","Only the desktop wallpaper","Only the keyboard","Only the printer"],0],
-["What is the purpose of website testing?",["To find problems and improve quality","To delete the website","To remove all content","To stop users visiting"],0]
-],
-
-/* LESSON 4 */
-[
-["What is iterative improvement?",["Improving something through repeated cycles","Making one change only","Deleting a website","Avoiding feedback"],0],
-["What is the first step in improvement?",["Identify problems","Ignore users","Delete the content","Publish without testing"],0],
-["Why is user feedback important?",["It helps guide improvements","It prevents changes","It removes website content","It makes errors permanent"],0],
-["What happens after making changes?",["Test the website again","Stop checking","Delete the design","Ignore the results"],0],
-["What is a prototype?",["An early version of a design","A final password","A type of browser","A database error"],0],
-["Why do designers create prototypes?",["To test ideas before final development","To avoid planning","To delete information","To prevent feedback"],0],
-["What is the purpose of testing after changes?",["Check whether improvements work","Make the website slower","Hide errors","Remove navigation"],0],
-["What does iteration mean?",["Repeating a process to improve results","Finishing without review","Removing all features","Changing the website name"],0],
-["Which can be improved using feedback?",["Website navigation","The weather","The computer's weight","The internet cables"],0],
-["What is a design problem?",["Something that makes the website harder to use","A useful feature","A correct link","A readable heading"],0],
-["Why should improvements be evaluated?",["To check their effectiveness","To avoid learning","To remove feedback","To increase confusion"],0],
-["What is the benefit of continuous improvement?",["Better website quality over time","More errors forever","Less usability","No user feedback"],0],
-["Which order makes sense?",["Plan, design, test, improve","Delete, publish, ignore","Test, delete, stop","Publish, ignore, forget"],0],
-["When should a website be improved?",["When testing or feedback identifies a problem","Never","Only before creating it","Only when deleting it"],0],
-["What is the main goal of iterative improvement?",["Create a better website through repeated changes","Avoid testing","Remove user feedback","Make design confusing"],0]
 ]
+},
+
+{
+title: "4-2 Information Design and User Experience for Websites",
+video: "Information Design and User Experience for Websites",
+questions: [
+
+["What does UX stand for?",["User Experience","Universal Exchange","User Extension","United Example"],0],
+["What is the main goal of good information design?",["Confuse users","Present information clearly","Hide important information","Increase unnecessary steps"],1],
+["What is website navigation?",["Moving between website pages","Changing computer hardware","Deleting website content","Printing a website"],0],
+["What makes a website user-friendly?",["Complex navigation","Clear layout","Unorganized content","Difficult instructions"],1],
+["What is the purpose of a website menu?",["To organize navigation links","To delete pages","To play audio only","To change the browser"],0],
+["What is a wireframe?",["A basic layout plan of a webpage","A finished video","A type of browser","A computer network"],0],
+["What does consistency in design mean?",["Using unrelated styles everywhere","Keeping similar design elements throughout","Removing all colors","Changing menus on every page"],1],
+["Why is readability important?",["It makes text easier to understand","It hides information","It increases loading time","It removes navigation"],0],
+["What should a good homepage provide?",["A clear introduction and navigation","Random information","No links","Only advertisements"],0],
+["What is the purpose of white space?",["To improve visual organization","To hide the website","To remove all content","To make text unreadable"],0],
+["What does accessibility mean in web design?",["Making websites usable by different people","Limiting access to one device","Removing all images","Using difficult language"],0],
+["Why should website content be organized?",["To help users find information easily","To confuse visitors","To increase unnecessary scrolling","To remove headings"],0],
+["What is a call to action?",["An instruction encouraging a user to do something","A website error","A background image","A navigation mistake"],0],
+["Why is responsive design important?",["It adapts to different screen sizes","It works only on computers","It removes mobile support","It prevents navigation"],0],
+["What is the purpose of design thinking?",["Understanding users and solving their problems","Ignoring user needs","Adding random features","Avoiding testing"],0]
+
+]
+},
+
+{
+title: "4-3 Methods for Evaluating Websites",
+video: "Methods for Evaluating Websites",
+questions: [
+
+["What is website evaluation?",["Assessing website quality","Creating a computer virus","Deleting website pages","Changing a keyboard"],0],
+["Which factor measures how easy a website is to use?",["Usability","File size","Screen brightness","Storage capacity"],0],
+["Why is website accessibility evaluated?",["To make content usable by different people","To hide information","To reduce navigation","To remove text"],0],
+["What does website performance refer to?",["How efficiently a website works","The website color only","The number of pictures only","The font name"],0],
+["Which factor checks whether information is correct?",["Accuracy","Animation","Background color","Screen size"],0],
+["What does website navigation evaluation check?",["How easily users move through pages","The computer battery","The keyboard layout","The printer speed"],0],
+["Why is loading speed important?",["It affects user experience","It changes the monitor size","It removes content","It changes the website name"],0],
+["What is a broken link?",["A link that does not work correctly","A link with an image","A website title","A working menu"],0],
+["Which is a good way to evaluate a website?",["Testing it with real users","Ignoring errors","Removing all content","Avoiding feedback"],0],
+["What does visual consistency mean?",["Using a consistent visual style","Changing every page randomly","Using unreadable fonts","Removing headings"],0],
+["Why should website content be evaluated?",["To ensure it is useful and relevant","To make it confusing","To remove important details","To increase errors"],0],
+["What is a usability test?",["Observing users performing tasks on a website","Changing a computer screen","Printing a webpage","Creating an email account"],0],
+["Which factor is important for website credibility?",["Reliable information","Broken links","Unclear authorship","Outdated content"],0],
+["What is the purpose of user feedback?",["Identifying problems and improvements","Making the website slower","Removing navigation","Hiding errors"],0],
+["When should a website be evaluated?",["Regularly","Only before creating it","Never","Only after deleting it"],0]
+
+]
+},
+
+{
+title: "4-4 The Iterative Improvement Process for Websites",
+video: "The Iterative Improvement Process for Websites",
+questions: [
+
+["What does iterative improvement mean?",["Repeating a process to improve results","Finishing without testing","Deleting a website","Avoiding feedback"],0],
+["What does PDCA stand for?",["Plan, Do, Check, Act","Prepare, Design, Create, Apply","Plan, Develop, Change, Add","Print, Download, Copy, Access"],0],
+["What happens in the Plan stage?",["Identifying problems and planning changes","Ignoring problems","Publishing without checking","Removing feedback"],0],
+["What happens in the Do stage?",["Implementing the planned changes","Ignoring the plan","Deleting the website","Stopping the project"],0],
+["What happens in the Check stage?",["Evaluating the results","Creating random changes","Ignoring test results","Removing all content"],0],
+["What happens in the Act stage?",["Applying improvements based on results","Ignoring evaluation","Stopping all updates","Removing user feedback"],0],
+["Why is testing important?",["To identify problems","To make errors permanent","To avoid improvement","To remove information"],0],
+["What is user feedback used for?",["Understanding what needs improvement","Deleting the website","Changing the domain name only","Avoiding evaluation"],0],
+["What comes after the Plan stage in PDCA?",["Do","Check","Act","Finish"],0],
+["What comes after the Check stage?",["Act","Plan","Do","Finish"],0],
+["Why is iteration repeated?",["To achieve continuous improvement","To keep the same mistakes","To avoid testing","To stop development"],0],
+["Which is an example of website improvement?",["Making navigation clearer","Adding broken links","Removing useful information","Making text unreadable"],0],
+["What should happen if testing finds a problem?",["Plan and apply a suitable improvement","Ignore the problem","Delete all pages","Stop collecting feedback"],0],
+["What is continuous improvement?",["Ongoing effort to improve quality","A single update only","Avoiding changes","Removing all tests"],0],
+["What is the main benefit of the PDCA cycle?",["Systematic improvement","Random changes","No evaluation","Preventing feedback"],0]
+
+]
+}
 
 ];
-
-let currentQuiz = 0;
 
 function renderLessons() {
-  const container = document.getElementById("lessons");
 
-  lessons.forEach((lesson, index) => {
-    const card = document.createElement("div");
-    card.className = "lesson";
+const container = document.getElementById("lessons");
 
-    const heading = document.createElement("h2");
-    heading.textContent = (index + 1) + ". " + lesson;
+lessons.forEach((lesson,index) => {
 
-    const watch = document.createElement("button");
-    watch.textContent = "Watch on YouTube";
-    watch.onclick = () => watchLesson(lesson);
+let html = `
+<div class="lesson">
+<h2>${lesson.title}</h2>
 
-    const quiz = document.createElement("button");
-    quiz.textContent = "Start Quiz";
-    quiz.onclick = () => startQuiz(index);
+<a class="youtube"
+href="https://www.youtube.com/results?search_query=${encodeURIComponent(lesson.video)}"
+target="_blank">
+Watch Lessons on YouTube
+</a>
 
-    card.appendChild(heading);
-    card.appendChild(watch);
-    card.appendChild(quiz);
+<br>
 
-    container.appendChild(card);
-  });
+<button onclick="toggleQuiz(${index})">
+Start Quiz
+</button>
+
+<div class="quiz" id="quiz${index}">
+<h3>Quiz - ${lesson.title}</h3>
+<p>Choose the correct answer. (15 Questions)</p>
+
+<form id="form${index}">
+`;
+
+lesson.questions.forEach((q,i) => {
+
+html += `
+<div class="question">
+<p>${i+1}. ${q[0]}</p>
+`;
+
+q[1].forEach((option,j) => {
+
+html += `
+<label>
+<input type="radio" name="q${i}" value="${j}">
+${option}
+</label>
+`;
+
+});
+
+html += `</div>`;
+
+});
+
+html += `
+<button type="button" onclick="checkAnswers(${index})">
+Submit Answers
+</button>
+
+<div class="result" id="result${index}"></div>
+
+</form>
+</div>
+</div>
+`;
+
+container.innerHTML += html;
+
+});
+
 }
 
-function watchLesson(topic) {
-  const url = "https://www.youtube.com/results?search_query=" +
-    encodeURIComponent(topic + " web design and media");
-  window.open(url, "_blank");
+function toggleQuiz(index) {
+
+const quiz = document.getElementById("quiz"+index);
+
+quiz.style.display =
+quiz.style.display === "block" ? "none" : "block";
+
 }
 
-function startQuiz(index) {
-  currentQuiz = index;
+function checkAnswers(index) {
 
-  document.getElementById("quizBox").style.display = "block";
-  document.getElementById("quizTitle").textContent =
-    lessons[index] + " - Quiz";
+const lesson = lessons[index];
+const form = document.getElementById("form"+index);
 
-  document.getElementById("result").innerHTML = "";
+let score = 0;
+let unanswered = 0;
 
-  const container = document.getElementById("questions");
-  container.innerHTML = "";
+lesson.questions.forEach((q,i) => {
 
-  quizzes[index].forEach((q, i) => {
-    const div = document.createElement("div");
-    div.className = "question";
+const answer = form.querySelector(
+`input[name="q${i}"]:checked`
+);
 
-    const p = document.createElement("p");
-    p.textContent = (i + 1) + ". " + q[0];
-    div.appendChild(p);
-
-    q[1].forEach((option, j) => {
-      const label = document.createElement("label");
-      const radio = document.createElement("input");
-
-      radio.type = "radio";
-      radio.name = "question" + i;
-      radio.value = j;
-
-      label.appendChild(radio);
-      label.appendChild(document.createTextNode(" " + option));
-      div.appendChild(label);
-    });
-
-    container.appendChild(div);
-  });
-
-  document.getElementById("quizBox").scrollIntoView({
-    behavior: "smooth"
-  });
+if(!answer) {
+unanswered++;
+} else if(Number(answer.value) === q[2]) {
+score++;
 }
 
-function submitQuiz() {
-  const questions = quizzes[currentQuiz];
-  let score = 0;
-  let output = "";
+});
 
-  questions.forEach((q, i) => {
-    const selected = document.querySelector(
-      'input[name="question' + i + '"]:checked'
-    );
+if(unanswered > 0) {
 
-    if (selected && Number(selected.value) === q[2]) {
-      score++;
-      output += '<p class="correct">Question ' + (i + 1) +
-        ': Correct</p>';
-    } else {
-      output += '<p class="wrong">Question ' + (i + 1) +
-        ': Correct answer: ' + q[1][q[2]] + '</p>';
-    }
-  });
+document.getElementById("result"+index).innerHTML =
+"Please answer all questions first.";
 
-  document.getElementById("result").innerHTML =
-    "Your Score: " + score + " / 15" + output;
+return;
+
 }
 
-function closeQuiz() {
-  document.getElementById("quizBox").style.display = "none";
+document.getElementById("result"+index).innerHTML =
+`Your Score: ${score} / 15`;
+
 }
 
 renderLessons();
 
 </script>
+
 </body>
 </html>
