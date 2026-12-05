@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,6 +58,11 @@
       background-color: #354C6B;
     }
 
+    button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
     a {
       color: #1B2A41;
       text-decoration: none;
@@ -67,6 +71,12 @@
     footer {
       color: #555;
       margin-top: 40px;
+    }
+
+    #message {
+      font-size: 14px;
+      margin-top: 15px;
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
@@ -83,13 +93,27 @@
 
     <p>Welcome Back!</p>
 
-    <form>
-      <input type="email" placeholder="Email Address" required>
+    <form id="loginForm">
 
-      <input type="password" placeholder="Password" required>
+      <input
+        type="email"
+        id="email"
+        placeholder="Email Address"
+        required
+      >
 
-      <button type="submit">Login</button>
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        required
+      >
+
+      <button type="submit" id="loginButton">Login</button>
+
     </form>
+
+    <p id="message" role="status"></p>
 
     <p>Don't have an account?</p>
 
@@ -102,6 +126,84 @@
   <footer>
     <p>© 2026 My Learning Platform. All Rights Reserved.</p>
   </footer>
+
+  <script type="module">
+
+    import { initializeApp }
+      from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+    import {
+      getAuth,
+      signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyADnpLtwvv3sKjeTMbInBbx7KgJh9JjlNs",
+      authDomain: "programming-ai-platform.firebaseapp.com",
+      projectId: "programming-ai-platform",
+      storageBucket: "programming-ai-platform.firebasestorage.app",
+      messagingSenderId: "690483595941",
+      appId: "1:690483595941:web:cfdac31fc3cffaa52c9b4c",
+      measurementId: "G-2XGZD9XX0W"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const loginForm = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const loginButton = document.getElementById("loginButton");
+
+    loginForm.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      loginButton.disabled = true;
+      loginButton.textContent = "Logging in...";
+
+      message.style.color = "#1B2A41";
+      message.textContent = "Please wait...";
+
+      try {
+
+        await signInWithEmailAndPassword(auth, email, password);
+
+        message.style.color = "green";
+        message.textContent = "Login successful!";
+
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1200);
+
+      } catch (error) {
+
+        message.style.color = "red";
+
+        const errors = {
+          "auth/invalid-credential": "Incorrect email or password.",
+          "auth/user-not-found": "No account found with this email.",
+          "auth/wrong-password": "Incorrect password.",
+          "auth/invalid-email": "Please enter a valid email address.",
+          "auth/too-many-requests": "Too many attempts. Please try again later.",
+          "auth/network-request-failed": "Network error. Please try again."
+        };
+
+        message.textContent =
+          errors[error.code] || "Login failed. Please try again.";
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Login";
+
+        console.error(error);
+
+      }
+
+    });
+
+  </script>
 
 </body>
 </html>
