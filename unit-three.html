@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Three - Web Applications</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #F5F0E8;
+  color: #252D3A;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+header {
+  background: #1B2A41;
+  color: white;
+  padding: 30px 15px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+header h1 { margin: 0 0 10px; font-size: 30px; }
+header p { margin: 0; color: #E8DFD0; }
+
+.container { max-width: 850px; margin: auto; }
+
+.lesson {
+  background: white;
+  padding: 22px;
+  margin: 18px 0;
+  border-radius: 12px;
+  border: 1px solid #DED5C8;
+  text-align: left;
+}
+
+.lesson h2 { color: #1B2A41; margin-top: 0; }
+.lesson p { line-height: 1.6; }
+
+.actions, .quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.youtube, .submit {
+  background: #1B2A41;
+  color: white;
+}
+
+.quiz-button, .close {
+  background: #D8C5A5;
+  color: #252D3A;
+}
+
+button:hover { opacity: 0.85; }
+
+#quizArea {
+  display: none;
+  background: white;
+  border: 1px solid #DED5C8;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 25px auto;
+  text-align: left;
+}
+
+#quizTitle { color: #1B2A41; }
+
+.question {
+  border-bottom: 1px solid #E5DED3;
+  padding: 15px 0;
+}
+
+.question p {
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.option {
+  display: block;
+  padding: 9px;
+  margin: 6px 0;
+  background: #F5F0E8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option input { margin-right: 8px; }
+
+.correct { color: #176B3A; font-weight: bold; }
+.incorrect { color: #A12B2B; font-weight: bold; }
+
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #F5F0E8;
+  border-radius: 8px;
+  line-height: 1.7;
+}
+
+footer {
+  margin-top: 35px;
+  color: #666;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  body { padding: 12px; }
+  header h1 { font-size: 24px; }
+  .lesson, #quizArea { padding: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Unit Three</h1>
+  <p>Web Applications</p>
+</header>
+
+<div class="container">
+
+  <div class="lesson">
+    <h2>Lesson 1: The Overall Structure of Web Applications</h2>
+    <p>Learn about web applications, their main components and the three-tier model.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('The Overall Structure of Web Applications')">Watch on YouTube</button>
+      <button class="quiz-button" onclick="startQuiz(0)">Start Quiz</button>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 2: Web Application Communication Methods</h2>
+    <p>Learn how different parts of a web application communicate and exchange information.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('Web Application Communication Methods')">Watch on YouTube</button>
+      <button class="quiz-button" onclick="startQuiz(1)">Start Quiz</button>
+    </div>
+  </div>
+
+  <div class="lesson">
+    <h2>Lesson 3: Fundamentals of Frontend Technology</h2>
+    <p>Understand the frontend, backend, databases and the role of each part in a web application.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('Fundamentals of Frontend Technology')">Watch on YouTube</button>
+      <button class="quiz-button" onclick="startQuiz(2)">Start Quiz</button>
+    </div>
+  </div>
+
+  <section id="quizArea">
+    <h2 id="quizTitle"></h2>
+    <p id="questionCount"></p>
+    <div id="questions"></div>
+
+    <div class="quiz-actions">
+      <button class="submit" id="submitButton" onclick="submitQuiz()">Submit Answers</button>
+      <button class="close" onclick="closeQuiz()">Close Quiz</button>
+    </div>
+
+    <div id="result"></div>
+  </section>
+
+</div>
+
+<footer>
+  <p>All Rights Reserved</p>
+</footer>
+
+<script>
+function watchLesson(topic) {
+  const url = "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(topic + " Programming and AI English explanation");
+  window.open(url, "_blank");
+}
+
+const quizzes = [
+
+{
+  title: "Lesson 1: The Overall Structure of Web Applications",
+  questions: [
+    ["What is a web application?", ["An application accessed through a web browser", "A computer keyboard", "A type of printer", "A computer battery"], 0],
+    ["What is a web browser used for?", ["Accessing and displaying web pages and applications", "Storing electricity", "Building computer hardware", "Connecting a keyboard"], 0],
+    ["What is the frontend?", ["The part users interact with", "The database only", "The computer's operating system", "The Internet connection"], 0],
+    ["What is the backend?", ["The server-side part that handles application logic", "The visible page design only", "A computer screen", "A web browser"], 0],
+    ["What is a database?", ["An organized collection of data", "A type of monitor", "A programming keyboard", "A web browser"], 0],
+    ["What does the three-tier model describe?", ["An application structure with three layers", "Three different web browsers", "Three computer screens", "Three Internet connections"], 0],
+    ["Which are the three tiers in a common web application model?", ["Presentation, application, and data", "Keyboard, screen, and mouse", "Internet, electricity, and printer", "Images, colors, and fonts"], 0],
+    ["Which tier is responsible for the user interface?", ["Presentation tier", "Data tier", "Application tier", "Storage device"], 0],
+    ["Which tier handles application logic?", ["Application tier", "Presentation tier", "Data tier", "Display tier"], 0],
+    ["Which tier stores and manages data?", ["Data tier", "Presentation tier", "Application tier", "Browser tier"], 0],
+    ["What is the main role of the frontend?", ["Displaying information and receiving user input", "Storing all database records", "Managing server hardware", "Providing electricity"], 0],
+    ["What is the main role of the backend?", ["Processing requests and application logic", "Showing only page colors", "Displaying the monitor settings", "Replacing the browser"], 0],
+    ["Why do web applications use databases?", ["To store and organize information", "To design buttons", "To display screen brightness", "To connect headphones"], 0],
+    ["Which example is a web application?", ["An online shopping platform", "A paper notebook", "A wall clock", "A wooden desk"], 0],
+    ["Why is separating an application into tiers useful?", ["It helps organize and maintain different parts", "It removes the need for data", "It prevents all communication", "It makes browsers unnecessary"], 0]
+  ]
+},
+
+{
+  title: "Lesson 2: Web Application Communication Methods",
+  questions: [
+    ["What is communication in a web application?", ["Exchanging information between its components", "Changing screen colors", "Printing a document", "Charging a computer"], 0],
+    ["What is a client?", ["A device or application that requests a service", "A database table", "A computer cable", "A type of server memory"], 0],
+    ["What is a server?", ["A system that provides services or resources to clients", "A device used only for printing", "A web page color", "A type of keyboard"], 0],
+    ["What does a web browser commonly send to a server?", ["A request", "A battery", "A monitor", "A keyboard"], 0],
+    ["What does a server commonly send back?", ["A response", "A computer screen", "A physical cable", "A power supply"], 0],
+    ["What does HTTP stand for?", ["Hypertext Transfer Protocol", "High Technology Transfer Program", "Hyper Tool Text Process", "Home Technology Transfer Protocol"], 0],
+    ["What is the purpose of HTTP?", ["Transferring web resources between clients and servers", "Creating computer hardware", "Storing electricity", "Designing keyboards"], 0],
+    ["What does HTTPS add to HTTP?", ["A secure, encrypted connection using TLS", "A larger monitor", "A new keyboard", "A different operating system"], 0],
+    ["What is an API?", ["A way for software components to communicate", "A computer screen", "A database password", "A type of printer"], 0],
+    ["What does an API request do?", ["Asks another service or component for information or an action", "Changes the computer's hardware", "Deletes the web browser", "Turns off the server"], 0],
+    ["What is a URL?", ["The address of a resource on the web", "A type of database", "A computer processor", "A network security device"], 0],
+    ["What is JSON commonly used for?", ["Exchanging structured data", "Charging devices", "Designing computer cases", "Creating network cables"], 0],
+    ["What happens when a user submits a form?", ["The browser can send the entered data to a server", "The monitor stores the data", "The keyboard becomes a server", "The Internet automatically disconnects"], 0],
+    ["Why is secure communication important?", ["To help protect information during transfer", "To make all information public", "To remove authentication", "To stop all web requests"], 0],
+    ["Which is a common example of client-server communication?", ["A browser requesting a web page from a server", "A keyboard changing screen brightness", "A printer storing a web address", "A mouse charging a laptop"], 0]
+  ]
+},
+
+{
+  title: "Lesson 3: Fundamentals of Frontend Technology",
+  questions: [
+    ["What is frontend technology?", ["Technology used to build the user-facing part of an application", "Technology used only for server hardware", "A type of database", "A computer battery"], 0],
+    ["What is the main purpose of a user interface?", ["Allowing users to interact with an application", "Storing server backups", "Managing electricity", "Connecting computer cables"], 0],
+    ["What is a web browser?", ["Software used to access web content", "A type of database", "A computer processor", "A network firewall"], 0],
+    ["What is the backend responsible for?", ["Server-side processing and application logic", "Only the visible colors of a page", "The user's keyboard", "The browser's physical design"], 0],
+    ["What is a database used for?", ["Storing and organizing information", "Displaying buttons", "Creating page animations", "Changing font sizes"], 0],
+    ["In the product example, what is the first part of the application flow?", ["Frontend", "Database", "Backend", "Printer"], 0],
+    ["After the frontend sends a request, which part commonly processes it?", ["Backend", "Monitor", "Keyboard", "Mouse"], 0],
+    ["Where can the backend store or retrieve information?", ["Database", "Screen", "Keyboard", "Speaker"], 0],
+    ["Which sequence represents the product example's basic flow?", ["Frontend → Backend → Database", "Database → Printer → Frontend", "Backend → Monitor → Keyboard", "Browser → Mouse → Screen"], 0],
+    ["What does responsive design mean?", ["Adapting a page layout to different screen sizes", "Making every page the same color", "Removing all images", "Making websites work only on computers"], 0],
+    ["What is a web page layout?", ["The arrangement of elements on a page", "The database password", "The server's location", "The Internet speed"], 0],
+    ["What is user input?", ["Information entered by a user", "Information stored only in a monitor", "A computer's power supply", "A type of web server"], 0],
+    ["What is a web form commonly used for?", ["Collecting information from users", "Changing computer hardware", "Increasing Internet speed", "Storing electricity"], 0],
+    ["Why is frontend design important?", ["It helps make applications clear and easy to use", "It replaces the database", "It removes the backend", "It prevents all server requests"], 0],
+    ["What happens when a user searches for a product in an online store?", ["The frontend can send the search request to the backend", "The monitor directly changes the database", "The keyboard becomes the server", "The browser stops working"], 0]
+  ]
+}
+];
+
+let currentQuiz = null;
+let submitted = false;
+
+function startQuiz(index) {
+  currentQuiz = quizzes[index];
+  submitted = false;
+
+  document.getElementById("quizArea").style.display = "block";
+  document.getElementById("quizTitle").textContent = currentQuiz.title;
+  document.getElementById("questionCount").textContent = "15 Multiple Choice Questions";
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("submitButton").style.display = "inline-block";
+
+  const container = document.getElementById("questions");
+  container.innerHTML = "";
+
+  currentQuiz.questions.forEach((question, i) => {
+    let html = `
+      <div class="question" id="question-${i}">
+        <p>${i + 1}. ${question[0]}</p>
+    `;
+
+    question[1].forEach((option, j) => {
+      html += `
+        <label class="option">
+          <input type="radio" name="q${i}" value="${j}">
+          ${option}
+        </label>
+      `;
+    });
+
+    html += `<div id="feedback-${i}"></div></div>`;
+    container.innerHTML += html;
+  });
+
+  document.getElementById("quizArea").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function submitQuiz() {
+  if (!currentQuiz || submitted) return;
+
+  let score = 0;
+  let unanswered = 0;
+
+  currentQuiz.questions.forEach((question, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!selected) unanswered++;
+  });
+
+  if (unanswered > 0) {
+    alert("Please answer all 15 questions before submitting.");
+    return;
+  }
+
+  currentQuiz.questions.forEach((question, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const answer = Number(selected.value);
+    const correct = question[2];
+    const feedback = document.getElementById(`feedback-${i}`);
+
+    if (answer === correct) {
+      score++;
+      feedback.innerHTML = `<p class="correct">Correct answer!</p>`;
+    } else {
+      feedback.innerHTML =
+        `<p class="incorrect">Incorrect. Correct answer: ${question[1][correct]}</p>`;
+    }
+
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(input => {
+      input.disabled = true;
+    });
+  });
+
+  document.getElementById("result").innerHTML = `
+    <h3>Your Result</h3>
+    <p><strong>${score} / 15</strong></p>
+    <p>${score >= 12 ? "Excellent work!" :
+       score >= 8 ? "Good effort! Keep practicing." :
+       "Keep studying and try again."}</p>
+  `;
+
+  document.getElementById("submitButton").style.display = "none";
+  submitted = true;
+}
+
+function closeQuiz() {
+  document.getElementById("quizArea").style.display = "none";
+  document.getElementById("questions").innerHTML = "";
+  document.getElementById("result").innerHTML = "";
+  currentQuiz = null;
+}
+</script>
+
+</body>
+</html>
