@@ -7,10 +7,6 @@
   <title>Unit One - Programming & AI</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     body {
       background-color: #F5F0E8;
       color: #252D3A;
@@ -26,15 +22,6 @@
       padding: 30px 15px;
       border-radius: 10px;
       margin-bottom: 30px;
-    }
-
-    header h1 {
-      font-size: 32px;
-      margin: 0 0 10px;
-    }
-
-    header p {
-      margin: 6px 0;
     }
 
     .lesson {
@@ -57,26 +44,18 @@
       color: #626A75;
     }
 
-    .teacher-title {
-      color: #1B2A41;
-      font-weight: bold;
-      margin-top: 20px;
-      margin-bottom: 10px;
-    }
-
-    .teacher-link {
+    .youtube-link {
       display: block;
       background-color: #1B2A41;
       color: white;
       text-decoration: none;
-      padding: 13px;
-      margin-top: 10px;
+      padding: 14px;
+      margin-top: 18px;
       border-radius: 7px;
       text-align: center;
-      transition: 0.2s;
     }
 
-    .teacher-link:hover {
+    .youtube-link:hover {
       background-color: #354D6B;
     }
 
@@ -110,45 +89,30 @@
       "Ethical Issues with AI"
     ];
 
-    const teachers = [
-      "Programming and AI",
-      "Computer Science",
-      "Artificial Intelligence"
-    ];
-
     const container = document.getElementById("lessons");
 
     lessons.forEach((lesson, index) => {
       const lessonNumber = index + 1;
 
-      const teacherLinks = teachers.map(teacher => {
-        const search = encodeURIComponent(
-          teacher + " " + lesson + " English explanation"
-        );
-
-        return `
-          <a class="teacher-link"
-             href="https://www.youtube.com/results?search_query=${search}"
-             target="_blank"
-             rel="noopener noreferrer">
-            ${teacher} - Find Lessons
-          </a>
-        `;
-      }).join("");
+      const searchQuery = encodeURIComponent(
+        lesson + " Programming and AI lesson"
+      );
 
       container.innerHTML += `
         <section class="lesson">
           <h2>1-${lessonNumber}: ${lesson}</h2>
 
           <p>
-            Choose the teacher you prefer for this lesson.
+            Choose the teacher and explanation you prefer
+            from YouTube.
           </p>
 
-          <div class="teacher-title">
-            Choose Your Teacher
-          </div>
-
-          ${teacherLinks}
+          <a class="youtube-link"
+             href="https://www.youtube.com/results?search_query=${searchQuery}"
+             target="_blank"
+             rel="noopener noreferrer">
+            Watch on YouTube
+          </a>
         </section>
       `;
     });
