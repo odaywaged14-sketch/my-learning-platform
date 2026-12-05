@@ -2,121 +2,472 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit One - Programming & AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit One - Information Technology and Society</title>
 
-  <style>
-    body {
-      background-color: #F5F0E8;
-      color: #252D3A;
-      font-family: Georgia, serif;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      background-color: #1B2A41;
-      color: white;
-      padding: 30px 15px;
-      border-radius: 10px;
-      margin-bottom: 30px;
-    }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #F5F0E8;
+  color: #252D3A;
+  font-family: Georgia, serif;
+  text-align: center;
+}
 
-    .lesson {
-      background-color: white;
-      max-width: 750px;
-      margin: 22px auto;
-      padding: 22px;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-      text-align: left;
-    }
+header {
+  background: #1B2A41;
+  color: white;
+  padding: 30px 15px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
 
-    .lesson h2 {
-      color: #1B2A41;
-      font-size: 21px;
-    }
+header h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
 
-    .lesson p {
-      line-height: 1.6;
-      color: #626A75;
-    }
+header p {
+  margin: 0;
+  color: #E8DFD0;
+}
 
-    .youtube-link {
-      display: block;
-      background-color: #1B2A41;
-      color: white;
-      text-decoration: none;
-      padding: 14px;
-      margin-top: 18px;
-      border-radius: 7px;
-      text-align: center;
-    }
+.container {
+  max-width: 850px;
+  margin: auto;
+}
 
-    .youtube-link:hover {
-      background-color: #354D6B;
-    }
+.lesson {
+  background: white;
+  padding: 22px;
+  margin: 18px 0;
+  border-radius: 12px;
+  border: 1px solid #DED5C8;
+  text-align: left;
+}
 
-    footer {
-      margin-top: 35px;
-      color: #777;
-      font-size: 14px;
-    }
-  </style>
+.lesson h2 {
+  color: #1B2A41;
+  margin-top: 0;
+}
+
+.lesson p {
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.youtube {
+  background: #1B2A41;
+  color: white;
+}
+
+.quiz-button {
+  background: #D8C5A5;
+  color: #252D3A;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+#quizArea {
+  display: none;
+  background: white;
+  border: 1px solid #DED5C8;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 25px auto;
+  text-align: left;
+}
+
+#quizTitle {
+  color: #1B2A41;
+}
+
+.question {
+  border-bottom: 1px solid #E5DED3;
+  padding: 15px 0;
+}
+
+.question p {
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.option {
+  display: block;
+  padding: 9px;
+  margin: 6px 0;
+  background: #F5F0E8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option input {
+  margin-right: 8px;
+}
+
+.correct {
+  color: #176B3A;
+  font-weight: bold;
+}
+
+.incorrect {
+  color: #A12B2B;
+  font-weight: bold;
+}
+
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #F5F0E8;
+  border-radius: 8px;
+  line-height: 1.7;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.submit {
+  background: #1B2A41;
+  color: white;
+}
+
+.close {
+  background: #D8C5A5;
+  color: #252D3A;
+}
+
+footer {
+  margin-top: 35px;
+  color: #666;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 12px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+
+  .lesson, #quizArea {
+    padding: 16px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>Unit One</h1>
-    <p>Information Technology and Society</p>
-    <p>Programming & Artificial Intelligence</p>
-  </header>
+<header>
+  <h1>Unit One</h1>
+  <p>Information Technology and Society</p>
+</header>
 
-  <main id="lessons"></main>
+<div class="container">
 
-  <footer>
-    All rights reserved
-  </footer>
+  <div class="lesson">
+    <h2>Lesson 1: Development of IT</h2>
+    <p>Learn about the development of information technology through different periods.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('Development of IT')">
+        Watch on YouTube
+      </button>
+      <button class="quiz-button" onclick="startQuiz(0)">
+        Start Quiz
+      </button>
+    </div>
+  </div>
 
-  <script>
-    const lessons = [
-      "Development of IT",
-      "How AI Works",
-      "AI in Daily Life and Industry",
-      "Ethical Issues with AI"
-    ];
+  <div class="lesson">
+    <h2>Lesson 2: How AI Works</h2>
+    <p>Learn the basic ideas behind artificial intelligence and how AI systems work.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('How AI Works')">
+        Watch on YouTube
+      </button>
+      <button class="quiz-button" onclick="startQuiz(1)">
+        Start Quiz
+      </button>
+    </div>
+  </div>
 
-    const container = document.getElementById("lessons");
+  <div class="lesson">
+    <h2>Lesson 3: AI in Daily Life and Industry</h2>
+    <p>Explore how artificial intelligence is used in everyday life and different industries.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('AI in Daily Life and Industry')">
+        Watch on YouTube
+      </button>
+      <button class="quiz-button" onclick="startQuiz(2)">
+        Start Quiz
+      </button>
+    </div>
+  </div>
 
-    lessons.forEach((lesson, index) => {
-      const lessonNumber = index + 1;
+  <div class="lesson">
+    <h2>Lesson 4: Ethical Issues with AI</h2>
+    <p>Understand the ethical challenges and responsible use of artificial intelligence.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('Ethical Issues with AI')">
+        Watch on YouTube
+      </button>
+      <button class="quiz-button" onclick="startQuiz(3)">
+        Start Quiz
+      </button>
+    </div>
+  </div>
 
-      const searchQuery = encodeURIComponent(
-        lesson + " Programming and AI lesson"
-      );
+  <section id="quizArea">
+    <h2 id="quizTitle"></h2>
+    <p id="questionCount"></p>
+    <div id="questions"></div>
 
-      container.innerHTML += `
-        <section class="lesson">
-          <h2>1-${lessonNumber}: ${lesson}</h2>
+    <div class="quiz-actions">
+      <button class="submit" id="submitButton" onclick="submitQuiz()">
+        Submit Answers
+      </button>
+      <button class="close" onclick="closeQuiz()">
+        Close Quiz
+      </button>
+    </div>
 
-          <p>
-            Choose the teacher and explanation you prefer
-            from YouTube.
-          </p>
+    <div id="result"></div>
+  </section>
 
-          <a class="youtube-link"
-             href="https://www.youtube.com/results?search_query=${searchQuery}"
-             target="_blank"
-             rel="noopener noreferrer">
-            Watch on YouTube
-          </a>
-        </section>
+</div>
+
+<footer>
+  <p>All Rights Reserved</p>
+</footer>
+
+<script>
+function watchLesson(topic) {
+  const url = "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(topic + " Programming and AI English explanation");
+  window.open(url, "_blank");
+}
+
+const quizzes = [
+
+{
+  title: "Lesson 1: Development of IT",
+  questions: [
+    ["What does IT stand for?", ["Information Technology", "Internet Tools", "Intelligent Training", "Information Transfer"], 0],
+    ["What is information technology mainly concerned with?", ["Cooking food", "Using technology to handle information", "Building roads", "Growing plants"], 1],
+    ["Which technology appeared during the period from 1940 to 1960?", ["Cloud computing", "Personal computers", "Computers and vacuum tubes", "Smartphones"], 2],
+    ["Which technology appeared during the period from 1960 to 1980 according to the unit timeline?", ["Personal computers", "Cloud computing", "The web", "Smartphones"], 0],
+    ["What appeared around 1990 in the unit timeline?", ["Vacuum tubes", "The Internet and the Web", "Smartphones", "Cloud computing"], 1],
+    ["Which technology became prominent around 2000 in the unit timeline?", ["Mobile phones", "Vacuum tubes", "Personal computers", "Cloud computing"], 0],
+    ["What is associated with the 2010 period in the unit timeline?", ["Vacuum tubes", "The first computers", "Cloud computing", "The appearance of the Web"], 2],
+    ["What is a computer used for?", ["Only making phone calls", "Processing and storing information", "Only taking pictures", "Only playing music"], 1],
+    ["What is the Internet?", ["A type of computer screen", "A global network of connected computers", "A computer keyboard", "A programming language"], 1],
+    ["What is the World Wide Web?", ["A service that uses the Internet to access linked information", "A type of printer", "A computer processor", "A mobile phone battery"], 0],
+    ["What is a personal computer (PC)?", ["A computer designed for individual use", "A computer network cable", "A cloud storage service", "A type of website"], 0],
+    ["What is cloud computing?", ["Using remote computing services over the Internet", "Using only paper files", "Turning off computers", "Repairing computer screens"], 0],
+    ["Which device helped people access digital services while moving?", ["Vacuum tube", "Mobile phone", "Desktop printer", "Old keyboard"], 1],
+    ["Which sequence follows the unit's development timeline?", ["Cloud, web, PC, computer", "Computer, PC, Internet and Web, mobile phones, cloud computing", "Mobile phones, computer, cloud, PC", "Web, computer, PC, vacuum tubes"], 1],
+    ["Why has information technology developed over time?", ["To make information harder to access", "To improve how information is processed, stored and shared", "To stop communication", "To remove all computers"], 1]
+  ]
+},
+
+{
+  title: "Lesson 2: How AI Works",
+  questions: [
+    ["What does AI stand for?", ["Automatic Internet", "Artificial Intelligence", "Advanced Information", "Applied Interface"], 1],
+    ["What is artificial intelligence?", ["Technology that enables machines to perform tasks that usually require human intelligence", "A type of battery", "A computer screen", "A social media website"], 0],
+    ["What is data in an AI system?", ["Information used by the system", "A computer cable", "A type of keyboard", "An electrical socket"], 0],
+    ["What is the role of data in AI?", ["It helps AI systems learn patterns", "It prevents computers from working", "It replaces electricity", "It deletes all information"], 0],
+    ["What is a machine learning model?", ["A system trained to identify patterns and make predictions", "A computer case", "A type of monitor", "A network cable"], 0],
+    ["What does training an AI model mean?", ["Teaching it using data", "Turning off the computer", "Deleting its software", "Changing the screen size"], 0],
+    ["What is a pattern in data?", ["A repeated relationship or regularity", "A computer's physical shape", "A type of battery", "A random screen color"], 0],
+    ["What can an AI model do after training?", ["Make predictions or produce outputs", "Work without any instructions or data in every situation", "Replace all computer hardware", "Create electricity"], 0],
+    ["What is an input to an AI system?", ["Information provided to the system", "The final result only", "A computer's power button", "A printer cartridge"], 0],
+    ["What is an output from an AI system?", ["The result produced by the system", "The data cable", "The computer's case", "The keyboard layout"], 0],
+    ["Which is an example of an AI task?", ["Recognizing objects in images", "Charging a phone battery", "Connecting a power plug", "Cleaning a computer screen"], 0],
+    ["What is generative AI designed to do?", ["Generate new content", "Only store files", "Only connect cables", "Only display the time"], 0],
+    ["Which is an example of content generative AI can create?", ["Text or images", "Electricity", "Computer hardware", "Internet cables"], 0],
+    ["Why is the quality of training data important?", ["It can affect the quality of AI results", "It changes the computer's color", "It removes the need for software", "It guarantees every answer is correct"], 0],
+    ["Does AI always produce correct results?", ["Yes, always", "No, it can make mistakes", "Only when offline", "Only when using a mobile phone"], 1]
+  ]
+},
+
+{
+  title: "Lesson 3: AI in Daily Life and Industry",
+  questions: [
+    ["Where can AI be used?", ["Only in computers", "In daily life and different industries", "Only in schools", "Only in factories"], 1],
+    ["Which is an example of AI in daily life?", ["A recommendation system", "A paper notebook", "A regular light switch", "A wooden chair"], 0],
+    ["How can AI help in healthcare?", ["By supporting the analysis of medical information", "By replacing every doctor", "By making hospitals unnecessary", "By stopping medical research"], 0],
+    ["How can AI be used in education?", ["To support personalized learning", "To close all schools", "To remove all teachers", "To stop students from learning"], 0],
+    ["How can AI help transportation?", ["By supporting traffic prediction and route planning", "By replacing all roads", "By removing traffic lights everywhere", "By stopping vehicles"], 0],
+    ["What can recommendation systems suggest?", ["Products, music or videos", "Only computer parts", "Only passwords", "Only electricity supplies"], 0],
+    ["How can AI support agriculture?", ["By helping monitor crops and conditions", "By replacing all farmland", "By stopping irrigation", "By removing plants"], 0],
+    ["How can AI be used in customer service?", ["Through chatbots and automated assistance", "By removing all communication", "By switching off websites", "By preventing questions"], 0],
+    ["What is one possible benefit of AI in industry?", ["Improving efficiency", "Making every task slower", "Removing all information", "Stopping production"], 0],
+    ["How can AI help businesses?", ["By analyzing data to support decisions", "By guaranteeing every business succeeds", "By removing the need for customers", "By stopping data collection completely"], 0],
+    ["What can AI-powered translation tools do?", ["Help translate between languages", "Repair computer hardware", "Increase screen brightness", "Charge mobile phones"], 0],
+    ["Which task can AI support in manufacturing?", ["Detecting possible product defects", "Growing trees inside computers", "Replacing electricity", "Creating roads"], 0],
+    ["What is an example of AI in navigation?", ["Suggesting routes based on traffic information", "Changing the phone's physical size", "Printing books", "Charging a vehicle"], 0],
+    ["Why do organizations use AI tools?", ["To support tasks and analyze information", "To guarantee that humans never make decisions", "To remove all technology", "To prevent communication"], 0],
+    ["Should AI results in important fields be checked by people?", ["Yes, human review can be important", "No, AI is always correct", "Only when the Internet is off", "Never under any circumstances"], 0]
+  ]
+},
+
+{
+  title: "Lesson 4: Ethical Issues with AI",
+  questions: [
+    ["What does AI ethics focus on?", ["The responsible and fair use of AI", "The color of computer screens", "The speed of Internet cables", "The shape of keyboards"], 0],
+    ["What is bias in AI?", ["Unfair results that may favor or disadvantage certain groups", "A type of computer battery", "A programming screen", "A network connection"], 0],
+    ["What can cause bias in AI systems?", ["Unrepresentative or biased training data", "A clean computer screen", "A faster keyboard", "A larger monitor"], 0],
+    ["What is data privacy?", ["Protecting personal information", "Sharing every password publicly", "Deleting all computer programs", "Changing a website's design"], 0],
+    ["Why is transparency important in AI?", ["It helps people understand how AI systems are used", "It makes all systems invisible", "It prevents people from asking questions", "It removes the need for data"], 0],
+    ["What is accountability in AI?", ["Taking responsibility for how AI systems are used and their effects", "Allowing systems to work without oversight", "Hiding every decision", "Deleting all records"], 0],
+    ["Which is an example of a privacy risk?", ["Personal data being used without proper permission", "Using a public weather forecast", "Changing a screen background", "Printing a document"], 0],
+    ["Why should AI systems be tested?", ["To identify errors and possible unfair outcomes", "To make them harder to understand", "To stop them from processing data", "To remove all users"], 0],
+    ["What is a deepfake?", ["AI-generated or manipulated media that can make someone appear to say or do something", "A computer storage device", "A type of keyboard", "A network cable"], 0],
+    ["What is one risk of deepfakes?", ["They can spread misleading information", "They always improve privacy", "They prevent misinformation", "They make every video authentic"], 0],
+    ["Why is human oversight important?", ["People can review important AI decisions", "It guarantees AI never makes mistakes", "It removes the need for responsibility", "It prevents all technology use"], 0],
+    ["What does fairness in AI mean?", ["Avoiding unjust discrimination", "Giving every user incorrect results", "Hiding information from users", "Ignoring the effects of decisions"], 0],
+    ["What should organizations do with personal data?", ["Handle it responsibly and protect it", "Share it without limits", "Publish it automatically", "Ignore privacy concerns"], 0],
+    ["Which action is an example of responsible AI use?", ["Checking AI-generated information before relying on it", "Believing every AI answer automatically", "Using personal data without permission", "Sharing misleading AI content"], 0],
+    ["Can AI create ethical challenges for society?", ["Yes, including privacy, bias and misinformation", "No, AI has no effect on society", "Only when computers are offline", "Only when using a printer"], 0]
+  ]
+}
+];
+
+let currentQuiz = null;
+let submitted = false;
+
+function startQuiz(index) {
+  currentQuiz = quizzes[index];
+  submitted = false;
+
+  document.getElementById("quizArea").style.display = "block";
+  document.getElementById("quizTitle").textContent = currentQuiz.title;
+  document.getElementById("questionCount").textContent =
+    "15 Multiple Choice Questions";
+
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("submitButton").style.display = "inline-block";
+
+  const container = document.getElementById("questions");
+  container.innerHTML = "";
+
+  currentQuiz.questions.forEach((question, i) => {
+    let html = `
+      <div class="question" id="question-${i}">
+        <p>${i + 1}. ${question[0]}</p>
+    `;
+
+    question[1].forEach((option, j) => {
+      html += `
+        <label class="option">
+          <input type="radio" name="q${i}" value="${j}">
+          ${option}
+        </label>
       `;
     });
-  </script>
+
+    html += `<div id="feedback-${i}"></div></div>`;
+    container.innerHTML += html;
+  });
+
+  document.getElementById("quizArea").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function submitQuiz() {
+  if (!currentQuiz || submitted) return;
+
+  let score = 0;
+  let unanswered = 0;
+
+  currentQuiz.questions.forEach((question, i) => {
+    const selected = document.querySelector(
+      `input[name="q${i}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered++;
+    }
+  });
+
+  if (unanswered > 0) {
+    alert("Please answer all 15 questions before submitting.");
+    return;
+  }
+
+  currentQuiz.questions.forEach((question, i) => {
+    const selected = document.querySelector(
+      `input[name="q${i}"]:checked`
+    );
+
+    const answer = Number(selected.value);
+    const correct = question[2];
+    const feedback = document.getElementById(`feedback-${i}`);
+
+    if (answer === correct) {
+      score++;
+      feedback.innerHTML =
+        `<p class="correct">Correct answer!</p>`;
+    } else {
+      feedback.innerHTML =
+        `<p class="incorrect">Incorrect. Correct answer: ${question[1][correct]}</p>`;
+    }
+
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(input => {
+      input.disabled = true;
+    });
+  });
+
+  document.getElementById("result").innerHTML = `
+    <h3>Your Result</h3>
+    <p><strong>${score} / 15</strong></p>
+    <p>${score >= 12 ? "Excellent work!" :
+       score >= 8 ? "Good effort! Keep practicing." :
+       "Keep studying and try again."}</p>
+  `;
+
+  document.getElementById("submitButton").style.display = "none";
+  submitted = true;
+}
+
+function closeQuiz() {
+  document.getElementById("quizArea").style.display = "none";
+  document.getElementById("questions").innerHTML = "";
+  document.getElementById("result").innerHTML = "";
+  currentQuiz = null;
+}
+</script>
 
 </body>
 </html>
