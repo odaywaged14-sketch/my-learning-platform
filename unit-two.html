@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Unit Two - Cybersecurity</title>
+
+  <style>
+    body {
+      background-color: #F5F0E8;
+      color: #252D3A;
+      font-family: Georgia, serif;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header {
+      background-color: #1B2A41;
+      color: white;
+      padding: 30px 15px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .lesson {
+      background-color: white;
+      max-width: 750px;
+      margin: 22px auto;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      text-align: left;
+    }
+
+    .lesson h2 {
+      color: #1B2A41;
+      font-size: 21px;
+    }
+
+    .lesson p {
+      line-height: 1.6;
+      color: #626A75;
+    }
+
+    .youtube-link {
+      display: block;
+      background-color: #1B2A41;
+      color: white;
+      text-decoration: none;
+      padding: 14px;
+      margin-top: 18px;
+      border-radius: 7px;
+      text-align: center;
+    }
+
+    .youtube-link:hover {
+      background-color: #354D6B;
+    }
+
+    footer {
+      margin-top: 35px;
+      color: #777;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Unit Two</h1>
+    <p>Cybersecurity</p>
+    <p>Programming & Artificial Intelligence</p>
+  </header>
+
+  <main id="lessons"></main>
+
+  <footer>
+    All rights reserved
+  </footer>
+
+  <script>
+    const lessons = [
+      "Cryptographic Technologies and Authentication",
+      "Network Security Design",
+      "Incident Response and Risk Management"
+    ];
+
+    const container = document.getElementById("lessons");
+
+    lessons.forEach((lesson, index) => {
+      const lessonNumber = index + 1;
+
+      const searchQuery = encodeURIComponent(
+        lesson + " Programming and AI lesson"
+      );
+
+      container.innerHTML += `
+        <section class="lesson">
+          <h2>2-${lessonNumber}: ${lesson}</h2>
+
+          <p>
+            Choose the teacher and explanation you prefer
+            from YouTube.
+          </p>
+
+          <a class="youtube-link"
+             href="https://www.youtube.com/results?search_query=${searchQuery}"
+             target="_blank"
+             rel="noopener noreferrer">
+            Watch on YouTube
+          </a>
+        </section>
+      `;
+    });
+  </script>
+
+</body>
+</html>
