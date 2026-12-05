@@ -4,73 +4,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Unit One - Programming</title>
+  <title>Unit One - Programming & AI</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       background-color: #F5F0E8;
       color: #252D3A;
-      font-family: Georgia;
+      font-family: Georgia, serif;
       margin: 0;
+      padding: 20px;
       text-align: center;
     }
 
     header {
       background-color: #1B2A41;
       color: white;
-      padding: 25px 10px;
+      padding: 30px 15px;
+      border-radius: 10px;
+      margin-bottom: 30px;
     }
 
-    h1 {
-      margin: 0;
+    header h1 {
       font-size: 32px;
+      margin: 0 0 10px;
     }
 
-    .subtitle {
-      color: #E8DFD0;
-      margin-top: 10px;
-    }
-
-    .container {
-      padding: 15px;
-      max-width: 700px;
-      margin: auto;
+    header p {
+      margin: 6px 0;
     }
 
     .lesson {
-      background-color: #E8DFD0;
+      background-color: white;
+      max-width: 750px;
+      margin: 22px auto;
       padding: 22px;
-      margin: 20px 0;
-      border-radius: 12px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      text-align: left;
     }
 
-    h2 {
+    .lesson h2 {
       color: #1B2A41;
       font-size: 21px;
     }
 
-    p {
+    .lesson p {
       line-height: 1.6;
+      color: #626A75;
     }
 
-    .watch {
-      display: inline-block;
+    .teacher-title {
+      color: #1B2A41;
+      font-weight: bold;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .teacher-link {
+      display: block;
       background-color: #1B2A41;
       color: white;
       text-decoration: none;
-      padding: 12px 22px;
-      border-radius: 7px;
+      padding: 13px;
       margin-top: 10px;
+      border-radius: 7px;
+      text-align: center;
+      transition: 0.2s;
     }
 
-    .watch:hover {
+    .teacher-link:hover {
       background-color: #354D6B;
     }
 
     footer {
-      padding: 20px;
-      color: #555;
+      margin-top: 35px;
+      color: #777;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -79,56 +92,67 @@
 
   <header>
     <h1>Unit One</h1>
-    <p class="subtitle">Programming - First Term</p>
+    <p>Information Technology and Society</p>
+    <p>Programming & Artificial Intelligence</p>
   </header>
 
-  <div class="container">
-
-    <div class="lesson">
-      <h2>Lesson One</h2>
-      <p>Information Technology & Social Transformation</p>
-      <a class="watch"
-         href="https://www.youtube.com/watch?v=IBiDgP9-leo"
-         target="_blank">
-        Watch Lesson
-      </a>
-    </div>
-
-    <div class="lesson">
-      <h2>Lesson Two</h2>
-      <p>How Artificial Intelligence Works</p>
-      <a class="watch"
-         href="https://www.youtube.com/@DrEissaSabry/videos"
-         target="_blank">
-        Watch Lesson
-      </a>
-    </div>
-
-    <div class="lesson">
-      <h2>Lesson Three</h2>
-      <p>Artificial Intelligence in Everyday Life & Industry</p>
-      <a class="watch"
-         href="https://www.youtube.com/@DrEissaSabry/videos"
-         target="_blank">
-        Watch Lesson
-      </a>
-    </div>
-
-    <div class="lesson">
-      <h2>Lesson Four</h2>
-      <p>Ethical Issues with AI</p>
-      <a class="watch"
-         href="https://www.youtube.com/@DrEissaSabry/videos"
-         target="_blank">
-        Watch Lesson
-      </a>
-    </div>
-
-  </div>
+  <main id="lessons"></main>
 
   <footer>
-    <p>My Learning Platform</p>
+    All rights reserved
   </footer>
+
+  <script>
+    const lessons = [
+      "Development of IT",
+      "How AI Works",
+      "AI in Daily Life and Industry",
+      "Ethical Issues with AI"
+    ];
+
+    const teachers = [
+      "Programming and AI",
+      "Computer Science",
+      "Artificial Intelligence"
+    ];
+
+    const container = document.getElementById("lessons");
+
+    lessons.forEach((lesson, index) => {
+      const lessonNumber = index + 1;
+
+      const teacherLinks = teachers.map(teacher => {
+        const search = encodeURIComponent(
+          teacher + " " + lesson + " English explanation"
+        );
+
+        return `
+          <a class="teacher-link"
+             href="https://www.youtube.com/results?search_query=${search}"
+             target="_blank"
+             rel="noopener noreferrer">
+            ${teacher} - Find Lessons
+          </a>
+        `;
+      }).join("");
+
+      container.innerHTML += `
+        <section class="lesson">
+          <h2>1-${lessonNumber}: ${lesson}</h2>
+
+          <p>
+            Choose the teacher you prefer for this lesson.
+          </p>
+
+          <div class="teacher-title">
+            Choose Your Teacher
+          </div>
+
+          ${teacherLinks}
+        </section>
+      `;
+    });
+  </script>
 
 </body>
 </html>
