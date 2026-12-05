@@ -2,121 +2,355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Two - Cybersecurity</title>
 
-  <title>Unit Two - Cybersecurity</title>
+<style>
+* { box-sizing: border-box; }
 
-  <style>
-    body {
-      background-color: #F5F0E8;
-      color: #252D3A;
-      font-family: Georgia, serif;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
-    }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #F5F0E8;
+  color: #252D3A;
+  font-family: Georgia, serif;
+  text-align: center;
+}
 
-    header {
-      background-color: #1B2A41;
-      color: white;
-      padding: 30px 15px;
-      border-radius: 10px;
-      margin-bottom: 30px;
-    }
+header {
+  background: #1B2A41;
+  color: white;
+  padding: 30px 15px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
 
-    .lesson {
-      background-color: white;
-      max-width: 750px;
-      margin: 22px auto;
-      padding: 22px;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-      text-align: left;
-    }
+header h1 { margin: 0 0 10px; font-size: 30px; }
+header p { margin: 0; color: #E8DFD0; }
 
-    .lesson h2 {
-      color: #1B2A41;
-      font-size: 21px;
-    }
+.container { max-width: 850px; margin: auto; }
 
-    .lesson p {
-      line-height: 1.6;
-      color: #626A75;
-    }
+.lesson {
+  background: white;
+  padding: 22px;
+  margin: 18px 0;
+  border-radius: 12px;
+  border: 1px solid #DED5C8;
+  text-align: left;
+}
 
-    .youtube-link {
-      display: block;
-      background-color: #1B2A41;
-      color: white;
-      text-decoration: none;
-      padding: 14px;
-      margin-top: 18px;
-      border-radius: 7px;
-      text-align: center;
-    }
+.lesson h2 { color: #1B2A41; margin-top: 0; }
+.lesson p { line-height: 1.6; }
 
-    .youtube-link:hover {
-      background-color: #354D6B;
-    }
+.actions, .quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
 
-    footer {
-      margin-top: 35px;
-      color: #777;
-      font-size: 14px;
-    }
-  </style>
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.youtube, .submit {
+  background: #1B2A41;
+  color: white;
+}
+
+.quiz-button, .close {
+  background: #D8C5A5;
+  color: #252D3A;
+}
+
+button:hover { opacity: 0.85; }
+
+#quizArea {
+  display: none;
+  background: white;
+  border: 1px solid #DED5C8;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 25px auto;
+  text-align: left;
+}
+
+#quizTitle { color: #1B2A41; }
+
+.question {
+  border-bottom: 1px solid #E5DED3;
+  padding: 15px 0;
+}
+
+.question p {
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.option {
+  display: block;
+  padding: 9px;
+  margin: 6px 0;
+  background: #F5F0E8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.option input { margin-right: 8px; }
+
+.correct { color: #176B3A; font-weight: bold; }
+.incorrect { color: #A12B2B; font-weight: bold; }
+
+#result {
+  margin-top: 20px;
+  padding: 15px;
+  background: #F5F0E8;
+  border-radius: 8px;
+  line-height: 1.7;
+}
+
+footer {
+  margin-top: 35px;
+  color: #666;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  body { padding: 12px; }
+  header h1 { font-size: 24px; }
+  .lesson, #quizArea { padding: 16px; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>Unit Two</h1>
-    <p>Cybersecurity</p>
-    <p>Programming & Artificial Intelligence</p>
-  </header>
+<header>
+  <h1>Unit Two</h1>
+  <p>Cybersecurity</p>
+</header>
 
-  <main id="lessons"></main>
+<div class="container">
 
-  <footer>
-    All rights reserved
-  </footer>
+  <div class="lesson">
+    <h2>Lesson 1: Cryptographic Technologies and Authentication</h2>
+    <p>Learn about cryptographic technologies and the different methods used to verify user identity.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('Cryptographic Technologies and Authentication')">Watch on YouTube</button>
+      <button class="quiz-button" onclick="startQuiz(0)">Start Quiz</button>
+    </div>
+  </div>
 
-  <script>
-    const lessons = [
-      "Cryptographic Technologies and Authentication",
-      "Network Security Design",
-      "Incident Response and Risk Management"
-    ];
+  <div class="lesson">
+    <h2>Lesson 2: Network Security Design</h2>
+    <p>Learn about network security, network protection and secure network design.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('Network Security Design')">Watch on YouTube</button>
+      <button class="quiz-button" onclick="startQuiz(1)">Start Quiz</button>
+    </div>
+  </div>
 
-    const container = document.getElementById("lessons");
+  <div class="lesson">
+    <h2>Lesson 3: Incident Response and Risk Management</h2>
+    <p>Understand security incidents, risk management and the importance of responding to security problems.</p>
+    <div class="actions">
+      <button class="youtube" onclick="watchLesson('Incident Response and Risk Management')">Watch on YouTube</button>
+      <button class="quiz-button" onclick="startQuiz(2)">Start Quiz</button>
+    </div>
+  </div>
 
-    lessons.forEach((lesson, index) => {
-      const lessonNumber = index + 1;
+  <section id="quizArea">
+    <h2 id="quizTitle"></h2>
+    <p id="questionCount"></p>
+    <div id="questions"></div>
 
-      const searchQuery = encodeURIComponent(
-        lesson + " Programming and AI lesson"
-      );
+    <div class="quiz-actions">
+      <button class="submit" id="submitButton" onclick="submitQuiz()">Submit Answers</button>
+      <button class="close" onclick="closeQuiz()">Close Quiz</button>
+    </div>
 
-      container.innerHTML += `
-        <section class="lesson">
-          <h2>2-${lessonNumber}: ${lesson}</h2>
+    <div id="result"></div>
+  </section>
 
-          <p>
-            Choose the teacher and explanation you prefer
-            from YouTube.
-          </p>
+</div>
 
-          <a class="youtube-link"
-             href="https://www.youtube.com/results?search_query=${searchQuery}"
-             target="_blank"
-             rel="noopener noreferrer">
-            Watch on YouTube
-          </a>
-        </section>
+<footer>
+  <p>All Rights Reserved</p>
+</footer>
+
+<script>
+function watchLesson(topic) {
+  const url = "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(topic + " Programming and AI English explanation");
+  window.open(url, "_blank");
+}
+
+const quizzes = [
+
+{
+  title: "Lesson 1: Cryptographic Technologies and Authentication",
+  questions: [
+    ["What is cryptography?", ["Protecting information using mathematical techniques", "Creating computer hardware", "Designing websites", "Improving screen resolution"], 0],
+    ["What is encryption?", ["Converting readable information into an encoded form", "Deleting information", "Printing a document", "Creating a username"], 0],
+    ["What is decryption?", ["Converting encrypted information back into readable information", "Deleting a password", "Creating a network", "Blocking a website"], 0],
+    ["What is the main purpose of encryption?", ["Protecting information from unauthorized access", "Making files larger", "Increasing screen brightness", "Removing all passwords"], 0],
+    ["What is authentication?", ["Verifying the identity of a user", "Deleting user accounts", "Creating computer networks", "Storing pictures"], 0],
+    ["Which is an example of a knowledge authentication factor?", ["Password", "Fingerprint", "Possession", "Camera"], 0],
+    ["Which is an example of a biometric factor?", ["Fingerprint", "Password", "Possession", "Username"], 0],
+    ["What does possession mean in authentication?", ["Something the user has", "Something the user knows", "A physical characteristic", "A website address"], 0],
+    ["Which combination represents two different authentication factors?", ["Password and fingerprint", "Two passwords", "Two usernames", "Two email addresses"], 0],
+    ["What is multi-factor authentication (MFA)?", ["Using two or more different authentication factors", "Using only one password", "Removing user verification", "Sharing an account"], 0],
+    ["Why is a strong password important?", ["It makes unauthorized access more difficult", "It makes a computer faster", "It removes the need for security", "It shares personal information"], 0],
+    ["What is a digital certificate commonly used for?", ["Helping verify digital identity", "Increasing storage space", "Changing screen colors", "Repairing hardware"], 0],
+    ["What is a public key in public-key cryptography?", ["A key that can be shared publicly", "A password that must always be secret", "A computer username", "A type of network cable"], 0],
+    ["What is a private key?", ["A key that must be kept secret by its owner", "A key shared with everyone", "A website link", "A public username"], 0],
+    ["Why should authentication information be protected?", ["To prevent unauthorized access to accounts", "To make accounts public", "To remove security checks", "To share passwords with others"], 0]
+  ]
+},
+
+{
+  title: "Lesson 2: Network Security Design",
+  questions: [
+    ["What is network security?", ["Protecting networks and their data from threats", "Designing computer screens", "Creating documents", "Installing games"], 0],
+    ["What is a firewall?", ["A security system that controls network traffic", "A type of keyboard", "A storage device", "A programming language"], 0],
+    ["What does a firewall help do?", ["Monitor and filter network traffic", "Increase monitor size", "Create passwords automatically", "Repair damaged screens"], 0],
+    ["What is a DMZ in network security?", ["A separate network area for certain publicly accessible services", "A type of password", "A computer processor", "A data format"], 0],
+    ["What is an endpoint?", ["A device connected to a network", "A type of website", "A computer language", "A network password"], 0],
+    ["Which is an example of an endpoint?", ["Laptop", "Network diagram", "Internet service plan", "Security policy document"], 0],
+    ["What is a VPN?", ["A virtual private network", "A type of computer screen", "A file extension", "A programming language"], 0],
+    ["What is one common purpose of a VPN?", ["Creating a protected connection over a network", "Increasing battery capacity", "Deleting computer files", "Creating new hardware"], 0],
+    ["Why is network segmentation useful?", ["It separates parts of a network to help limit risks", "It removes all network devices", "It makes passwords unnecessary", "It disables every connection"], 0],
+    ["What is an access control policy?", ["Rules that determine who can access resources", "A list of computer brands", "A website design", "A file compression method"], 0],
+    ["Why should network access be restricted?", ["To reduce unauthorized access", "To allow everyone to access everything", "To remove all security", "To make data public"], 0],
+    ["What is the purpose of network monitoring?", ["Observing network activity to identify unusual behavior", "Changing device colors", "Increasing screen resolution", "Deleting all network records"], 0],
+    ["What is a secure network design?", ["A design that considers protection and controlled access", "A network with no security rules", "A network where every user is an administrator", "A network without passwords"], 0],
+    ["Why are software updates important for network security?", ["They can fix security weaknesses", "They always remove user accounts", "They disable encryption", "They make networks public"], 0],
+    ["What is the principle of least privilege?", ["Giving users only the access they need", "Giving every user full access", "Removing all user permissions", "Sharing administrator passwords"], 0]
+  ]
+},
+
+{
+  title: "Lesson 3: Incident Response and Risk Management",
+  questions: [
+    ["What is a security incident?", ["An event that may affect information or system security", "A normal screen update", "A computer color change", "A routine document print"], 0],
+    ["What is incident response?", ["The process of handling and managing security incidents", "The process of designing websites", "The process of buying computers", "The process of installing games"], 0],
+    ["What is risk management?", ["Identifying and handling possible risks", "Removing every computer", "Sharing all passwords", "Ignoring security problems"], 0],
+    ["What is the first important step in managing risk?", ["Identifying possible risks", "Ignoring threats", "Deleting all files", "Sharing private data"], 0],
+    ["What is a cyber threat?", ["A possible danger to a computer system or network", "A type of computer screen", "A storage device", "A normal software update"], 0],
+    ["What is a vulnerability?", ["A weakness that could be exploited", "A strong password", "A security certificate", "A type of firewall"], 0],
+    ["What is the purpose of incident detection?", ["Recognizing that a security incident may have occurred", "Deleting every account", "Changing the computer case", "Disabling all users"], 0],
+    ["Why is it important to respond to incidents quickly?", ["To reduce possible damage", "To make the problem larger", "To share private information", "To stop all security checks"], 0],
+    ["What is incident containment?", ["Limiting the spread or impact of an incident", "Sharing the incident with everyone", "Removing all security tools", "Ignoring affected systems"], 0],
+    ["What is incident recovery?", ["Restoring affected systems and services safely", "Deleting every backup", "Stopping all communication permanently", "Sharing passwords"], 0],
+    ["Why should incidents be documented?", ["To keep records and help improve future responses", "To hide what happened", "To remove all evidence", "To make the network public"], 0],
+    ["What is a backup?", ["A separate copy of important data", "A type of firewall", "A computer password", "A network cable"], 0],
+    ["How can backups help after an incident?", ["They can help restore lost or damaged data", "They make every attack impossible", "They replace all security policies", "They prevent all computer errors"], 0],
+    ["What is a security policy?", ["A set of rules for protecting information and systems", "A list of computer prices", "A website color scheme", "A type of keyboard"], 0],
+    ["Why should organizations review their security plans?", ["To improve protection and learn from incidents", "To remove all security procedures", "To make systems less reliable", "To share confidential information"], 0]
+  ]
+}
+];
+
+let currentQuiz = null;
+let submitted = false;
+
+function startQuiz(index) {
+  currentQuiz = quizzes[index];
+  submitted = false;
+
+  document.getElementById("quizArea").style.display = "block";
+  document.getElementById("quizTitle").textContent = currentQuiz.title;
+  document.getElementById("questionCount").textContent = "15 Multiple Choice Questions";
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("submitButton").style.display = "inline-block";
+
+  const container = document.getElementById("questions");
+  container.innerHTML = "";
+
+  currentQuiz.questions.forEach((question, i) => {
+    let html = `
+      <div class="question" id="question-${i}">
+        <p>${i + 1}. ${question[0]}</p>
+    `;
+
+    question[1].forEach((option, j) => {
+      html += `
+        <label class="option">
+          <input type="radio" name="q${i}" value="${j}">
+          ${option}
+        </label>
       `;
     });
-  </script>
+
+    html += `<div id="feedback-${i}"></div></div>`;
+    container.innerHTML += html;
+  });
+
+  document.getElementById("quizArea").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function submitQuiz() {
+  if (!currentQuiz || submitted) return;
+
+  let score = 0;
+  let unanswered = 0;
+
+  currentQuiz.questions.forEach((question, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!selected) unanswered++;
+  });
+
+  if (unanswered > 0) {
+    alert("Please answer all 15 questions before submitting.");
+    return;
+  }
+
+  currentQuiz.questions.forEach((question, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const answer = Number(selected.value);
+    const correct = question[2];
+    const feedback = document.getElementById(`feedback-${i}`);
+
+    if (answer === correct) {
+      score++;
+      feedback.innerHTML = `<p class="correct">Correct answer!</p>`;
+    } else {
+      feedback.innerHTML =
+        `<p class="incorrect">Incorrect. Correct answer: ${question[1][correct]}</p>`;
+    }
+
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(input => {
+      input.disabled = true;
+    });
+  });
+
+  document.getElementById("result").innerHTML = `
+    <h3>Your Result</h3>
+    <p><strong>${score} / 15</strong></p>
+    <p>${score >= 12 ? "Excellent work!" :
+       score >= 8 ? "Good effort! Keep practicing." :
+       "Keep studying and try again."}</p>
+  `;
+
+  document.getElementById("submitButton").style.display = "none";
+  submitted = true;
+}
+
+function closeQuiz() {
+  document.getElementById("quizArea").style.display = "none";
+  document.getElementById("questions").innerHTML = "";
+  document.getElementById("result").innerHTML = "";
+  currentQuiz = null;
+}
+</script>
 
 </body>
 </html>
