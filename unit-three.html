@@ -7,9 +7,7 @@
 <title>Unit Three - Web Application</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -22,154 +20,149 @@ body {
 header {
   background: #1B2A41;
   color: white;
+  padding: 25px 15px;
   text-align: center;
-  padding: 28px 15px;
-  border-radius: 14px;
+  border-radius: 12px;
   margin-bottom: 25px;
 }
 
-header h1 {
-  margin: 0 0 10px;
-  font-size: 28px;
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; color: #E8DFD0; }
+
+.container {
+  max-width: 950px;
+  margin: auto;
 }
 
-header p {
-  margin: 0;
-  font-size: 16px;
-}
-
-.lesson {
+.lesson-card {
   background: white;
   border: 1px solid #E8DFD0;
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 22px;
-  margin: 18px auto;
-  max-width: 850px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+  margin-bottom: 22px;
+  box-shadow: 0 3px 10px rgba(27,42,65,0.06);
 }
 
-.lesson h2 {
-  margin-top: 0;
-  font-size: 21px;
-}
+.lesson-card h2 { margin-top: 0; }
 
-.lesson p {
-  line-height: 1.6;
-  color: #555;
+.lesson-card p { line-height: 1.6; }
+
+.lesson-number {
+  color: #8A7658;
+  font-size: 14px;
+  font-weight: bold;
 }
 
 button {
-  border: none;
   background: #D8C5A5;
   color: #1B2A41;
-  padding: 12px 19px;
-  border-radius: 8px;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 18px;
   font-family: Georgia, serif;
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
   margin: 6px 5px 6px 0;
+  transition: 0.2s;
 }
 
-button:hover {
-  background: #C7B18D;
-}
+button:hover { background: #C7B18D; }
 
-.quiz-box {
+.quiz-area {
   display: none;
-  background: white;
-  border: 1px solid #E8DFD0;
-  border-radius: 14px;
-  padding: 22px;
-  max-width: 850px;
-  margin: 25px auto;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #E8DFD0;
 }
 
 .question {
-  border-bottom: 1px solid #E8DFD0;
-  padding: 17px 0;
+  background: #F5F0E8;
+  border: 1px solid #E8DFD0;
+  border-radius: 9px;
+  padding: 15px;
+  margin-bottom: 15px;
 }
 
 .question h3 {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.5;
+  margin-top: 0;
 }
 
-.level {
+.question-level {
   display: inline-block;
-  padding: 5px 10px;
-  border-radius: 5px;
-  background: #F5F0E8;
   font-size: 12px;
-  margin-bottom: 5px;
+  font-weight: bold;
+  color: #806A49;
+  margin-bottom: 9px;
 }
 
 .option {
   display: block;
-  padding: 10px;
-  margin: 8px 0;
+  background: white;
   border: 1px solid #E8DFD0;
   border-radius: 7px;
+  padding: 10px;
+  margin: 8px 0;
   cursor: pointer;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
-.option:hover {
-  background: #F5F0E8;
-}
+.option:hover { background: #F1E8D8; }
 
 .option input {
   margin-right: 8px;
+  accent-color: #1B2A41;
 }
 
-.correct-option {
-  background: #E5F3E8;
-  border-color: #6BA779;
+.option.correct {
+  border: 2px solid #4B8B63;
+  background: #EAF4EC;
 }
 
-.wrong-option {
-  background: #FCE8E6;
-  border-color: #D87970;
+.option.wrong {
+  border: 2px solid #C45B55;
+  background: #FBEDEC;
 }
 
 .explanation {
-  background: #F5F0E8;
+  display: none;
+  background: white;
+  border: 1px solid #D8C5A5;
   border-radius: 8px;
-  padding: 12px;
-  margin-top: 10px;
+  padding: 13px;
+  margin-top: 12px;
   line-height: 1.6;
-  font-size: 14px;
 }
+
+.explanation p { margin: 7px 0; }
 
 .result {
   display: none;
   background: #F5F0E8;
-  border-radius: 10px;
+  border: 1px solid #D8C5A5;
+  border-radius: 9px;
+  padding: 18px;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+.result h3 { margin-top: 0; }
+
+footer {
+  text-align: center;
+  color: #6B7280;
   padding: 20px;
   margin-top: 20px;
-  text-align: center;
 }
 
-.result h2 {
-  margin-top: 0;
-}
-
-.small-note {
-  font-size: 13px;
-  color: #777;
-}
-
-@media(max-width:600px) {
-  body {
-    padding: 12px;
-  }
-
-  header h1 {
-    font-size: 23px;
-  }
-
-  .lesson, .quiz-box {
-    padding: 16px;
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  .lesson-card { padding: 16px; }
+  button {
+    width: 100%;
+    margin: 5px 0;
   }
 }
 </style>
@@ -182,281 +175,939 @@ button:hover {
   <p>Web Application</p>
 </header>
 
-<div id="lessons"></div>
+<div class="container">
 
-<div class="quiz-box" id="quizBox">
-  <h2 id="quizTitle"></h2>
-  <p id="quizInfo"></p>
-  <div id="questions"></div>
+<section class="lesson-card">
+  <span class="lesson-number">LESSON 01</span>
+  <h2>The Overall Structure of Web Application</h2>
+  <p>Understand the main components of a web application, including the frontend, backend, database, and how they work together.</p>
+  <button onclick="watchLesson('The Overall Structure of Web Application')">Watch Lessons on YouTube</button>
+  <button onclick="startQuiz(0)">Start Quiz</button>
+  <div class="quiz-area" id="quiz0"></div>
+</section>
 
-  <button id="submitButton" onclick="submitQuiz()">Submit Answers</button>
-  <button onclick="closeQuiz()">Close Quiz</button>
+<section class="lesson-card">
+  <span class="lesson-number">LESSON 02</span>
+  <h2>Web Application Communication Methods</h2>
+  <p>Learn how web applications exchange information through requests, responses, protocols, and APIs.</p>
+  <button onclick="watchLesson('Web Application Communication Methods')">Watch Lessons on YouTube</button>
+  <button onclick="startQuiz(1)">Start Quiz</button>
+  <div class="quiz-area" id="quiz1"></div>
+</section>
 
-  <div class="result" id="result"></div>
+<section class="lesson-card">
+  <span class="lesson-number">LESSON 03</span>
+  <h2>Fundamentals of Frontend Technology</h2>
+  <p>Explore the basic frontend technologies used to structure, design, and add interactivity to web pages.</p>
+  <button onclick="watchLesson('Fundamentals of Frontend Technology')">Watch Lessons on YouTube</button>
+  <button onclick="startQuiz(2)">Start Quiz</button>
+  <div class="quiz-area" id="quiz2"></div>
+</section>
+
 </div>
 
+<footer>
+  Web Application - Unit Three
+</footer>
+
 <script>
-const lessons = [
-{
- title: "The Overall Structure of Web Application",
- questions: [
-  ["What is a web application?",["A program accessed through a web browser","A program used only without internet","A physical computer component","A device operating system"],0,"A web application runs through a browser and communicates with a server.","The other choices describe offline software, hardware, or operating systems rather than a browser-based application."],
-  ["Which component is responsible for displaying the user interface?",["Database","Frontend","Backend","Web server"],1,"The frontend presents the interface that users interact with.","A database stores data, the backend handles application logic, and a web server delivers web resources."],
-  ["What is the main role of the backend?",["Displaying page colors","Creating browser buttons","Processing application logic","Choosing the user's screen size"],2,"The backend processes requests and performs server-side operations.","The other choices concern interface presentation or browser display rather than server-side processing."],
-  ["What is the main purpose of a database?",["Styling web pages","Displaying images","Opening browser tabs","Storing and organizing data"],3,"A database stores and organizes information used by an application.","The other choices are not the main responsibility of a database."],
-  ["Which part usually receives a user's interaction first?",["Frontend","Database","Backend server","Storage device"],0,"The frontend receives user actions through the interface.","The other choices do not directly present the interface to the user."],
 
-  ["A user submits a form. Which component commonly processes the submitted information?",["Frontend styling","Backend","Image gallery","Browser theme"],1,"The backend processes submitted information and application logic.","The other options do not perform server-side form processing."],
-  ["Why does a web application need communication between frontend and backend?",["To change the computer hardware","To remove the database","To exchange requests and responses","To stop the browser"],2,"The frontend and backend exchange information to complete application tasks.","The other choices do not describe the purpose of application communication."],
-  ["Which sequence best represents a common web application structure?",["Database → User → Monitor","Backend → Keyboard → Browser","Browser → Printer → Database","Frontend → Backend → Database"],3,"The frontend sends requests to the backend, which can interact with the database.","The other sequences do not represent a typical application architecture."],
-  ["What happens when an application needs information saved in its database?",["The backend requests the required data","The screen changes its brightness","The keyboard stores the information","The browser replaces the operating system"],0,"The backend commonly communicates with the database to retrieve information.","The other choices describe unrelated device or interface operations."],
-  ["Which statement best describes the relationship between frontend and backend?",["They are both physical devices","They work together to provide application functionality","They are two names for a database","They must run on the same screen"],1,"Frontend and backend cooperate to deliver the complete application.","The other choices confuse software components with devices or impose incorrect requirements."],
-
-  ["A website displays information but cannot save submitted records. Which part should be investigated first?",["The monitor","The mouse","The backend or database connection","The browser wallpaper"],2,"Saving records requires backend processing and usually database communication.","The other choices are not responsible for saving application records."],
-  ["Why is separating frontend and backend useful?",["It makes every application offline","It removes the need for data","It prevents all errors automatically","It separates interface responsibilities from server-side logic"],3,"Separating responsibilities can make an application easier to maintain and develop.","The other choices describe impossible or inaccurate benefits."],
-  ["A user changes their profile information. Which combination is commonly involved?",["Frontend, backend, and database","Monitor, keyboard, and printer","Browser theme and screen saver","Only the computer's speakers"],0,"The frontend collects the change, the backend processes it, and the database may store it.","The other choices do not form the application data-processing flow."],
-  ["Which component is most directly responsible for validating application rules on the server?",["Page background","Backend","Font family","Browser zoom"],1,"The backend can enforce server-side validation and business rules.","The other choices affect presentation, not server-side application rules."],
-  ["Why should important data operations not rely only on frontend checks?",["Frontend checks always delete data","Browsers cannot show forms","Server-side checks provide an additional trusted validation layer","Frontend code is the database"],2,"Server-side validation helps protect operations even if client-side checks are bypassed.","The other choices are inaccurate descriptions of frontend and database behavior."],
-
-  ["A developer wants to change the page layout without changing how records are stored. Which design principle helps?",["Combining all code into one file","Removing the backend","Storing layout in the database","Separating frontend presentation from backend data responsibilities"],3,"Separation of responsibilities allows interface changes without redesigning data storage.","The other choices increase coupling or misunderstand the roles of components."],
-  ["An application has a working interface but displays old records. What should be checked?",["The backend request and database retrieval process","The computer's wallpaper","The keyboard language","The browser's font size"],0,"Outdated records may result from retrieval, update, or communication problems involving the backend and database.","The other choices do not normally affect which records the application retrieves."],
-  ["Which statement about a database is most accurate?",["It is always part of the frontend","It stores structured application information","It replaces every backend operation","It is the same thing as a browser"],1,"A database stores application information that other components can use.","The other choices confuse the database with the interface, backend, or browser."],
-  ["A web application needs to display a user's saved orders. Which flow is most appropriate?",["Database → Monitor → Keyboard","Frontend → Printer → Mouse","Frontend request → Backend → Database retrieval → Response","Browser → Speaker → Operating system"],2,"The frontend requests the orders, the backend retrieves them, and the result is returned for display.","The other choices do not describe a realistic web application data flow."],
-  ["Which design is generally easier to maintain when interface and data responsibilities are clearly separated?",["A design where every component performs every task","A design with no communication between components","A design that stores all data in page colors","A design with clear frontend, backend, and database responsibilities"],3,"Clear responsibilities make components easier to understand, test, and maintain.","The other choices create confusion or remove necessary application functions."]
- ]
-},
-{
- title: "Web Application Communication Methods",
- questions: [
-  ["What is the main purpose of HTTP?",["To transfer web resources between clients and servers","To store files permanently","To design page colors","To manage computer hardware"],0,"HTTP is a protocol used for communication between web clients and servers.","The other choices describe storage, styling, or hardware management."],
-  ["What does a client commonly send to a server?",["A database table only","A request","A monitor signal","A computer password list"],1,"A client sends a request asking the server to perform an operation or provide a resource.","The other choices are not the general name for client-server communication."],
-  ["What does a server commonly send back after processing a request?",["A keyboard command","A new operating system","A response","A physical network cable"],2,"The server sends a response containing a result or requested resource.","The other choices are not the usual server reply."],
-  ["Which protocol is the secure version of HTTP?",["FTP","SMTP","HTML","HTTPS"],3,"HTTPS uses encryption through TLS to protect communication.","The other choices have different purposes or are not communication protocols of this type."],
-  ["What is the role of a URL?",["Identifying the location of a web resource","Storing all application passwords","Replacing the web server","Creating database tables"],0,"A URL identifies where a resource can be located.","The other choices describe unrelated storage or server functions."],
-
-  ["Which HTTP method is commonly used to retrieve data?",["POST","GET","DELETE","PATCH"],1,"GET is commonly used to request or retrieve a resource.","POST, DELETE, and PATCH are commonly used for other types of operations."],
-  ["Which HTTP method is commonly used to submit data to a server?",["GET","TRACE","POST","HEAD"],2,"POST commonly sends data to the server for processing or creation.","The other choices are not the typical method for submitting form data."],
-  ["What does an HTTP status code communicate?",["The monitor resolution","The database password","The browser language","The result of handling a request"],3,"Status codes indicate whether a request succeeded or what kind of issue occurred.","The other choices are not what HTTP status codes represent."],
-  ["What does a successful HTTP response commonly use?",["A 2xx status code","A 4xx status code","A 5xx status code","A file extension"],0,"The 2xx range generally represents successful request handling.","The other choices indicate client errors, server errors, or unrelated file information."],
-  ["What does JSON commonly provide in web communication?",["A method for styling buttons","A format for exchanging structured data","A physical network connection","A replacement for HTTP"],1,"JSON is a data format commonly used to exchange structured information.","The other choices describe styling, hardware, or protocols rather than a data format."],
-
-  ["What is an API commonly used for in a web application?",["Changing the monitor settings","Replacing the browser","Allowing software components to communicate","Increasing keyboard speed"],2,"An API defines ways for software components to interact and exchange information.","The other choices are unrelated to software interfaces."],
-  ["Why might an application use an API?",["To remove all server communication","To make every page a database","To prevent data from being exchanged","To request services or data from another system"],3,"An API allows an application to use functions or data provided by another system.","The other choices contradict the purpose of an API."],
-  ["What is the purpose of HTTPS in a login process?",["To protect data while it travels between the browser and server","To make passwords visible to everyone","To replace user authentication","To store the password in the page design"],0,"HTTPS protects information in transit, including login data.","The other choices are unsafe or misunderstand the role of HTTPS."],
-  ["What is a request header commonly used for?",["Displaying a website logo","Providing additional information about a request","Storing the whole database","Replacing the server response"],1,"Headers can provide metadata such as content type or authentication information.","The other choices are not the purpose of request headers."],
-  ["What does a 404 HTTP status generally indicate?",["A successful database update","A secure connection","The requested resource was not found","The server has completed every task"],2,"404 indicates that the requested resource could not be found.","The other choices do not describe the meaning of this status code."],
-
-  ["Why is it important to check a server response before using its data?",["Every response is always correct","Responses never contain errors","A browser automatically fixes every problem","The response may indicate an error or unexpected result"],3,"Checking the response helps the application handle errors and unexpected data safely.","The other choices make incorrect assumptions about server communication."],
-  ["A frontend needs information from a remote service. Which approach is most appropriate?",["Send a request through the service's API","Change the page's font","Read the remote server's memory directly","Use the monitor as a network device"],0,"The API provides a defined way to request information from the service.","The other choices do not provide a valid software communication method."],
-  ["What is the difference between HTTP and JSON?",["Both are programming languages","HTTP is a communication protocol, while JSON is a data format","JSON transfers web pages and HTTP stores records","They are two names for the same technology"],1,"HTTP defines communication, while JSON represents structured data exchanged during communication.","The other choices confuse a protocol with a data format."],
-  ["A server returns a 500 status code. What does this usually suggest?",["The requested page was found successfully","The browser needs a new font","An internal server error occurred","The user changed the screen size"],2,"A 500 status indicates a server-side error.","The other choices do not match the meaning of this status code."],
-  ["A web application sends a request but receives data in an unexpected format. What should the developer examine first?",["The computer speakers","The screen brightness","The keyboard layout","The response format and API data contract"],3,"The developer should check whether the returned data matches the format expected by the application.","The other choices are unrelated to the structure of a server response."]
- ]
-},
-{
- title: "Fundamentals of Frontend Technology",
- questions: [
-  ["What is frontend development mainly concerned with?",["The part of an application users see and interact with","Managing physical servers","Repairing computer hardware","Manufacturing network cables"],0,"Frontend development focuses on the user interface and user interactions.","The other choices relate to hardware or infrastructure."],
-  ["Which language is mainly used to structure web page content?",["CSS","HTML","SQL","Python"],1,"HTML provides the structure and content of a web page.","CSS styles pages, SQL works with databases, and Python is a general-purpose language."],
-  ["Which technology is mainly responsible for styling a web page?",["HTML","SQL","CSS","HTTP"],2,"CSS controls presentation, including layout, colors, and fonts.","The other choices are used for structure, databases, or communication."],
-  ["Which language commonly adds interactivity to web pages?",["HTML","CSS","XML","JavaScript"],3,"JavaScript can respond to user actions and update page behavior.","The other choices are not the main browser scripting language for interactivity."],
-  ["What is the purpose of HTML elements?",["To define parts of a web page","To connect physical cables","To store server backups","To encrypt every network request"],0,"HTML elements define content and structure such as headings, paragraphs, and links.","The other choices describe unrelated infrastructure or security operations."],
-
-  ["What does CSS stand for?",["Computer Style System","Cascading Style Sheets","Central Server Software","Creative Script Setup"],1,"CSS stands for Cascading Style Sheets.","The other choices are incorrect expansions of the abbreviation."],
-  ["Which HTML element is commonly used for a hyperlink?",["<p>","<div>","<a>","<h1>"],2,"The anchor element creates hyperlinks to other resources.","The other choices represent paragraphs, containers, or headings."],
-  ["Which CSS property changes the text color?",["font-size","margin","padding","color"],3,"The color property controls text color.","The other choices control text size or spacing."],
-  ["What is the main role of JavaScript in frontend development?",["Adding behavior and interactivity","Replacing all HTML structure","Storing every database record","Managing the physical network"],0,"JavaScript adds behavior, handles events, and can update page content.","The other choices confuse JavaScript with markup, databases, or hardware."],
-  ["What is the DOM?",["A database storage device","A structured representation of a web document","A type of network cable","A CSS color system"],1,"The Document Object Model represents the page as a structure that scripts can access and modify.","The other choices are unrelated to the browser document model."],
-
-  ["What is responsive web design?",["Designing pages for only one screen size","Removing all images from a website","Making layouts adapt to different screen sizes","Preventing users from resizing windows"],2,"Responsive design helps pages adapt to different devices and viewport sizes.","The other choices do not describe responsive design."],
-  ["Which CSS feature is commonly used to apply styles at different screen widths?",["Database queries","HTTP headers","HTML comments","Media queries"],3,"Media queries allow CSS rules to depend on conditions such as viewport width.","The other choices are not CSS responsive-design features."],
-  ["Why should semantic HTML be used?",["It gives content meaningful structure and improves accessibility","It automatically creates a database","It replaces CSS completely","It makes every website load without a server"],0,"Semantic elements communicate the meaning and role of content.","The other choices describe functions semantic HTML does not provide."],
-  ["What is an event listener commonly used for in JavaScript?",["Changing the server hardware","Responding to events such as clicks","Creating a physical keyboard","Storing images in a database"],1,"An event listener runs code when a specified event occurs.","The other choices are unrelated to browser event handling."],
-  ["Why is separating HTML, CSS, and JavaScript often useful?",["It prevents all possible bugs","It removes the need for testing","It separates structure, presentation, and behavior","It makes the browser unnecessary"],2,"Separating structure, styling, and behavior can make code easier to maintain.","The other choices make claims that are not true."],
-
-  ["A page has correct content but poor spacing and colors. Which technology should be reviewed first?",["SQL","HTTP","JavaScript events","CSS"],3,"CSS controls the visual presentation, including spacing and colors.","The other choices do not primarily control page styling."],
-  ["A button appears on the page but does nothing when clicked. Which area should be checked?",["The JavaScript event handling","The database color","The HTML document title only","The monitor resolution"],0,"JavaScript event handling commonly defines what happens after a click.","The other choices do not normally define the button's action."],
-  ["Why is accessibility important in frontend development?",["It makes websites usable only on desktops","It helps people with different abilities use the application","It removes the need for page structure","It prevents all network errors"],1,"Accessibility helps more people perceive, understand, and interact with web content.","The other choices are unrelated or describe incorrect outcomes."],
-  ["A developer wants a navigation menu to fit on both mobile and desktop screens. Which combination is most relevant?",["Database tables and server backups","HTTP status codes and URLs","Responsive CSS and suitable interface behavior","Computer hardware and network cables"],2,"Responsive CSS and appropriate interaction patterns help a menu adapt across screen sizes.","The other choices do not solve a frontend layout problem."],
-  ["Which statement best describes how HTML, CSS, and JavaScript work together?",["CSS stores the application database","JavaScript defines all page content and CSS sends requests","HTML handles every interaction without other technologies","HTML structures content, CSS styles it, and JavaScript adds behavior"],3,"These technologies have complementary roles in a typical frontend.","The other choices incorrectly assign their responsibilities."]
- ]
+function watchLesson(topic) {
+  const search = encodeURIComponent(
+    topic + " Programming and AI English explanation"
+  );
+  window.open(
+    "https://www.youtube.com/results?search_query=" + search,
+    "_blank"
+  );
 }
+
+/*
+Question format:
+[
+  Question,
+  [A, B, C, D],
+  Correct answer index,
+  [Explanation A, Explanation B, Explanation C, Explanation D]
+]
+*/
+
+const quizzes = [
+
+/* LESSON 1: THE OVERALL STRUCTURE OF WEB APPLICATION */
+
+[
+[
+"What is a web application?",
+["An application accessed through a web browser","A program that only works without a network","A physical component inside a computer","An operating system installed on a device"],
+0,
+[
+"Correct. A web application is accessed through a web browser and commonly communicates with a server.",
+"Incorrect. Web applications commonly use network communication rather than being limited to offline use.",
+"Incorrect. A web application is software, not a physical computer component.",
+"Incorrect. An operating system manages a device, while a web application performs a specific task."
+]],
+
+[
+"Which component is responsible for the part of a web application that users see and interact with?",
+["Database","Frontend","Backend","Network server"],
+1,
+[
+"Incorrect. A database stores and organizes application information.",
+"Correct. The frontend provides the user interface and handles user interactions.",
+"Incorrect. The backend handles server-side operations and application logic.",
+"Incorrect. A network server provides services, but it is not the name of the user interface."
+]],
+
+[
+"What is the main responsibility of the backend?",
+["Choosing the user's screen size","Displaying the page background","Processing application logic and requests","Changing the browser's font"],
+2,
+[
+"Incorrect. Screen size is related to the device and responsive interface design.",
+"Incorrect. Page backgrounds are part of frontend presentation.",
+"Correct. The backend processes requests and performs server-side application operations.",
+"Incorrect. Browser fonts are part of the visual presentation."
+]],
+
+[
+"What is the main purpose of a database in a web application?",
+["To display buttons","To control the browser window","To create page animations","To store and organize application data"],
+3,
+[
+"Incorrect. Buttons are interface elements usually handled by the frontend.",
+"Incorrect. Browser window controls are not the main purpose of a database.",
+"Incorrect. Page animations are part of frontend behavior and presentation.",
+"Correct. A database stores and organizes information that the application needs."
+]],
+
+[
+"Which component usually receives a user's click or form input first?",
+["Frontend","Database","Database server","Storage device"],
+0,
+[
+"Correct. The frontend contains the interface where users click buttons and enter information.",
+"Incorrect. The database stores information; it does not normally receive direct user interactions.",
+"Incorrect. A database server handles data operations rather than directly presenting the interface.",
+"Incorrect. A storage device does not provide the application's interactive interface."
+]],
+
+[
+"A user submits a registration form. Which component commonly processes the submitted information?",
+["Page background","Backend","Screen display","Browser theme"],
+1,
+[
+"Incorrect. A page background is only a visual design property.",
+"Correct. The backend receives and processes submitted information according to application rules.",
+"Incorrect. The screen displays information but does not perform server-side processing.",
+"Incorrect. A browser theme changes appearance, not registration processing."
+]],
+
+[
+"Why do the frontend and backend need to communicate?",
+["To change the computer's physical components","To remove the need for a database","To exchange requests and responses","To prevent users from opening the browser"],
+2,
+[
+"Incorrect. Communication between software components does not change physical hardware.",
+"Incorrect. A database may still be needed to store and retrieve application data.",
+"Correct. The frontend sends requests and receives responses to provide application functionality.",
+"Incorrect. Their communication does not prevent users from opening a browser."
+]],
+
+[
+"Which sequence represents a common web application structure?",
+["Database → Monitor → User","Backend → Keyboard → Printer","Browser → Speaker → Database","Frontend → Backend → Database"],
+3,
+[
+"Incorrect. A monitor and user are not arranged as application processing components.",
+"Incorrect. A keyboard and printer are peripheral devices, not application architecture layers.",
+"Incorrect. A speaker does not form a normal application data-processing sequence.",
+"Correct. The frontend communicates with the backend, which can retrieve or store information in a database."
+]],
+
+[
+"When an application needs to display saved information, which component commonly retrieves it from the database?",
+["Backend","Page title","Mouse","CSS file"],
+0,
+[
+"Correct. The backend commonly communicates with the database to retrieve the required information.",
+"Incorrect. A page title identifies the page but does not retrieve stored records.",
+"Incorrect. A mouse is an input device and does not query a database.",
+"Incorrect. CSS controls presentation and does not retrieve database records."
+]],
+
+[
+"Which statement best describes the relationship between frontend and backend?",
+["They are two names for the same database","They work together to provide application functionality","They must always be displayed on the same screen","They are both physical computer devices"],
+1,
+[
+"Incorrect. The frontend and backend are different application components, not database names.",
+"Correct. The frontend handles the interface while the backend processes requests and application logic.",
+"Incorrect. Their operation does not require them to appear on the same screen.",
+"Incorrect. They are software components, not physical devices."
+]],
+
+[
+"A website displays information correctly but cannot save new records. Which part should be investigated first?",
+["Monitor settings","Keyboard language","Backend processing and database connection","Browser wallpaper"],
+2,
+[
+"Incorrect. Monitor settings affect display, not saving application records.",
+"Incorrect. Keyboard language may affect input but does not explain a server-side saving problem by itself.",
+"Correct. Saving records commonly requires backend processing and a working database connection.",
+"Incorrect. Browser wallpaper does not affect data storage."
+]],
+
+[
+"Why is separating frontend and backend responsibilities useful?",
+["It makes every application work offline","It removes the need for testing","It guarantees that no errors can occur","It separates interface presentation from server-side logic"],
+3,
+[
+"Incorrect. Separating components does not automatically make an application work offline.",
+"Incorrect. Applications still need testing even when their components are separated.",
+"Incorrect. No architecture can guarantee that errors will never occur.",
+"Correct. Separation of responsibilities makes the application easier to organize, maintain, and develop."
+]],
+
+[
+"A user changes their profile information. Which components may be involved in saving the change?",
+["Frontend, backend, and database","Monitor, keyboard, and printer","Browser theme and screen saver","Only the computer speakers"],
+0,
+[
+"Correct. The frontend collects the change, the backend processes it, and the database can store it.",
+"Incorrect. These devices do not form the normal application data-processing structure.",
+"Incorrect. Themes and screen savers do not save profile information.",
+"Incorrect. Speakers are not responsible for processing or storing profile data."
+]],
+
+[
+"Which component is most directly responsible for applying server-side business rules?",
+["Page background","Backend","Font family","Browser zoom"],
+1,
+[
+"Incorrect. A page background controls the visual appearance of the interface.",
+"Correct. The backend can enforce application rules and validate operations on the server.",
+"Incorrect. Font family changes how text looks, not application rules.",
+"Incorrect. Browser zoom changes the display size, not server-side processing."
+]],
+
+[
+"Why should important application operations not rely only on frontend validation?",
+["Frontend validation always deletes records","Browsers cannot display forms","Server-side validation provides an additional security and reliability check","Frontend code is the same thing as a database"],
+2,
+[
+"Incorrect. Frontend validation does not automatically delete records.",
+"Incorrect. Browsers can display forms and perform basic input checks.",
+"Correct. Server-side validation checks information independently of the user's browser interface.",
+"Incorrect. Frontend code and databases have different responsibilities."
+]],
+
+[
+"A developer wants to change the page layout without changing how application records are stored. Which design idea helps?",
+["Combining every task into one component","Removing the database","Storing page colors as user records","Separating frontend presentation from data responsibilities"],
+3,
+[
+"Incorrect. Combining all responsibilities makes independent changes more difficult.",
+"Incorrect. Removing the database would affect data storage rather than solve the design problem.",
+"Incorrect. Page colors are presentation settings, not a replacement for application data storage.",
+"Correct. Separating responsibilities allows interface changes without redesigning the data-storage process."
+]],
+
+[
+"An application displays old information even though the user has updated a record. What should be checked?",
+["The backend update and database retrieval process","The computer wallpaper","The keyboard language","The monitor brightness"],
+0,
+[
+"Correct. The problem may involve saving the update or retrieving the latest database information.",
+"Incorrect. Wallpaper does not affect which application records are retrieved.",
+"Incorrect. Keyboard language does not normally cause old saved records to appear.",
+"Incorrect. Monitor brightness affects visibility, not the stored information."
+]],
+
+[
+"Which statement about a database is most accurate?",
+["It is always part of the visible interface","It stores application information for other components to use","It replaces every backend operation","It is another name for a web browser"],
+1,
+[
+"Incorrect. Databases are usually separate from the visible user interface.",
+"Correct. A database stores information that the application can retrieve, update, and organize.",
+"Incorrect. The backend still performs application logic and communicates with the database.",
+"Incorrect. A browser is used to access web applications, while a database stores information."
+]],
+
+[
+"A user requests their saved orders. Which flow best represents a common application process?",
+["Database → Keyboard → Monitor","Frontend → Printer → Mouse","Frontend request → Backend → Database retrieval → Response","Browser → Speaker → Operating system"],
+2,
+[
+"Incorrect. A keyboard and monitor are not the components responsible for retrieving saved orders.",
+"Incorrect. A printer and mouse do not form the application's data retrieval process.",
+"Correct. The frontend sends a request, the backend retrieves the required information, and a response is returned.",
+"Incorrect. Speakers and operating systems do not represent this application data flow."
+]],
+
+[
+"Which design is generally easier to maintain?",
+["A design where every component performs every task","A design with no communication between components","A design that stores all information in page colors","A design with clear frontend, backend, and database responsibilities"],
+3,
+[
+"Incorrect. Giving every component every responsibility makes the application harder to organize.",
+"Incorrect. Components need communication to exchange information and complete tasks.",
+"Incorrect. Page colors cannot replace proper application data storage.",
+"Correct. Clear responsibilities make components easier to understand, test, and maintain."
+]]
+],
+
+/* LESSON 2: WEB APPLICATION COMMUNICATION METHODS */
+
+[
+[
+"What is the main purpose of HTTP?",
+["To transfer web resources between clients and servers","To store files permanently on a computer","To design the colors of a web page","To manage physical computer components"],
+0,
+[
+"Correct. HTTP is a communication protocol used to transfer web resources between clients and servers.",
+"Incorrect. HTTP communication does not mean that files are permanently stored on a computer.",
+"Incorrect. CSS is commonly used to control the visual design of web pages.",
+"Incorrect. Physical computer components are not managed by HTTP."
+]],
+
+[
+"What does a client commonly send to a server?",
+["A database table","A request","A monitor signal","A printed document"],
+1,
+[
+"Incorrect. A database table is stored data, not the general name for a client message.",
+"Correct. A client sends a request asking the server for information or an operation.",
+"Incorrect. A monitor signal is not the normal term for a web communication message.",
+"Incorrect. A printed document is not a typical client-server request."
+]],
+
+[
+"What does a server commonly send after processing a request?",
+["A keyboard command","A new operating system","A response","A physical network cable"],
+2,
+[
+"Incorrect. A keyboard command is an input action, not the server's usual reply.",
+"Incorrect. A server does not normally send a new operating system as its response.",
+"Correct. The server sends a response containing the result or requested resource.",
+"Incorrect. A network cable is physical equipment, not a server response."
+]],
+
+[
+"Which protocol is the secure version of HTTP?",
+["FTP","SMTP","HTML","HTTPS"],
+3,
+[
+"Incorrect. FTP is commonly associated with file transfer.",
+"Incorrect. SMTP is commonly used for sending email.",
+"Incorrect. HTML is a markup language used to structure web content.",
+"Correct. HTTPS uses TLS to protect communication between the client and server."
+]],
+
+[
+"What is the main purpose of a URL?",
+["To identify the location of a web resource","To store every application password","To replace the web server","To create database tables"],
+0,
+[
+"Correct. A URL identifies where a resource can be located on the web.",
+"Incorrect. Password storage requires appropriate security and storage mechanisms.",
+"Incorrect. A URL identifies a resource; it does not replace the server that provides it.",
+"Incorrect. Database tables are created and managed through database operations."
+]],
+
+[
+"Which HTTP method is commonly used to retrieve information?",
+["POST","GET","DELETE","PATCH"],
+1,
+[
+"Incorrect. POST is commonly used to submit data to a server.",
+"Correct. GET is commonly used to request and retrieve a resource.",
+"Incorrect. DELETE is commonly used to request removal of a resource.",
+"Incorrect. PATCH is commonly used to apply a partial update."
+]],
+
+[
+"Which HTTP method is commonly used to submit information to a server?",
+["GET","HEAD","POST","OPTIONS"],
+2,
+[
+"Incorrect. GET is mainly used to retrieve resources.",
+"Incorrect. HEAD requests response headers without the usual response body.",
+"Correct. POST commonly sends data to a server for processing or creating a resource.",
+"Incorrect. OPTIONS is used to discover communication options supported by a resource."
+]],
+
+[
+"What does an HTTP status code communicate?",
+["The computer's screen resolution","The database password","The browser's language","The result of handling a request"],
+3,
+[
+"Incorrect. Screen resolution is a display setting, not an HTTP status.",
+"Incorrect. A status code does not reveal the database password.",
+"Incorrect. Browser language is not what an HTTP status code represents.",
+"Correct. HTTP status codes indicate the result of a request, such as success or an error."
+]],
+
+[
+"Which range of HTTP status codes generally indicates a successful request?",
+["2xx","3xx","4xx","5xx"],
+0,
+[
+"Correct. The 2xx range generally represents successful request handling.",
+"Incorrect. The 3xx range generally indicates redirection.",
+"Incorrect. The 4xx range generally represents client-side request errors.",
+"Incorrect. The 5xx range generally represents server-side errors."
+]],
+
+[
+"What does JSON commonly provide in web application communication?",
+["A method for styling buttons","A format for exchanging structured data","A physical network connection","A replacement for HTTP"],
+1,
+[
+"Incorrect. CSS is commonly used to style buttons and other interface elements.",
+"Correct. JSON represents structured data that can be exchanged between software components.",
+"Incorrect. A physical network connection is provided by network equipment and infrastructure.",
+"Incorrect. JSON is a data format, while HTTP is a communication protocol."
+]],
+
+[
+"What is an API commonly used for?",
+["Changing monitor settings","Replacing the browser","Allowing software components to communicate","Increasing keyboard speed"],
+2,
+[
+"Incorrect. Monitor settings are unrelated to the purpose of an API.",
+"Incorrect. An API does not replace the browser used to access a web application.",
+"Correct. An API defines how software components can request services or exchange information.",
+"Incorrect. Keyboard speed is a hardware performance matter."
+]],
+
+[
+"Why might a web application use an API provided by another service?",
+["To remove all communication","To make every page a database","To prevent information exchange","To request data or functionality from that service"],
+3,
+[
+"Incorrect. APIs are used to support communication rather than remove it.",
+"Incorrect. A web page does not become a database by using an API.",
+"Incorrect. An API provides a way to exchange information.",
+"Correct. An application can use an API to request information or services from another system."
+]],
+
+[
+"What is the main purpose of HTTPS during a login process?",
+["To protect information while it travels between the browser and server","To make passwords visible to everyone","To replace the need for authentication","To store passwords in the page design"],
+0,
+[
+"Correct. HTTPS protects data in transit, including information submitted during login.",
+"Incorrect. HTTPS is designed to protect communication, not expose passwords.",
+"Incorrect. HTTPS protects the connection but does not replace identity verification.",
+"Incorrect. Passwords should not be stored in the page's visual design."
+]],
+
+[
+"What is a request header commonly used for?",
+["Displaying a website logo","Providing additional information about a request","Storing the complete database","Replacing the server response"],
+1,
+[
+"Incorrect. A website logo is part of the page's content or design.",
+"Correct. Request headers can provide metadata such as content type and authentication information.",
+"Incorrect. Headers do not store the application's complete database.",
+"Incorrect. A request header is part of a request, not a replacement for the response."
+]],
+
+[
+"What does HTTP status code 404 generally indicate?",
+["The request was completed successfully","The server experienced an internal error","The requested resource was not found","The browser needs a different font"],
+2,
+[
+"Incorrect. A successful request is generally represented by a 2xx status code.",
+"Incorrect. An internal server error is generally represented by a 5xx status code.",
+"Correct. A 404 status means the requested resource could not be found.",
+"Incorrect. Font selection is unrelated to the meaning of HTTP status codes."
+]],
+
+[
+"Why should an application check a server response before using its data?",
+["Every response is always correct","Responses never contain errors","The browser automatically repairs every problem","The response may contain an error or unexpected information"],
+3,
+[
+"Incorrect. A server response can contain errors or unexpected information.",
+"Incorrect. Network communication and server processing can fail.",
+"Incorrect. Browsers do not automatically repair every application error.",
+"Correct. Checking the response helps the application handle errors and validate received information."
+]],
+
+[
+"A frontend needs information from a remote service. Which approach is most appropriate?",
+["Send a request through the service's API","Change the page's font","Read the remote server's memory directly","Use the monitor as a network device"],
+0,
+[
+"Correct. The service's API provides a defined way to request information.",
+"Incorrect. Changing a font affects appearance and does not retrieve remote information.",
+"Incorrect. Applications should use defined interfaces rather than directly accessing another server's memory.",
+"Incorrect. A monitor displays information and does not act as the communication method."
+]],
+
+[
+"What is the difference between HTTP and JSON?",
+["Both are programming languages","HTTP is a communication protocol, while JSON is a data format","JSON transfers web pages while HTTP stores records","They are two names for the same technology"],
+1,
+[
+"Incorrect. HTTP is a protocol and JSON is a data format; neither is described accurately as a programming language here.",
+"Correct. HTTP defines how communication takes place, while JSON represents structured information.",
+"Incorrect. JSON does not replace HTTP or act as a database storage system.",
+"Incorrect. They have different purposes and are not alternative names for the same technology."
+]],
+
+[
+"A server returns HTTP status code 500. What does this usually suggest?",
+["The requested page was found successfully","The browser needs a new font","An internal server error occurred","The user changed the screen size"],
+2,
+[
+"Incorrect. A successful response is generally represented by a 2xx status code.",
+"Incorrect. Font selection does not explain a 500 server response.",
+"Correct. A 500 status generally indicates an internal server error.",
+"Incorrect. Screen size changes do not normally cause the meaning of a 500 status code."
+]],
+
+[
+"A web application receives data in an unexpected format from an API. What should the developer examine first?",
+["The computer speakers","The screen brightness","The keyboard layout","The response format and API data contract"],
+3,
+[
+"Incorrect. Speakers are unrelated to the structure of received data.",
+"Incorrect. Screen brightness does not affect the API response format.",
+"Incorrect. Keyboard layout does not determine the structure of server data.",
+"Correct. The developer should check whether the response matches the format expected by the application."
+]]
+],
+
+/* LESSON 3: FUNDAMENTALS OF FRONTEND TECHNOLOGY */
+
+[
+[
+"What is frontend development mainly concerned with?",
+["The part of an application users see and interact with","Managing physical servers","Repairing computer hardware","Manufacturing network cables"],
+0,
+[
+"Correct. Frontend development focuses on the user interface and user interactions.",
+"Incorrect. Managing physical servers is an infrastructure responsibility.",
+"Incorrect. Repairing hardware is not frontend software development.",
+"Incorrect. Network cables are physical equipment, not frontend technology."
+]],
+
+[
+"Which language is mainly used to structure web page content?",
+["CSS","HTML","SQL","Python"],
+1,
+[
+"Incorrect. CSS is used mainly for styling and presentation.",
+"Correct. HTML defines the structure and content of a web page.",
+"Incorrect. SQL is commonly used to work with relational databases.",
+"Incorrect. Python is a general-purpose programming language, not the main markup language for page structure."
+]],
+
+[
+"Which technology is mainly responsible for styling a web page?",
+["HTML","SQL","CSS","HTTP"],
+2,
+[
+"Incorrect. HTML defines the structure and content of the page.",
+"Incorrect. SQL is used to manage and query database information.",
+"Correct. CSS controls visual presentation, including colors, spacing, and layout.",
+"Incorrect. HTTP is a communication protocol, not a styling technology."
+]],
+
+[
+"Which language commonly adds interactivity to web pages?",
+["HTML","CSS","XML","JavaScript"],
+3,
+[
+"Incorrect. HTML structures the content but is not the main language for interactive behavior.",
+"Incorrect. CSS controls presentation and can support visual effects, but it is not the main scripting language.",
+"Incorrect. XML is used to represent structured information, not normally to add browser interactions.",
+"Correct. JavaScript can respond to user actions and change page behavior."
+]],
+
+[
+"What is the purpose of HTML elements?",
+["To define parts of a web page","To connect physical network cables","To store server backups","To encrypt every network request"],
+0,
+[
+"Correct. HTML elements define content and structure, such as headings, paragraphs, and links.",
+"Incorrect. Network cables are physical infrastructure and are not defined by HTML elements.",
+"Incorrect. Backups require storage and backup systems, not HTML elements.",
+"Incorrect. Network encryption is handled through security protocols rather than HTML elements."
+]],
+
+[
+"What does CSS stand for?",
+["Computer Style System","Cascading Style Sheets","Central Server Software","Creative Script Setup"],
+1,
+[
+"Incorrect. This is not the official expansion of CSS.",
+"Correct. CSS stands for Cascading Style Sheets.",
+"Incorrect. CSS is a styling language, not central server software.",
+"Incorrect. This phrase is not the correct expansion of CSS."
+]],
+
+[
+"Which HTML element is commonly used to create a hyperlink?",
+["<p>","<div>","<a>","<h1>"],
+2,
+[
+"Incorrect. The paragraph element is used to represent a paragraph of text.",
+"Incorrect. The div element is a general-purpose container.",
+"Correct. The anchor element is used to create hyperlinks.",
+"Incorrect. The h1 element represents a top-level heading."
+]],
+
+[
+"Which CSS property changes the text color?",
+["font-size","margin","padding","color"],
+3,
+[
+"Incorrect. Font-size controls the size of text.",
+"Incorrect. Margin controls space outside an element.",
+"Incorrect. Padding controls space inside an element's border.",
+"Correct. The color property sets the color of text."
+]],
+
+[
+"What is the main role of JavaScript in frontend development?",
+["Adding behavior and interactivity","Replacing all HTML structure","Storing every database record","Managing physical network equipment"],
+0,
+[
+"Correct. JavaScript adds behavior, handles events, and can update page content.",
+"Incorrect. HTML is still used to define the page's structure.",
+"Incorrect. Application data is usually stored through backend and database systems.",
+"Incorrect. Network equipment is not managed by frontend JavaScript."
+]],
+
+[
+"What is the DOM?",
+["A database storage device","A structured representation of a web document","A type of network cable","A CSS color system"],
+1,
+[
+"Incorrect. The DOM is not a physical or database storage device.",
+"Correct. The Document Object Model represents a web document as a structure that scripts can access and modify.",
+"Incorrect. A network cable is physical equipment and is unrelated to the DOM.",
+"Incorrect. CSS uses color values, but the DOM is not a color system."
+]],
+
+[
+"What is responsive web design?",
+["Designing pages for only one screen size","Removing all images from a website","Making layouts adapt to different screen sizes","Preventing users from resizing windows"],
+2,
+[
+"Incorrect. Responsive design aims to support different screen sizes rather than only one.",
+"Incorrect. Removing images is not a requirement of responsive design.",
+"Correct. Responsive design helps layouts adapt to different devices and viewport sizes.",
+"Incorrect. Responsive design does not prevent users from resizing their windows."
+]],
+
+[
+"Which CSS feature is commonly used to apply styles at different screen widths?",
+["Database queries","HTTP headers","HTML comments","Media queries"],
+3,
+[
+"Incorrect. Database queries retrieve or modify data and are not CSS responsive-design rules.",
+"Incorrect. HTTP headers provide communication metadata, not screen-width styling rules.",
+"Incorrect. HTML comments are used for notes in source code and do not apply responsive styles.",
+"Correct. Media queries apply CSS rules when conditions such as viewport width are met."
+]],
+
+[
+"Why should semantic HTML be used?",
+["It gives content meaningful structure and improves accessibility","It automatically creates a database","It replaces CSS completely","It makes every website work without a server"],
+0,
+[
+"Correct. Semantic elements describe the meaning of content and can improve accessibility.",
+"Incorrect. HTML elements do not automatically create a database.",
+"Incorrect. CSS is still used when visual styling is required.",
+"Incorrect. Semantic HTML does not remove the need for servers in applications that use them."
+]],
+
+[
+"What is an event listener commonly used for in JavaScript?",
+["Changing physical server hardware","Responding to events such as clicks","Creating a physical keyboard","Storing all images in a database"],
+1,
+[
+"Incorrect. Browser JavaScript does not directly change physical server hardware.",
+"Correct. Event listeners allow code to respond when events such as clicks or key presses occur.",
+"Incorrect. A keyboard is a physical input device, not something created by an event listener.",
+"Incorrect. Database image storage is a separate data-management operation."
+]],
+
+[
+"Why is separating HTML, CSS, and JavaScript often useful?",
+["It prevents every possible error","It removes the need for testing","It separates structure, presentation, and behavior","It makes the browser unnecessary"],
+2,
+[
+"Incorrect. Separating technologies does not guarantee that errors cannot occur.",
+"Incorrect. Testing is still necessary for a well-functioning website.",
+"Correct. HTML structures content, CSS controls presentation, and JavaScript adds behavior.",
+"Incorrect. A browser is still needed to display and run a web page."
+]],
+
+[
+"A page has correct content but poor spacing and colors. Which technology should be reviewed first?",
+["SQL","HTTP","JavaScript events","CSS"],
+3,
+[
+"Incorrect. SQL works with database information rather than page styling.",
+"Incorrect. HTTP handles communication and does not define the page's visual spacing.",
+"Incorrect. JavaScript events handle interactions and are not the first place to check basic styling.",
+"Correct. CSS controls visual presentation, including colors, spacing, and layout."
+]],
+
+[
+"A button appears on the page but does nothing when clicked. Which area should be checked first?",
+["JavaScript event handling","Database color","HTML document title only","Monitor resolution"],
+0,
+[
+"Correct. JavaScript event handling commonly defines what happens after a button is clicked.",
+"Incorrect. A database does not have a visual color that controls button behavior.",
+"Incorrect. The document title identifies the page but does not define the button's action.",
+"Incorrect. Monitor resolution does not normally determine whether a button responds to a click."
+]],
+
+[
+"Why is accessibility important in frontend development?",
+["It makes websites usable only on desktop computers","It helps people with different abilities use the application","It removes the need for page structure","It prevents every network error"],
+1,
+[
+"Incorrect. Accessibility aims to support a wider range of users and devices.",
+"Correct. Accessibility helps people with different abilities perceive, understand, and interact with web content.",
+"Incorrect. A well-structured page is still important for accessibility.",
+"Incorrect. Accessibility does not prevent network errors."
+]],
+
+[
+"A developer wants a navigation menu to fit on both mobile and desktop screens. Which approach is most relevant?",
+["Database tables and server backups","HTTP status codes and URLs","Responsive CSS and suitable interface behavior","Computer hardware and network cables"],
+2,
+[
+"Incorrect. Database tables and backups do not control the menu's screen layout.",
+"Incorrect. HTTP status codes and URLs are not the main tools for responsive interface design.",
+"Correct. Responsive CSS and appropriate interaction behavior help the menu adapt to different screens.",
+"Incorrect. Physical hardware and cables do not define the responsive menu layout."
+]],
+
+[
+"Which statement best describes how HTML, CSS, and JavaScript work together?",
+["CSS stores the application database","JavaScript defines all page content and CSS sends network requests","HTML handles every interaction without other technologies","HTML structures content, CSS styles it, and JavaScript adds behavior"],
+3,
+[
+"Incorrect. CSS is used for presentation and does not store the application's database.",
+"Incorrect. JavaScript can add behavior, but HTML still structures page content and CSS handles styling.",
+"Incorrect. HTML defines structure, but interactive behavior commonly requires JavaScript.",
+"Correct. These technologies have complementary roles in a typical frontend."
+]]
+]
+
 ];
 
 const levels = [
- "Easy",
- "Easy",
- "Easy",
- "Easy",
- "Easy",
- "Medium",
- "Medium",
- "Medium",
- "Medium",
- "Medium",
- "Hard",
- "Hard",
- "Hard",
- "Hard",
- "Hard",
- "Extremely Hard",
- "Extremely Hard",
- "Extremely Hard",
- "Extremely Hard",
- "Extremely Hard"
+  "EASY","EASY","EASY","EASY","EASY",
+  "MEDIUM","MEDIUM","MEDIUM","MEDIUM","MEDIUM",
+  "HARD","HARD","HARD","HARD","HARD",
+  "EXTREMELY HARD","EXTREMELY HARD","EXTREMELY HARD",
+  "EXTREMELY HARD","EXTREMELY HARD"
 ];
 
-let currentLesson = 0;
+function startQuiz(lessonIndex) {
+  const area = document.getElementById("quiz" + lessonIndex);
+  const questions = quizzes[lessonIndex];
 
-function renderLessons() {
- const container = document.getElementById("lessons");
- container.innerHTML = "";
+  area.style.display = "block";
 
- lessons.forEach((lesson, index) => {
-  const card = document.createElement("div");
-  card.className = "lesson";
-  card.innerHTML = `
-   <h2>${index + 1}. ${lesson.title}</h2>
-   <p>Study this lesson and test your understanding with 20 questions divided into four difficulty levels.</p>
-   <button onclick="watchLesson(${index})">Watch Lessons on YouTube</button>
-   <button onclick="startQuiz(${index})">Start Quiz</button>
-  `;
-  container.appendChild(card);
- });
-}
-
-function watchLesson(index) {
- const title = lessons[index].title;
- const search = encodeURIComponent(title + " Web Application English explanation");
- window.open("https://www.youtube.com/results?search_query=" + search, "_blank");
-}
-
-function startQuiz(index) {
- currentLesson = index;
- const lesson = lessons[index];
-
- document.getElementById("quizBox").style.display = "block";
- document.getElementById("quizTitle").textContent = lesson.title + " - Quiz";
- document.getElementById("quizInfo").textContent =
-  "20 Questions | Easy: 1-5 | Medium: 6-10 | Hard: 11-15 | Extremely Hard: 16-20";
-
- document.getElementById("result").style.display = "none";
- document.getElementById("submitButton").style.display = "inline-block";
-
- const container = document.getElementById("questions");
- container.innerHTML = "";
-
- lesson.questions.forEach((q, qIndex) => {
-  const question = document.createElement("div");
-  question.className = "question";
-
-  let optionsHTML = "";
-  q[1].forEach((option, optionIndex) => {
-   optionsHTML += `
-    <label class="option" id="option-${qIndex}-${optionIndex}">
-     <input type="radio" name="question-${qIndex}" value="${optionIndex}">
-     ${String.fromCharCode(65 + optionIndex)}. ${option}
-    </label>
-   `;
-  });
-
-  question.innerHTML = `
-   <span class="level">${levels[qIndex]}</span>
-   <h3>Q${qIndex + 1}. ${q[0]}</h3>
-   ${optionsHTML}
-   <div class="explanation" id="explanation-${qIndex}" style="display:none"></div>
+  let html = `
+    <h2>Lesson Quiz</h2>
+    <p><strong>20 Questions</strong> | Total Marks: 20</p>
+    <p>Questions become progressively more challenging.</p>
+    <div id="questions${lessonIndex}">
   `;
 
-  container.appendChild(question);
- });
+  questions.forEach((item, index) => {
+    html += `
+      <div class="question" id="q${lessonIndex}_${index}">
+        <span class="question-level">
+          ${levels[index]} - QUESTION ${index + 1}
+        </span>
+        <h3>${index + 1}. ${item[0]}</h3>
+    `;
 
- document.getElementById("quizBox").scrollIntoView({behavior:"smooth"});
-}
+    item[1].forEach((option, optionIndex) => {
+      const letter = String.fromCharCode(65 + optionIndex);
 
-function submitQuiz() {
- const lesson = lessons[currentLesson];
- let score = 0;
- let unanswered = [];
+      html += `
+        <label class="option">
+          <input type="radio"
+            name="lesson${lessonIndex}_q${index}"
+            value="${optionIndex}">
+          <strong>${letter}.</strong> ${option}
+        </label>
+      `;
+    });
 
- lesson.questions.forEach((q, index) => {
-  const selected = document.querySelector(
-   `input[name="question-${index}"]:checked`
-  );
-  if (!selected) unanswered.push(index + 1);
- });
-
- if (unanswered.length > 0) {
-  alert("Please answer all questions before submitting. Missing: " + unanswered.join(", "));
-  return;
- }
-
- lesson.questions.forEach((q, index) => {
-  const correct = q[2];
-  const selected = Number(document.querySelector(
-   `input[name="question-${index}"]:checked`
-  ).value);
-
-  if (selected === correct) score++;
-
-  q[1].forEach((option, optionIndex) => {
-   const label = document.getElementById(`option-${index}-${optionIndex}`);
-   const input = label.querySelector("input");
-
-   input.disabled = true;
-
-   if (optionIndex === correct) {
-    label.classList.add("correct-option");
-   } else if (optionIndex === selected) {
-    label.classList.add("wrong-option");
-   }
+    html += `
+        <div class="explanation" id="explain${lessonIndex}_${index}"></div>
+      </div>
+    `;
   });
 
-  const explanation = document.getElementById(`explanation-${index}`);
-  let details = "";
+  html += `
+    </div>
+    <button id="submit${lessonIndex}" onclick="submitQuiz(${lessonIndex})">
+      Submit Answers
+    </button>
+    <button onclick="closeQuiz(${lessonIndex})">Close Quiz</button>
+    <div class="result" id="result${lessonIndex}"></div>
+  `;
 
-  q[1].forEach((option, optionIndex) => {
-   const isCorrect = optionIndex === correct;
-   const status = isCorrect ? "Correct" : "Incorrect";
-   const reason = isCorrect
-    ? q[3]
-    : q[4];
+  area.innerHTML = html;
+  area.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
-   details += `
-    <p><strong>${String.fromCharCode(65 + optionIndex)}. ${status}:</strong>
-    ${option}. ${reason}</p>
-   `;
+function submitQuiz(lessonIndex) {
+  const questions = quizzes[lessonIndex];
+  let score = 0;
+  let unanswered = [];
+
+  questions.forEach((item, index) => {
+    const selected = document.querySelector(
+      `input[name="lesson${lessonIndex}_q${index}"]:checked`
+    );
+
+    if (!selected) unanswered.push(index + 1);
   });
 
-  explanation.innerHTML = details;
-  explanation.style.display = "block";
- });
+  if (unanswered.length > 0) {
+    alert("Please answer all 20 questions before submitting.");
+    return;
+  }
 
- const result = document.getElementById("result");
- let feedback = "";
+  questions.forEach((item, index) => {
+    const selected = document.querySelector(
+      `input[name="lesson${lessonIndex}_q${index}"]:checked`
+    );
 
- if (score >= 18) feedback = "Outstanding! Excellent work.";
- else if (score >= 15) feedback = "Very Good! You understand most of the lesson.";
- else if (score >= 11) feedback = "Good effort! Review the questions you missed.";
- else if (score >= 7) feedback = "Keep practicing. You can improve.";
- else feedback = "Review the lesson and try again.";
+    const selectedAnswer = Number(selected.value);
+    const correctAnswer = item[2];
 
- result.innerHTML = `
-  <h2>Your Result</h2>
-  <h1>${score} / 20</h1>
-  <p>${feedback}</p>
- `;
- result.style.display = "block";
+    const questionBox = document.getElementById(
+      `q${lessonIndex}_${index}`
+    );
 
- document.getElementById("submitButton").style.display = "none";
- result.scrollIntoView({behavior:"smooth"});
+    const options = questionBox.querySelectorAll(".option");
+
+    options.forEach((option, optionIndex) => {
+      const input = option.querySelector("input");
+      input.disabled = true;
+
+      if (optionIndex === correctAnswer) {
+        option.classList.add("correct");
+      }
+
+      if (optionIndex === selectedAnswer &&
+          selectedAnswer !== correctAnswer) {
+        option.classList.add("wrong");
+      }
+    });
+
+    if (selectedAnswer === correctAnswer) {
+      score++;
+    }
+
+    const explanation = document.getElementById(
+      `explain${lessonIndex}_${index}`
+    );
+
+    let explanationHTML = `
+      <p>
+        <strong>
+          ${selectedAnswer === correctAnswer
+            ? "Correct Answer!"
+            : "Incorrect Answer"}
+        </strong>
+      </p>
+
+      <p><strong>Your answer:</strong>
+        ${String.fromCharCode(65 + selectedAnswer)}.
+        ${item[1][selectedAnswer]}
+      </p>
+
+      <p><strong>Correct answer:</strong>
+        ${String.fromCharCode(65 + correctAnswer)}.
+        ${item[1][correctAnswer]}
+      </p>
+
+      <hr>
+      <strong>Why is each answer right or wrong?</strong>
+    `;
+
+    item[1].forEach((option, optionIndex) => {
+      const letter = String.fromCharCode(65 + optionIndex);
+      const isCorrect = optionIndex === correctAnswer;
+
+      explanationHTML += `
+        <p>
+          <strong>${letter}. ${option}</strong><br>
+          <span style="color:${isCorrect ? '#4B8B63' : '#C45B55'};">
+            ${item[3][optionIndex]}
+          </span>
+        </p>
+      `;
+    });
+
+    explanation.innerHTML = explanationHTML;
+    explanation.style.display = "block";
+  });
+
+  const percentage = (score / 20) * 100;
+
+  let message = "";
+
+  if (score >= 18) {
+    message = "Outstanding! Excellent performance!";
+  } else if (score >= 15) {
+    message = "Very Good! You understand the lesson well.";
+  } else if (score >= 11) {
+    message = "Good effort! Keep improving.";
+  } else if (score >= 7) {
+    message = "You need more practice. Review the lesson.";
+  } else {
+    message = "Keep studying and try again!";
+  }
+
+  const result = document.getElementById("result" + lessonIndex);
+
+  result.style.display = "block";
+
+  result.innerHTML = `
+    <h3>Quiz Result</h3>
+    <p><strong>Your Score: ${score} / 20</strong></p>
+    <p>Percentage: ${percentage}%</p>
+    <p>${message}</p>
+    <hr>
+    <strong>Review your answers above.</strong>
+    <p>Green = Correct answer</p>
+    <p>Red = Your incorrect answer</p>
+    <p>Every question includes an explanation for all four choices.</p>
+  `;
+
+  document.getElementById("submit" + lessonIndex).style.display = "none";
+
+  result.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-function closeQuiz() {
- document.getElementById("quizBox").style.display = "none";
- document.getElementById("questions").innerHTML = "";
+function closeQuiz(lessonIndex) {
+  const area = document.getElementById("quiz" + lessonIndex);
+  area.innerHTML = "";
+  area.style.display = "none";
 }
 
-renderLessons();
 </script>
 
 </body>
