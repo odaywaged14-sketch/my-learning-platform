@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -228,26 +227,16 @@ footer {
 </footer>
 
 <script>
-
 function watchLesson(topic) {
   const search = encodeURIComponent(
     topic + " Programming and AI English explanation"
   );
+
   window.open(
     "https://www.youtube.com/results?search_query=" + search,
     "_blank"
   );
 }
-
-/*
-Question format:
-[
-  Question,
-  [A, B, C, D],
-  Correct answer index,
-  Explanation of the correct answer
-]
-*/
 
 const quizzes = [
 
@@ -597,7 +586,61 @@ const levels = [
   "EXTREMELY HARD","EXTREMELY HARD"
 ];
 
-function startQuiz(lessonIndex) {
+/* Firebase integration */
+
+let currentUser = null;
+
+window.firebaseReady = new Promise((resolve) => {
+  window.resolveFirebaseReady = resolve;
+});
+
+window.saveQuizResult = async function(
+  lessonIndex,
+  score,
+  total,
+  percentage
+) {
+  if (!currentUser) {
+    throw new Error("Please login before saving quiz results.");
+  }
+
+  await window.addDoc(
+    window.firebaseCollection(
+      window.firebaseDb,
+      "users",
+      currentUser.uid,
+      "quizResults"
+    ),
+    {
+      unit: "Unit One",
+      lesson: window.lessonNames[lessonIndex],
+      score: score,
+      totalQuestions: total,
+      percentage: percentage,
+      submittedAt: window.firebaseServerTimestamp()
+    }
+  );
+};
+
+window.lessonNames = [
+  "Development of Information Technology",
+  "How Artificial Intelligence Works",
+  "AI in Daily Life and Industry",
+  "Ethical Issues with AI"
+];
+
+/* Quiz functions */
+
+async function startQuiz(lessonIndex) {
+
+  await window.firebaseReady;
+
+  if (!currentUser) {
+    alert("Please login first to take the quiz and save your results.");
+    window.location.href = "login.html";
+    return;
+  }
+
   const area = document.getElementById("quiz" + lessonIndex);
   const questions = quizzes[lessonIndex];
 
@@ -651,7 +694,8 @@ function startQuiz(lessonIndex) {
   area.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function submitQuiz(lessonIndex) {
+async function submitQuiz(lessonIndex) {
+
   const questions = quizzes[lessonIndex];
   let score = 0;
   let unanswered = [];
@@ -669,7 +713,12 @@ function submitQuiz(lessonIndex) {
     return;
   }
 
+  const submitButton = document.getElementById("submit" + lessonIndex);
+  submitButton.disabled = true;
+  submitButton.textContent = "Checking Answers...";
+
   questions.forEach((item, index) => {
+
     const selected = document.querySelector(
       `input[name="lesson${lessonIndex}_q${index}"]:checked`
     );
@@ -701,12 +750,6 @@ function submitQuiz(lessonIndex) {
     if (selectedAnswer === correctAnswer) {
       score++;
     }
-
-    /*
-      Show an explanation for every option:
-      - Why the correct answer is right.
-      - Why each other choice does not fit.
-    */
 
     const explanation = document.getElementById(
       `explain${lessonIndex}_${index}`
@@ -797,9 +840,34 @@ function submitQuiz(lessonIndex) {
       <p>Red = Your incorrect answer</p>
       <p>Each question includes explanations for all four choices.</p>
     </div>
+    <p id="saveStatus">Saving your result...</p>
   `;
 
-  document.getElementById("submit" + lessonIndex).style.display = "none";
+  submitButton.style.display = "none";
+
+  try {
+
+    await window.saveQuizResult(
+      lessonIndex,
+      score,
+      20,
+      percentage
+    );
+
+    document.getElementById("saveStatus").textContent =
+      "Your result has been saved successfully!";
+
+    document.getElementById("saveStatus").style.color = "green";
+
+  } catch (error) {
+
+    document.getElementById("saveStatus").textContent =
+      "Your result could not be saved. Please try again.";
+
+    document.getElementById("saveStatus").style.color = "#C45B55";
+
+    console.error("Firebase save error:", error);
+  }
 
   result.scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -809,6 +877,53 @@ function closeQuiz(lessonIndex) {
   area.innerHTML = "";
   area.style.display = "none";
 }
+
+</script>
+
+<script type="module">
+
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyADnpLtwvv3sKjeTMbInBbx7KgJh9JjlNs",
+  authDomain: "programming-ai-platform.firebaseapp.com",
+  projectId: "programming-ai-platform",
+  storageBucket: "programming-ai-platform.firebasestorage.app",
+  messagingSenderId: "690483595941",
+  appId: "1:690483595941:web:cfdac31fc3cffaa52c9b4c",
+  measurementId: "G-2XGZD9XX0W"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.firebaseDb = db;
+window.firebaseCollection = collection;
+window.firebaseAddDoc = addDoc;
+window.firebaseServerTimestamp = serverTimestamp;
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+
+  if (window.resolveFirebaseReady) {
+    window.resolveFirebaseReady(user);
+    window.resolveFirebaseReady = null;
+  }
+});
 
 </script>
 
