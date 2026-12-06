@@ -139,6 +139,94 @@ Ank7JN642BM/9qtk+ve/fxUQ/x7MdxlnT/7pgq3xYHuS1SRSSw57nPdy4siK2LVuglRGF4OEMvV1b3Yi
 lnXvDTFKxFavGk3425q9VWiKiIlrn4m9i849m1ffd58GZrBt4J/wKM57P2smPe21u0cNxN/4U5gWDqlbTuXPW+SXLbs4jDq+Ab33aP0PZnkmCVvdPuWiDWq8
 M4j+83/932Aj5XIezoTKrJDz3nIhO1G+vHeXPy7+/wAqWifYbHwAAA==
 `;
+// Firebase Authentication
+const { initializeApp } = await import(
+  "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"
+);
+
+const { getAuth, onAuthStateChanged } = await import(
+  "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"
+);
+
+const firebaseConfig = {
+  apiKey: "AIzaSyADnpLtwvv3sKjeTMbInBbx7KgJh9JjlNs",
+  authDomain: "programming-ai-platform.firebaseapp.com",
+  projectId: "programming-ai-platform",
+  storageBucket: "programming-ai-platform.firebasestorage.app",
+  messagingSenderId: "690483595941",
+  appId: "1:690483595941:web:cfdac31fc3cffaa52c9b4c",
+  measurementId: "G-2XGZD9XX0W"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const user = await new Promise((resolve, reject) => {
+  let unsubscribe = onAuthStateChanged(
+    auth,
+    currentUser => {
+      unsubscribe();
+      resolve(currentUser);
+    },
+    reject
+  );
+});
+
+if (!user) {
+  document.body.innerHTML = `
+    <div style="
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#F5F0E8;
+      font-family:Georgia;
+      text-align:center;
+      color:#1B2A41;
+      padding:20px;
+      box-sizing:border-box;
+    ">
+      <div style="
+        background:white;
+        padding:35px 25px;
+        border-radius:15px;
+        max-width:400px;
+        width:100%;
+      ">
+        <h1>Sign In Required</h1>
+        <p>Please sign in or create an account to access Unit One.</p>
+
+        <a href="login.html" style="
+          display:block;
+          background:#1B2A41;
+          color:white;
+          padding:13px;
+          margin:15px 0;
+          border-radius:6px;
+          text-decoration:none;
+        ">Log In</a>
+
+        <a href="signup.html" style="
+          display:block;
+          background:#E8DFD0;
+          color:#1B2A41;
+          padding:13px;
+          border-radius:6px;
+          text-decoration:none;
+        ">Sign Up</a>
+
+        <a href="index.html" style="
+          display:block;
+          margin-top:20px;
+          color:#1B2A41;
+        ">Back to Home</a>
+      </div>
+    </div>
+  `;
+  return;
+}
+
+// Continue opening Unit One
 const binary=atob(data.replace(/\s/g,""));
 const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
 const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
