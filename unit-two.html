@@ -7,1109 +7,371 @@
 <title>Unit Two - Cybersecurity</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px;
-  background: #F5F0E8;
-  color: #1B2A41;
-  font-family: Georgia, serif;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:#F5F0E8;color:#1B2A41;
+ font-family:Arial,sans-serif;
 }
-
-header {
-  background: #1B2A41;
-  color: white;
-  padding: 25px 15px;
-  text-align: center;
-  border-radius: 12px;
-  margin-bottom: 25px;
+.container{max-width:900px;margin:auto}
+.header{
+ background:#1B2A41;color:white;
+ padding:25px;border-radius:18px;
+ text-align:center;margin-bottom:22px;
 }
-
-header h1 { margin: 0 0 8px; }
-header p { margin: 0; color: #E8DFD0; }
-
-.container {
-  max-width: 950px;
-  margin: auto;
+.header h1{margin:0 0 8px}
+.card{
+ background:white;padding:22px;
+ border-radius:16px;margin-bottom:18px;
+ box-shadow:0 3px 12px #0000000c;
 }
-
-.lesson-card {
-  background: white;
-  border: 1px solid #E8DFD0;
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 22px;
-  box-shadow: 0 3px 10px rgba(27,42,65,0.06);
+h2{color:#1B2A41;margin-top:0}
+.lesson{
+ border:1px solid #e5e0d8;
+ border-radius:13px;padding:18px;
+ margin:14px 0;
 }
-
-.lesson-card h2 { margin-top: 0; }
-
-.lesson-card p { line-height: 1.6; }
-
-.lesson-number {
-  color: #8A7658;
-  font-size: 14px;
-  font-weight: bold;
+button,.yt{
+ display:inline-block;border:0;
+ border-radius:9px;padding:12px 17px;
+ background:#1B2A41;color:white;
+ font-size:15px;font-weight:bold;
+ cursor:pointer;text-decoration:none;
+ margin:5px 4px 5px 0;
 }
-
-button {
-  background: #D8C5A5;
-  color: #1B2A41;
-  border: none;
-  border-radius: 7px;
-  padding: 11px 18px;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 6px 5px 6px 0;
-  transition: 0.2s;
+.yt{background:#D93025}
+button:disabled{opacity:.5}
+.secondary{background:#64748b}
+.question{
+ padding:16px 0;border-bottom:1px solid #eee;
 }
-
-button:hover { background: #C7B18D; }
-
-.quiz-area {
-  display: none;
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid #E8DFD0;
+.question p{font-weight:bold;line-height:1.5}
+.option{
+ display:block;background:#F5F0E8;
+ padding:12px;border-radius:9px;
+ margin:8px 0;cursor:pointer;
 }
-
-.question {
-  background: #F5F0E8;
-  border: 1px solid #E8DFD0;
-  border-radius: 9px;
-  padding: 15px;
-  margin-bottom: 15px;
+.option input{margin-right:8px}
+.option:has(input:checked){background:#e4edf7}
+.hidden{display:none!important}
+.notice{
+ padding:15px;background:#fff4d8;
+ border-radius:10px;margin:12px 0;
 }
-
-.question h3 {
-  font-size: 16px;
-  line-height: 1.5;
-  margin-top: 0;
+.result{
+ background:#eaf5ec;padding:18px;
+ border-radius:12px;margin-top:15px;
 }
-
-.question-level {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: bold;
-  color: #806A49;
-  margin-bottom: 9px;
-}
-
-.option {
-  display: block;
-  background: white;
-  border: 1px solid #E8DFD0;
-  border-radius: 7px;
-  padding: 10px;
-  margin: 8px 0;
-  cursor: pointer;
-  line-height: 1.4;
-}
-
-.option:hover { background: #F1E8D8; }
-
-.option input {
-  margin-right: 8px;
-  accent-color: #1B2A41;
-}
-
-.option.correct {
-  border: 2px solid #4B8B63;
-  background: #EAF4EC;
-}
-
-.option.wrong {
-  border: 2px solid #C45B55;
-  background: #FBEDEC;
-}
-
-.explanation {
-  display: none;
-  background: white;
-  border: 1px solid #D8C5A5;
-  border-radius: 8px;
-  padding: 13px;
-  margin-top: 12px;
-  line-height: 1.6;
-}
-
-.explanation p { margin: 7px 0; }
-
-.result {
-  display: none;
-  background: #F5F0E8;
-  border: 1px solid #D8C5A5;
-  border-radius: 9px;
-  padding: 18px;
-  margin-top: 18px;
-  line-height: 1.6;
-}
-
-.result h3 { margin-top: 0; }
-
-footer {
-  text-align: center;
-  color: #6B7280;
-  padding: 20px;
-  margin-top: 20px;
-}
-
-@media (max-width: 600px) {
-  body { padding: 12px; }
-  .lesson-card { padding: 16px; }
-  button {
-    width: 100%;
-    margin: 5px 0;
-  }
-}
+.small{color:#64748b;font-size:13px}
 </style>
 </head>
 
 <body>
-
-<header>
-  <h1>Unit Two</h1>
-  <p>Cybersecurity</p>
-</header>
-
 <div class="container">
 
-<section class="lesson-card">
-  <span class="lesson-number">LESSON 01</span>
-  <h2>Cryptographic Technologies and Authentication</h2>
-  <p>Learn how encryption, keys, and authentication methods help protect digital information and verify identities.</p>
-  <button onclick="watchLesson('Cryptographic Technologies and Authentication')">Watch Lessons on YouTube</button>
-  <button onclick="startQuiz(0)">Start Quiz</button>
-  <div class="quiz-area" id="quiz0"></div>
-</section>
-
-<section class="lesson-card">
-  <span class="lesson-number">LESSON 02</span>
-  <h2>Network Security Design</h2>
-  <p>Understand how firewalls, DMZ, endpoints, and VPN help protect networks and connected devices.</p>
-  <button onclick="watchLesson('Network Security Design DMZ VPN Endpoints')">Watch Lessons on YouTube</button>
-  <button onclick="startQuiz(1)">Start Quiz</button>
-  <div class="quiz-area" id="quiz1"></div>
-</section>
-
-<section class="lesson-card">
-  <span class="lesson-number">LESSON 03</span>
-  <h2>Incident Response and Risk Management</h2>
-  <p>Explore how organizations identify security incidents, manage risks, respond to threats, and restore services.</p>
-  <button onclick="watchLesson('Incident Response and Risk Management Cybersecurity')">Watch Lessons on YouTube</button>
-  <button onclick="startQuiz(2)">Start Quiz</button>
-  <div class="quiz-area" id="quiz2"></div>
-</section>
-
+<div class="header">
+<h1>UNIT TWO</h1>
+<h2 style="color:white">Cybersecurity</h2>
+<p>Programming and Artificial Intelligence</p>
 </div>
 
-<footer>
-  Cybersecurity - Unit Two
-</footer>
+<div id="loading" class="card">Loading...</div>
 
-<script>
+<div id="loginNotice" class="card hidden">
+<h2>Sign In Required</h2>
+<p>Please sign in to your account from the main platform before opening this unit.</p>
+</div>
 
-function watchLesson(topic) {
-  const search = encodeURIComponent(
-    topic + " Programming and AI English explanation"
-  );
-  window.open(
-    "https://www.youtube.com/results?search_query=" + search,
-    "_blank"
-  );
+<main id="main" class="hidden">
+
+<div class="card">
+<h2>Unit Overview</h2>
+<p>In this unit, you will learn how to protect information, secure networks, and respond to cybersecurity incidents.</p>
+
+<div class="lesson">
+<h3>Lesson 2-1: Cryptographic Technologies and Authentication</h3>
+<p>Learn about encryption, authentication methods, digital signatures, and secure communication.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+Cryptographic+Technologies+Authentication">
+Watch Lessons on YT ▶
+</a>
+<button onclick="startQuiz(0)">Start Quiz</button>
+</div>
+
+<div class="lesson">
+<h3>Lesson 2-2: Network Security Design</h3>
+<p>Learn about network protection, DMZ, endpoints, VPN, and security layers.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+Network+Security+Design">
+Watch Lessons on YT ▶
+</a>
+<button onclick="startQuiz(1)">Start Quiz</button>
+</div>
+
+<div class="lesson">
+<h3>Lesson 2-3: Incident Response and Risk Management</h3>
+<p>Learn how organizations prepare for incidents, manage risks, and recover safely.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+Incident+Response+Risk+Management">
+Watch Lessons on YT ▶
+</a>
+<button onclick="startQuiz(2)">Start Quiz</button>
+</div>
+</div>
+
+<div id="quizArea" class="card hidden">
+<h2 id="quizTitle"></h2>
+<p id="quizDescription"></p>
+<div id="questions"></div>
+<button onclick="submitQuiz()">Submit Answers</button>
+<button class="secondary" onclick="closeQuiz()">Back to Lessons</button>
+<div id="resultArea"></div>
+</div>
+
+<div class="card">
+<h2>Unit Information</h2>
+<p>Each quiz contains 10 randomly selected questions from a bank of 20 questions.</p>
+<p class="small">Your quiz result will be saved to your signed-in Firebase account.</p>
+</div>
+
+</main>
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {getFirestore,collection,addDoc,serverTimestamp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyADnpLtwvv3sKjeTMbInBbx7KgJh9JjlNs",
+ authDomain:"programming-ai-platform.firebaseapp.com",
+ projectId:"programming-ai-platform",
+ storageBucket:"programming-ai-platform.firebasestorage.app",
+ messagingSenderId:"690483595941",
+ appId:"1:690483595941:web:cfdac31fc3cffaa52c9b4c",
+ measurementId:"G-2XGZD9XX0W"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let currentUser=null;
+let currentLesson=0;
+let currentQuestions=[];
+let submitted=false;
+
+const makeQ=(question,correct,a,b,c)=>({
+ question,correct,options:[correct,a,b,c]
+});
+
+const lessons=[
+{
+ name:"Lesson 2-1: Cryptographic Technologies and Authentication",
+ questions:[
+ makeQ("What is the main purpose of encryption?","To protect the confidentiality of information","To make files larger","To delete user accounts","To improve screen brightness"),
+ makeQ("What does symmetric encryption use?","The same secret key for encryption and decryption","Only a public key","No key at all","A different user account"),
+ makeQ("What does asymmetric encryption use?","A public key and a private key","One shared password only","Two identical secret keys","No keys"),
+ makeQ("Which key should remain private in asymmetric encryption?","The private key","The public key","The network name","The username"),
+ makeQ("What is authentication?","Verifying the identity of a user","Increasing internet speed","Designing a website","Compressing a video"),
+ makeQ("Which is an example of a knowledge factor?","Password","Fingerprint","Smart card","Security key"),
+ makeQ("Which is an example of a biometric factor?","Fingerprint","Password","PIN code","Username"),
+ makeQ("Which is an example of a possession factor?","A registered security device","A fingerprint","A password","A personal question"),
+ makeQ("What does MFA mean?","Multi-Factor Authentication","Main File Access","Multiple Firewall Application","Managed File Arrangement"),
+ makeQ("What is the main idea of two-factor authentication?","Using two different authentication factors","Using two usernames","Changing a password twice","Opening two websites"),
+ makeQ("Which combination uses two different factors?","Password and fingerprint","Password and PIN","Two passwords","Two security questions"),
+ makeQ("What is a digital signature mainly used for?","To verify the sender and check message integrity","To increase file size","To hide a computer screen","To create a new username"),
+ makeQ("What does a digital certificate help verify?","The identity associated with a public key","The screen resolution","The size of a database","The speed of a computer"),
+ makeQ("What is the purpose of TLS?","To help secure communication over a network","To design computer games","To store images","To manage printers"),
+ makeQ("Which website connection commonly uses TLS?","HTTPS","FTP without security","An offline document","A local text file"),
+ makeQ("Why are public and private keys used together?","They support secure communication and verification","They increase battery life","They replace all user accounts","They remove the need for networks"),
+ makeQ("Which action improves account security?","Using MFA","Sharing passwords","Using the same password everywhere","Disabling account protection"),
+ makeQ("What is a secure password practice?","Using a unique and strong password","Sharing it with friends","Writing it on a public page","Using your first name only"),
+ makeQ("What does confidentiality mean in information security?","Information is accessible only to authorized people","Information is always public","Information is automatically deleted","Information cannot be stored"),
+ makeQ("Why is authentication important?","It helps ensure that only the correct users access an account","It makes websites colorful","It removes network cables","It changes the computer's language")
+ ]
+},
+{
+ name:"Lesson 2-2: Network Security Design",
+ questions:[
+ makeQ("What is the main goal of network security design?","Protecting network systems and information","Making networks look attractive","Increasing monitor size","Removing all network devices"),
+ makeQ("What is a firewall used for?","Controlling network traffic according to security rules","Creating images","Editing videos","Increasing screen brightness"),
+ makeQ("What does DMZ stand for?","Demilitarized Zone","Digital Management Zone","Data Memory Zero","Direct Media Zone"),
+ makeQ("What is the purpose of a DMZ in network design?","To separate public-facing services from the internal network","To store personal photos","To replace every computer","To increase internet speed"),
+ makeQ("Which service may commonly be placed in a DMZ?","A public web server","A private employee file server","A personal home folder","An internal payroll database"),
+ makeQ("What is an endpoint?","A device connected to a network","A type of website color","A network password","A printed document"),
+ makeQ("Which is an example of an endpoint?","A laptop connected to a network","A paper notebook","A desk lamp","A printed poster"),
+ makeQ("Why should endpoints be protected?","They can be entry points to an organization's network","They control the weather","They replace the internet","They create electricity"),
+ makeQ("What does VPN stand for?","Virtual Private Network","Verified Public Number","Visual Program Network","Virtual Personal Name"),
+ makeQ("What is a common purpose of a VPN?","To create a protected connection over a network","To increase screen resolution","To delete network devices","To publish passwords"),
+ makeQ("What does defense in depth mean?","Using multiple layers of security","Using only one password","Removing all security controls","Allowing everyone access"),
+ makeQ("Why are multiple security layers useful?","If one layer fails, other layers may still provide protection","They make every attack impossible","They remove the need for updates","They stop all computer errors"),
+ makeQ("What is network segmentation?","Dividing a network into separate sections","Combining all passwords","Deleting network addresses","Turning off every server"),
+ makeQ("Why can network segmentation improve security?","It can limit access between network sections","It makes all data public","It removes authentication","It disables every firewall"),
+ makeQ("What is the principle of least privilege?","Giving users only the access they need","Giving everyone administrator access","Sharing all accounts","Removing all passwords"),
+ makeQ("What does Zero Trust mean?","Never automatically trust access; verify it","Trust every device permanently","Allow access without checking","Disable all security systems"),
+ makeQ("Which action supports secure network design?","Keeping systems and security tools updated","Sharing administrator passwords","Ignoring security alerts","Allowing unknown devices without checks"),
+ makeQ("What is an intrusion detection system designed to do?","Monitor activity and identify suspicious behavior","Create website layouts","Store music files","Increase battery capacity"),
+ makeQ("What is an intrusion prevention system designed to do?","Detect and help block suspicious network activity","Create user profiles","Print documents","Manage screen colors"),
+ makeQ("Which approach helps protect a wireless network?","Using strong security settings and access controls","Leaving the network open to everyone","Sharing the network password publicly","Disabling all protection")
+ ]
+},
+{
+ name:"Lesson 2-3: Incident Response and Risk Management",
+ questions:[
+ makeQ("What is a cybersecurity incident?","An event that threatens the security of systems or information","A normal computer restart","A change in screen brightness","A printed school timetable"),
+ makeQ("What is the first major phase of incident response?","Preparation","Recovery","Eradication","Lessons learned"),
+ makeQ("What happens during incident identification?","Recognizing and analyzing a possible incident","Buying new computers","Changing the website design","Deleting all user accounts"),
+ makeQ("What is the purpose of containment?","Limiting the spread and impact of an incident","Making the incident spread faster","Publishing private information","Removing all security policies"),
+ makeQ("What does eradication mean in incident response?","Removing the cause of the incident from affected systems","Ignoring the incident","Returning systems to normal immediately","Writing a public advertisement"),
+ makeQ("What is recovery?","Restoring systems and services to normal operation safely","Starting an unrelated project","Sharing administrator accounts","Disabling all backups"),
+ makeQ("What is the purpose of lessons learned?","Improving future security and response","Repeating the same mistakes","Deleting incident records","Removing security training"),
+ makeQ("Which sequence shows the common incident response phases?","Preparation, identification, containment, eradication, recovery, lessons learned","Recovery, preparation, deletion, sharing, restart, design","Identification, design, printing, recovery, sharing, restart","Containment, advertising, preparation, printing, recovery, deletion"),
+ makeQ("What is risk management?","Identifying, evaluating, and addressing risks","Ignoring possible problems","Making all information public","Removing all computer networks"),
+ makeQ("What are the two common factors used in a basic risk calculation?","Likelihood and impact","Color and size","Speed and brightness","Username and password"),
+ makeQ("In a basic risk model, how can risk be calculated?","Likelihood multiplied by impact","Likelihood plus screen size","Impact divided by username","Number of computers multiplied by color"),
+ makeQ("What does likelihood describe?","How probable an event is","How expensive a computer looks","How many colors a screen has","How long a password is"),
+ makeQ("What does impact describe?","How serious the consequences could be","How bright a screen is","How many folders exist","How fast a keyboard types"),
+ makeQ("Which risk should usually receive higher priority?","A risk with high likelihood and high impact","A risk with low likelihood and low impact","A risk with no possible effect","A risk unrelated to the organization"),
+ makeQ("What is a security incident response plan?","A documented guide for handling security incidents","A website color guide","A list of computer games","A plan for buying furniture"),
+ makeQ("Why is preparation important?","It helps an organization respond more effectively when an incident occurs","It guarantees incidents never happen","It removes the need for security tools","It makes every user an administrator"),
+ makeQ("Why are backups important during recovery?","They can help restore important information","They make passwords public","They prevent all network traffic","They replace authentication"),
+ makeQ("What is the purpose of documenting an incident?","To keep an accurate record for analysis and improvement","To hide what happened","To remove all system records","To publish private user details"),
+ makeQ("What is a preventive security measure?","A measure designed to reduce the chance of an incident","A measure used only after recovery","A method of sharing passwords","A way to disable updates"),
+ makeQ("Why should organizations review risks regularly?","Because systems, threats, and business needs can change","Because risks never change","Because reviews delete all data","Because security is needed only once")
+ ]
 }
-
-/*
-Question format:
-[
-  Question,
-  [A, B, C, D],
-  Correct answer index,
-  [Explanation A, Explanation B, Explanation C, Explanation D]
-]
-*/
-
-const quizzes = [
-
-/* LESSON 1: CRYPTOGRAPHIC TECHNOLOGIES AND AUTHENTICATION */
-
-[
-[
-"What is the main purpose of encryption?",
-["To protect information from unauthorized access","To increase the physical size of a file","To remove the need for user accounts","To improve the screen resolution"],
-0,
-[
-"Correct. Encryption protects information by transforming it into a protected form.",
-"Incorrect. Encryption protects information; it does not increase file size as its main purpose.",
-"Incorrect. User accounts and access management are separate security functions.",
-"Incorrect. Screen resolution is unrelated to protecting information."
-]],
-
-[
-"What is a cryptographic key used for?",
-["To connect a computer to a printer","To control encryption and decryption operations","To increase Internet speed","To identify the computer's manufacturer"],
-1,
-[
-"Incorrect. A printer connection is not the purpose of a cryptographic key.",
-"Correct. A cryptographic key is used in encryption and decryption processes.",
-"Incorrect. A key does not directly increase network speed.",
-"Incorrect. A cryptographic key is not a device identification label."
-]],
-
-[
-"What does decryption do?",
-["Deletes protected information","Creates a new user account","Converts protected information back into a readable form","Disconnects a device from a network"],
-2,
-[
-"Incorrect. Decryption is not the same as deleting information.",
-"Incorrect. Creating accounts is an identity-management task.",
-"Correct. Decryption uses the appropriate key to restore information to a readable form.",
-"Incorrect. Disconnecting a device is a network operation."
-]],
-
-[
-"Which authentication factor is represented by a password?",
-["Biometric","Location","Possession","Knowledge"],
-3,
-[
-"Incorrect. Biometric authentication uses physical or behavioral characteristics.",
-"Incorrect. Location is not the authentication category represented by a password.",
-"Incorrect. Possession means proving control of something you have.",
-"Correct. A password is something the user knows, so it is a knowledge factor."
-]],
-
-[
-"Which authentication factor is represented by a fingerprint?",
-["Biometric","Knowledge","Possession","Network"],
-0,
-[
-"Correct. A fingerprint is a physical characteristic, so it is a biometric factor.",
-"Incorrect. Knowledge factors include passwords and PINs.",
-"Incorrect. Possession means something the user owns or controls.",
-"Incorrect. Network describes a connection, not an authentication factor."
-]],
-
-[
-"A user receives a security code on a registered device to verify an account. Which factor is being demonstrated?",
-["Knowledge","Possession","Biometric","Location"],
-1,
-[
-"Incorrect. Knowledge refers to information the user knows, such as a password.",
-"Correct. The registered device is something the user possesses or controls.",
-"Incorrect. A security code is not a physical characteristic like a fingerprint.",
-"Incorrect. Receiving a code on a device does not make location the factor."
-]],
-
-[
-"Why can using more than one authentication factor improve security?",
-["It removes the need for passwords in every situation","It makes every login completely automatic","It requires different kinds of proof of identity","It allows anyone to access the account"],
-2,
-[
-"Incorrect. Multiple factors do not necessarily remove passwords.",
-"Incorrect. The purpose is stronger verification, not automatic access.",
-"Correct. Different kinds of evidence make it harder for an unauthorized person to pass authentication.",
-"Incorrect. Authentication is intended to restrict access to authorized users."
-]],
-
-[
-"Which option is an example of a biometric authentication method?",
-["A username","A password","A security code sent to a device","A fingerprint scan"],
-3,
-[
-"Incorrect. A username identifies an account but is not a biometric characteristic.",
-"Incorrect. A password is a knowledge factor.",
-"Incorrect. A code sent to a device is associated with possession.",
-"Correct. A fingerprint scan checks a physical characteristic."
-]],
-
-[
-"What is the main difference between authentication and authorization?",
-["Authentication verifies identity; authorization determines permitted access","Authentication stores files; authorization deletes them","Both terms mean exactly the same thing","Authorization verifies identity; authentication assigns permissions"],
-0,
-[
-"Correct. Authentication checks who a user is, while authorization determines what that user is allowed to do.",
-"Incorrect. These are not the definitions of either security process.",
-"Incorrect. They are related but have different purposes.",
-"Incorrect. This reverses the two definitions."
-]],
-
-[
-"A company wants to protect confidential files using encryption. What else is essential for authorized users to access the information?",
-["A larger monitor","Appropriate cryptographic key access","A faster keyboard","A different file name"],
-1,
-[
-"Incorrect. Monitor size does not provide access to encrypted information.",
-"Correct. Authorized users need the appropriate key or approved key-based process.",
-"Incorrect. Keyboard speed does not determine whether information can be decrypted.",
-"Incorrect. Changing a file name does not provide the required cryptographic key."
-]],
-
-[
-"A user knows the correct password but cannot access an account because a second verification step is required. What does this demonstrate?",
-["The password is a biometric factor","The account has no authentication","An additional authentication factor is required","The account is automatically public"],
-2,
-[
-"Incorrect. A password remains a knowledge factor.",
-"Incorrect. The account is using an authentication process.",
-"Correct. The system requires another proof of identity beyond the password.",
-"Incorrect. Additional verification does not make an account public."
-]],
-
-[
-"A company uses the same shared password for every employee. What is the most important security concern?",
-["The company may have too many printers","The passwords may be too short to display","The employees may use different keyboards","It becomes difficult to identify individual users and control access"],
-3,
-[
-"Incorrect. Printer quantity is unrelated to shared-account accountability.",
-"Incorrect. Password display length is not the main issue described.",
-"Incorrect. Keyboard differences do not create the main security concern.",
-"Correct. Shared credentials make individual accountability and access control more difficult."
-]],
-
-[
-"An organization encrypts sensitive information but gives the decryption key to every employee. What is the main weakness?",
-["Too many people may be able to access the protected information","Encryption automatically stops working when a key is shared","The information becomes impossible to read","The organization no longer needs user accounts"],
-0,
-[
-"Correct. Giving access to everyone weakens the protection because more people can decrypt the information.",
-"Incorrect. Sharing a key does not automatically disable encryption.",
-"Incorrect. The correct key allows information to be read.",
-"Incorrect. User accounts and access control are still important."
-]],
-
-[
-"A user enters a password and then confirms identity using a fingerprint. Which statement best describes this process?",
-["Two knowledge factors are being used","Two different authentication factor types are being combined","The fingerprint is a possession factor","The password is a biometric factor"],
-1,
-[
-"Incorrect. A password and fingerprint belong to different factor categories.",
-"Correct. The password is knowledge, and the fingerprint is biometric.",
-"Incorrect. A fingerprint is biometric, not possession.",
-"Incorrect. A password is knowledge, not biometric."
-]],
-
-[
-"A security system accepts a password but rejects the second verification step from an unregistered device. What is the best explanation?",
-["The password has become a biometric characteristic","The system has stopped using authentication","The possession requirement has not been satisfied","The user has automatically received administrator access"],
-2,
-[
-"Incorrect. The password remains a knowledge factor.",
-"Incorrect. The system is still performing authentication.",
-"Correct. The second step requires a recognized device or possession-based proof.",
-"Incorrect. Failing verification does not grant administrator permissions."
-]],
-
-[
-"A company must protect confidential information while allowing approved employees to use it. Which approach is strongest?",
-["Encrypt the information and manage access to the required keys","Give every employee the same unrestricted key","Remove authentication from the system","Store the information under a different file name"],
-0,
-[
-"Correct. Encryption protects the information, while controlled key access limits who can use it.",
-"Incorrect. Unrestricted shared keys weaken control over protected information.",
-"Incorrect. Removing authentication makes unauthorized access easier.",
-"Incorrect. A file name does not provide cryptographic protection."
-]],
-
-[
-"An employee's password is stolen, but the attacker cannot complete the login because a registered device is also required. What security principle is working?",
-["Using a longer username","Using possession as an additional factor","Using only biometric authentication","Removing the need for identity verification"],
-1,
-[
-"Incorrect. Username length is not the protection described.",
-"Correct. The registered device provides a possession factor beyond the stolen password.",
-"Incorrect. The scenario involves a device, not a biometric factor.",
-"Incorrect. The system is strengthening identity verification, not removing it."
-]],
-
-[
-"A team uses encryption to protect stored information. However, employees can still open every file regardless of their job role. Which improvement addresses this separate issue?",
-["Increase the file size","Change the computer wallpaper","Apply authorization rules based on employee permissions","Replace all passwords with usernames"],
-2,
-[
-"Incorrect. File size does not control employee permissions.",
-"Incorrect. Wallpaper has no security effect.",
-"Correct. Authorization rules determine which resources each employee is allowed to access.",
-"Incorrect. Usernames alone do not define permissions."
-]],
-
-[
-"A company uses a password, a fingerprint, and a registered device during account verification. Which statement is most accurate?",
-["All three are knowledge factors","All three are biometric factors","The device and fingerprint are both knowledge factors","The system combines knowledge, biometric, and possession factors"],
-3,
-[
-"Incorrect. Only the password is a knowledge factor.",
-"Incorrect. Only the fingerprint is biometric in this example.",
-"Incorrect. The device represents possession, not knowledge.",
-"Correct. The password is knowledge, the fingerprint is biometric, and the registered device is possession."
-]],
-
-[
-"A company protects its information with encryption and uses strong authentication. An employee can log in successfully but is not permitted to open a restricted file. Which explanation best fits?",
-["Authentication succeeded, but authorization denied access to that file","Encryption has failed because the employee logged in","The employee's password has become a biometric factor","The company must remove all access restrictions"],
-0,
-[
-"Correct. Identity verification can succeed while permission rules still prevent access to a particular resource.",
-"Incorrect. A successful login does not prove encryption has failed.",
-"Incorrect. A password remains a knowledge factor.",
-"Incorrect. Access restrictions are important for protecting restricted information."
-]]
-],
-
-/* LESSON 2: NETWORK SECURITY DESIGN */
-
-[
-[
-"What is the main purpose of a firewall?",
-["To increase the screen brightness","To monitor and control network traffic","To create computer accounts","To replace every network device"],
-1,
-[
-"Incorrect. Screen brightness is unrelated to network protection.",
-"Correct. A firewall applies security rules to monitor and control network traffic.",
-"Incorrect. Account creation is an identity-management function.",
-"Incorrect. A firewall does not replace network devices."
-]],
-
-[
-"What is an endpoint in a network?",
-["A type of password","A network-connected device","A building's entrance","A website address only"],
-1,
-[
-"Incorrect. A password is an authentication method, not a device.",
-"Correct. Endpoints include devices such as computers, laptops, and smartphones connected to a network.",
-"Incorrect. A physical building entrance is not a network endpoint.",
-"Incorrect. A website address is not itself an endpoint device."
-]],
-
-[
-"What is the main purpose of a VPN?",
-["To make a computer physically smaller","To remove all network passwords","To provide a more secure connection over a network","To replace the operating system"],
-2,
-[
-"Incorrect. A VPN does not change a device's physical size.",
-"Incorrect. VPNs do not remove the need for authentication.",
-"Correct. A VPN can create a protected connection for communication over a network.",
-"Incorrect. A VPN does not replace the operating system."
-]],
-
-[
-"What does DMZ stand for in network security?",
-["Digital Machine Zone","Data Management Zoom","Device Monitoring Zone","Demilitarized Zone"],
-3,
-[
-"Incorrect. This is not the standard expansion of DMZ.",
-"Incorrect. This is not the standard expansion of DMZ.",
-"Incorrect. This is not the standard expansion of DMZ.",
-"Correct. DMZ stands for Demilitarized Zone, a separate network segment used to isolate public-facing services."
-]],
-
-[
-"Why might an organization place a public web server in a DMZ?",
-["To separate public-facing services from its internal network","To give the server unrestricted access to every internal device","To remove the need for network security","To store employee passwords on public pages"],
-0,
-[
-"Correct. A DMZ creates separation between public-facing systems and the internal network.",
-"Incorrect. Unrestricted internal access would undermine the purpose of separation.",
-"Incorrect. A DMZ is part of a security design, not a replacement for all security controls.",
-"Incorrect. Public pages should not expose employee passwords."
-]],
-
-[
-"Which device is an example of an endpoint?",
-["A network security policy","A company rulebook","An employee's laptop connected to the network","A printed network diagram"],
-2,
-[
-"Incorrect. A policy is a set of rules, not a connected device.",
-"Incorrect. A rulebook is documentation, not a network endpoint.",
-"Correct. A connected laptop is an endpoint because it communicates with the network.",
-"Incorrect. A printed diagram is documentation, not a connected device."
-]],
-
-[
-"An employee works remotely and needs a protected connection to company resources. Which technology is most suitable?",
-["A larger monitor","A VPN","A new keyboard","A public social media account"],
-1,
-[
-"Incorrect. Monitor size does not secure a remote connection.",
-"Correct. A VPN can provide a protected connection to company network resources.",
-"Incorrect. A keyboard does not protect network communication.",
-"Incorrect. A public social media account is not a secure remote-access method."
-]],
-
-[
-"What is network segmentation used for?",
-["To make all devices publicly accessible","To remove all network boundaries","To divide a network into separate sections","To increase the physical distance between computers"],
-2,
-[
-"Incorrect. Public access is not the purpose of segmentation.",
-"Incorrect. Segmentation creates boundaries rather than removing them.",
-"Correct. Segmentation divides a network into sections to help control communication and limit exposure.",
-"Incorrect. Physical distance is not the definition of network segmentation."
-]],
-
-[
-"Which security tool is commonly used to filter incoming and outgoing network traffic?",
-["Firewall","Keyboard","Printer","Monitor"],
-0,
-[
-"Correct. A firewall filters traffic according to security rules.",
-"Incorrect. A keyboard is an input device.",
-"Incorrect. A printer produces physical output and does not filter network traffic as a firewall does.",
-"Incorrect. A monitor displays information but does not perform firewall filtering."
-]],
-
-[
-"A company wants its public website to be reachable from the Internet without placing it directly inside the internal network. What design is most appropriate?",
-["Put the website on an employee's personal laptop","Place the public-facing server in a DMZ","Disable all network separation","Give the website unrestricted access to internal databases"],
-1,
-[
-"Incorrect. A personal laptop is not an appropriate secure public server design.",
-"Correct. A DMZ can isolate the public-facing server from the internal network.",
-"Incorrect. Removing separation increases exposure.",
-"Incorrect. Unrestricted access to internal databases defeats the purpose of network isolation."
-]],
-
-[
-"Why are endpoints important in cybersecurity?",
-["They are always protected automatically","They cannot connect to the Internet","They can be entry points for security incidents","They replace the need for firewalls"],
-2,
-[
-"Incorrect. Endpoints are not automatically protected.",
-"Incorrect. Many endpoints connect to networks and the Internet.",
-"Correct. Endpoints can be targeted and need appropriate security controls.",
-"Incorrect. Endpoint security and firewalls have different roles and can work together."
-]],
-
-[
-"A remote employee connects to company resources using an unknown public network. Which choice can help protect the connection?",
-["Turn off the device screen","Use a VPN and follow company access rules","Share the account password with others","Disable all authentication"],
-1,
-[
-"Incorrect. Turning off the screen does not protect network communication.",
-"Correct. A VPN can help protect the connection, while access rules help control who can connect.",
-"Incorrect. Sharing passwords increases account security risks.",
-"Incorrect. Disabling authentication weakens access protection."
-]],
-
-[
-"A public web server is placed in a DMZ. Why should it still have limited access to the internal network?",
-["Because a DMZ server should control employee salaries","Because all public servers must access every internal device","Because network isolation should remain in place if the public server is compromised","Because the DMZ is intended to remove all security controls"],
-2,
-[
-"Incorrect. Salary management is unrelated to the network design principle.",
-"Incorrect. Giving access to every internal device would defeat isolation.",
-"Correct. Limiting access helps reduce the potential impact if the public-facing server is compromised.",
-"Incorrect. A DMZ is a security boundary, not a reason to remove controls."
-]],
-
-[
-"A company has laptops, smartphones, and desktop computers connected to its network. Which statement is correct?",
-["Only desktop computers are endpoints","All connected devices can be considered endpoints","Only the firewall is an endpoint","Smartphones cannot be endpoints"],
-1,
-[
-"Incorrect. Endpoints are not limited to desktop computers.",
-"Correct. Laptops, smartphones, and desktops can all be endpoints when connected to the network.",
-"Incorrect. A firewall is a network security device, not the only endpoint.",
-"Incorrect. Smartphones can be endpoints when connected to a network."
-]],
-
-[
-"A business uses a VPN but allows every employee to access every internal system. What important security principle is still missing?",
-["A larger Internet connection","More desktop computers","Access control and least-privilege permissions","A different screen design"],
-2,
-[
-"Incorrect. Internet connection size does not solve excessive access permissions.",
-"Incorrect. More computers do not improve access control.",
-"Correct. Users should receive only the access needed for their roles.",
-"Incorrect. Screen design is unrelated to network permissions."
-]],
-
-[
-"A company places its public website in a DMZ, protects its internal network with a firewall, and requires remote staff to use a VPN. What is the strongest explanation of this design?",
-["Each technology has a different role in layered network protection","The VPN makes the firewall unnecessary","The DMZ gives public users access to all internal resources","The firewall replaces the need to protect endpoints"],
-0,
-[
-"Correct. The DMZ isolates public services, the firewall controls traffic, and the VPN protects remote connections.",
-"Incorrect. A VPN does not replace the firewall's traffic-control role.",
-"Incorrect. A DMZ should not provide unrestricted access to internal resources.",
-"Incorrect. Endpoints still need their own security measures."
-]],
-
-[
-"A public server in a DMZ needs to communicate with one internal service. What is the most appropriate design?",
-["Allow unrestricted communication with the entire internal network","Permit only the specific required communication under security rules","Remove the DMZ and place everything on one network","Allow every Internet user to access the internal service"],
-1,
-[
-"Incorrect. Unrestricted communication weakens network separation.",
-"Correct. Limiting communication to the required service follows the principle of controlled access.",
-"Incorrect. Removing separation increases exposure.",
-"Incorrect. Internal services should not be made openly accessible to every Internet user."
-]],
-
-[
-"An organization secures its firewall but ignores employee laptops. One laptop becomes compromised and is used to access company resources. What does this situation show?",
-["Firewalls make endpoint protection unnecessary","Endpoints cannot affect network security","Endpoint security is an important part of overall network protection","A VPN automatically repairs compromised devices"],
-2,
-[
-"Incorrect. A firewall does not remove the need to secure endpoints.",
-"Incorrect. Endpoints can be used as routes into network resources.",
-"Correct. Network security depends on protecting connected devices as well as the network itself.",
-"Incorrect. A VPN protects a connection; it does not automatically repair an infected device."
-]],
-
-[
-"A company wants to expose a public website, allow employees to work remotely, and protect internal systems. Which design best meets all three needs?",
-["Place everything on one public network","Use a VPN for visitors only and remove internal restrictions","Put all employee devices in the DMZ","Use a DMZ for public services, VPN for approved remote access, and controlled internal network rules"],
-3,
-[
-"Incorrect. A single public network does not provide appropriate separation.",
-"Incorrect. A VPN for visitors does not solve the need to protect internal systems.",
-"Incorrect. Employee devices should not all be placed in a public-facing DMZ.",
-"Correct. This design uses each security component for its intended purpose and maintains controlled access."
-]],
-
-[
-"A company has a DMZ, firewall, VPN, and protected endpoints. A manager claims that these tools guarantee that no security incident can happen. Which response is most accurate?",
-["They reduce risks but do not guarantee that incidents are impossible","The manager is correct because multiple tools eliminate every risk","Only the VPN matters once a DMZ exists","Endpoint protection makes network monitoring unnecessary"],
-0,
-[
-"Correct. Security tools reduce risk through different layers, but no design can guarantee that incidents are impossible.",
-"Incorrect. Multiple controls improve protection but cannot eliminate every possible risk.",
-"Incorrect. The DMZ, firewall, VPN, and endpoint protection have different purposes.",
-"Incorrect. Endpoint protection does not remove the value of monitoring network activity."
-]]
-],
-
-/* LESSON 3: INCIDENT RESPONSE AND RISK MANAGEMENT */
-
-[
-[
-"What is a cybersecurity incident?",
-["A normal computer restart","An event that may affect the security of systems or information","A routine screen update","A change in keyboard settings"],
-1,
-[
-"Incorrect. A normal restart is not necessarily a security incident.",
-"Correct. A cybersecurity incident is an event that threatens or affects the confidentiality, integrity, or availability of systems or information.",
-"Incorrect. A screen update is not normally a security incident.",
-"Incorrect. Keyboard settings are not the definition of a cybersecurity incident."
-]],
-
-[
-"What is the first important step in responding to a suspected security incident?",
-["Ignore the warning","Share the alert publicly","Identify and assess the incident","Delete all company systems"],
-2,
-[
-"Incorrect. Ignoring a warning can allow a problem to continue.",
-"Incorrect. Publicly sharing an alert may expose sensitive information.",
-"Correct. The organization should identify and assess what has happened before choosing an appropriate response.",
-"Incorrect. Deleting all systems is not a suitable first response."
-]],
-
-[
-"What does containment aim to achieve during incident response?",
-["Stop or limit the spread and impact of the incident","Make the incident public immediately","Replace every employee's computer","Remove all security policies"],
-0,
-[
-"Correct. Containment limits the incident and helps prevent it from spreading further.",
-"Incorrect. Public announcements do not contain a security incident.",
-"Incorrect. Replacing every computer is not the general purpose of containment.",
-"Incorrect. Removing security policies would weaken protection."
-]],
-
-[
-"What is the purpose of recovery after a security incident?",
-["To ignore the affected services","To restore systems and operations safely","To remove all user accounts permanently","To stop collecting any information"],
-1,
-[
-"Incorrect. Ignoring affected services does not restore operations.",
-"Correct. Recovery focuses on safely restoring systems and normal operations.",
-"Incorrect. Permanently removing every account is not the purpose of recovery.",
-"Incorrect. Stopping all information collection is not a recovery process."
-]],
-
-[
-"What is risk management in cybersecurity?",
-["Avoiding all technology","Allowing every user unrestricted access","Identifying, evaluating, and addressing security risks","Removing the need for security planning"],
-2,
-[
-"Incorrect. Avoiding all technology is not a practical risk-management strategy.",
-"Incorrect. Unrestricted access increases security risk.",
-"Correct. Risk management involves understanding risks and selecting suitable ways to address them.",
-"Incorrect. Risk management depends on planning rather than removing it."
-]],
-
-[
-"Why are backups important?",
-["They make passwords unnecessary","They can help restore information after data loss","They prevent every possible security incident","They replace all security monitoring"],
-1,
-[
-"Incorrect. Backups do not replace authentication.",
-"Correct. Backups provide copies that can help restore information after loss or damage.",
-"Incorrect. Backups support recovery but do not prevent every incident.",
-"Incorrect. Monitoring and backups have different purposes."
-]],
-
-[
-"What is the purpose of incident documentation?",
-["To hide what happened from the response team","To record important details and actions taken","To delete evidence automatically","To prevent employees from reporting problems"],
-1,
-[
-"Incorrect. Documentation should support the response team, not hide information.",
-"Correct. Records help explain what happened, what actions were taken, and what should be improved.",
-"Incorrect. Documentation does not automatically delete evidence.",
-"Incorrect. Reporting problems is important for incident response."
-]],
-
-[
-"Which action is most appropriate after identifying a compromised account?",
-["Ignore it until the next scheduled review","Share its password with the team","Follow the response procedure to secure the account","Give the account additional permissions"],
-2,
-[
-"Incorrect. Ignoring a compromised account allows risk to continue.",
-"Incorrect. Sharing a password creates additional security problems.",
-"Correct. The account should be secured according to the organization's incident-response procedure.",
-"Incorrect. Additional permissions would increase the possible impact."
-]],
-
-[
-"What does a security risk assessment help an organization understand?",
-["Which risks are important and how they may affect operations","Which employees prefer different keyboards","How to remove every computer from the network","Which website has the most attractive design"],
-0,
-[
-"Correct. A risk assessment helps identify and evaluate possible threats and their impact.",
-"Incorrect. Keyboard preferences are not the purpose of a security risk assessment.",
-"Incorrect. Removing every computer is not the goal of risk assessment.",
-"Incorrect. Website appearance is unrelated to security risk evaluation."
-]],
-
-[
-"Why should organizations review their incident-response plans regularly?",
-["To make the documents longer","To keep procedures relevant as systems and risks change","To avoid training employees","To guarantee that incidents never happen"],
-1,
-[
-"Incorrect. Document length does not determine the quality of a response plan.",
-"Correct. Systems, threats, and business needs change, so response procedures should be reviewed.",
-"Incorrect. Employee awareness and training remain important.",
-"Incorrect. A plan improves readiness but cannot guarantee that incidents never occur."
-]],
-
-[
-"A company detects unusual activity on one device. What should it do before assuming the entire network is affected?",
-["Immediately shut down every device without assessment","Ignore the activity because it is on one device","Investigate the alert and determine its scope","Publish employee account details"],
-2,
-[
-"Incorrect. Shutting down everything without assessment may cause unnecessary disruption.",
-"Incorrect. Unusual activity should be investigated.",
-"Correct. The organization should determine what is affected and how serious the incident may be.",
-"Incorrect. Publishing account details creates further security risks."
-]],
-
-[
-"An organization discovers that a security incident has spread to several devices. Which response goal is most relevant at this stage?",
-["Improve the office decoration","Contain the incident to limit further spread","Increase the number of user accounts","Disable all future security reporting"],
-1,
-[
-"Incorrect. Office decoration does not address the incident.",
-"Correct. Containment aims to limit the incident's spread and impact.",
-"Incorrect. Creating more accounts does not contain the incident.",
-"Incorrect. Reporting is important during response and should not be disabled."
-]],
-
-[
-"A company restores its services but does not investigate how the incident happened. What important opportunity may be missed?",
-["The chance to improve controls and reduce similar future incidents","The chance to make the network physically larger","The ability to remove every employee account","The ability to stop using all computers"],
-0,
-[
-"Correct. Reviewing the cause helps identify weaknesses and improve future protection.",
-"Incorrect. Physical network size does not address the missed learning opportunity.",
-"Incorrect. Removing all accounts is not the purpose of incident review.",
-"Incorrect. Stopping all computer use is not a practical improvement plan."
-]],
-
-[
-"A business has limited resources and several possible security risks. What should guide its priorities?",
-["The order in which employees mention them","The appearance of the affected devices","The likelihood and potential impact of each risk","The age of the office furniture"],
-2,
-[
-"Incorrect. The order of employee comments does not reliably measure risk.",
-"Incorrect. Device appearance does not determine the severity of a security risk.",
-"Correct. Risk priorities should consider both how likely an event is and how serious its impact could be.",
-"Incorrect. Office furniture age is unrelated to cybersecurity risk."
-]],
-
-[
-"A company has backups but discovers that the backup files cannot be restored successfully. What lesson does this reveal?",
-["Having backup files alone is enough","Backup restoration should be tested regularly","Recovery planning is unnecessary","Backups should never be stored separately"],
-1,
-[
-"Incorrect. Backup files are useful only if they can be restored when needed.",
-"Correct. Regular restoration tests help confirm that backups are usable during recovery.",
-"Incorrect. Backups are part of recovery planning, not a replacement for it.",
-"Incorrect. Appropriate separate storage can help protect backup copies."
-]],
-
-[
-"A company detects a security incident, isolates the affected device, removes the cause, and restores normal services. Which sequence best describes these actions?",
-["Recovery, prevention, detection, reporting","Detection, containment, eradication, recovery","Containment, recovery, detection, prevention","Reporting, recovery, detection, containment"],
-1,
-[
-"Incorrect. This order does not follow the normal incident-response progression.",
-"Correct. The sequence moves from identifying the incident to limiting it, removing the cause, and restoring services.",
-"Incorrect. Detection should occur before containment and recovery.",
-"Incorrect. This order places recovery before the incident has been properly handled."
-]],
-
-[
-"A company focuses only on preventing incidents and has no response plan. An incident occurs and employees do not know what to do. What is the main weakness?",
-["The company has too many security tools","Prevention makes response planning unnecessary","The organization is not prepared to respond and recover effectively","The incident must be harmless because a plan is missing"],
-2,
-[
-"Incorrect. The number of tools is not the main issue described.",
-"Incorrect. Prevention cannot guarantee that incidents will never happen.",
-"Correct. Organizations need response procedures so people can act effectively when incidents occur.",
-"Incorrect. The absence of a plan does not make an incident harmless."
-]],
-
-[
-"A company experiences an incident that affects a critical service. It restores the service quickly but does not check whether the original cause remains. What is the strongest concern?",
-["The service may be affected again if the cause was not addressed","The company has completed every response stage automatically","Restoring the service means the incident never happened","The organization no longer needs to monitor the system"],
-0,
-[
-"Correct. Recovery without addressing the cause may allow the same problem to happen again.",
-"Incorrect. Restoring a service does not automatically complete every response activity.",
-"Incorrect. Recovery does not erase the fact that an incident occurred.",
-"Incorrect. Monitoring remains important after recovery."
-]],
-
-[
-"A risk assessment identifies a low-likelihood event that could cause severe disruption to a critical service. How should the organization evaluate it?",
-["Ignore it because it is unlikely","Consider both its likelihood and its potential impact","Treat every risk as equally serious","Wait until the event occurs before planning"],
-1,
-[
-"Incorrect. Low likelihood does not mean a risk has no importance.",
-"Correct. Risk assessment considers likelihood and impact together, especially for critical services.",
-"Incorrect. Different risks can have different levels of likelihood and impact.",
-"Incorrect. Planning before an incident is part of effective risk management."
-]],
-
-[
-"After a major incident, an organization reviews its response records, tests its backups, updates its procedures, and trains employees. What does this demonstrate?",
-["The organization is removing all security controls","The organization is relying only on prevention","The organization is learning from the incident and improving its readiness","The organization is making future incidents impossible"],
-2,
-[
-"Incorrect. Reviewing and improving procedures does not mean removing security controls.",
-"Incorrect. The actions go beyond prevention and include recovery and readiness.",
-"Correct. Reviewing records, testing backups, updating plans, and training employees all improve future incident response.",
-"Incorrect. These actions reduce risk and improve readiness, but cannot guarantee that incidents are impossible."
-]]
-]
-
 ];
 
-const levels = [
-  "EASY","EASY","EASY","EASY","EASY",
-  "MEDIUM","MEDIUM","MEDIUM","MEDIUM","MEDIUM",
-  "HARD","HARD","HARD","HARD","HARD",
-  "EXTREMELY HARD","EXTREMELY HARD","EXTREMELY HARD",
-  "EXTREMELY HARD","EXTREMELY HARD"
-];
-
-function startQuiz(lessonIndex) {
-  const area = document.getElementById("quiz" + lessonIndex);
-  const questions = quizzes[lessonIndex];
-
-  area.style.display = "block";
-
-  let html = `
-    <h2>Lesson Quiz</h2>
-    <p><strong>20 Questions</strong> | Total Marks: 20</p>
-    <p>Questions become progressively more challenging.</p>
-    <div id="questions${lessonIndex}">
-  `;
-
-  questions.forEach((item, index) => {
-    html += `
-      <div class="question" id="q${lessonIndex}_${index}">
-        <span class="question-level">
-          ${levels[index]} - QUESTION ${index + 1}
-        </span>
-        <h3>${index + 1}. ${item[0]}</h3>
-    `;
-
-    item[1].forEach((option, optionIndex) => {
-      const letter = String.fromCharCode(65 + optionIndex);
-
-      html += `
-        <label class="option">
-          <input type="radio"
-            name="lesson${lessonIndex}_q${index}"
-            value="${optionIndex}">
-          <strong>${letter}.</strong> ${option}
-        </label>
-      `;
-    });
-
-    html += `
-        <div class="explanation" id="explain${lessonIndex}_${index}"></div>
-      </div>
-    `;
-  });
-
-  html += `
-    </div>
-    <button id="submit${lessonIndex}" onclick="submitQuiz(${lessonIndex})">
-      Submit Answers
-    </button>
-    <button onclick="closeQuiz(${lessonIndex})">Close Quiz</button>
-    <div class="result" id="result${lessonIndex}"></div>
-  `;
-
-  area.innerHTML = html;
-  area.scrollIntoView({ behavior: "smooth", block: "start" });
+function shuffle(array){
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
 }
 
-function submitQuiz(lessonIndex) {
-  const questions = quizzes[lessonIndex];
-  let score = 0;
-  let unanswered = [];
+onAuthStateChanged(auth,user=>{
+ document.getElementById("loading").classList.add("hidden");
+ if(!user){
+  document.getElementById("loginNotice").classList.remove("hidden");
+  document.getElementById("main").classList.add("hidden");
+  return;
+ }
+ currentUser=user;
+ document.getElementById("loginNotice").classList.add("hidden");
+ document.getElementById("main").classList.remove("hidden");
+});
 
-  questions.forEach((item, index) => {
-    const selected = document.querySelector(
-      `input[name="lesson${lessonIndex}_q${index}"]:checked`
-    );
+window.startQuiz=function(index){
+ currentLesson=index;
+ submitted=false;
+ currentQuestions=shuffle(lessons[index].questions).slice(0,10)
+  .map(item=>({...item,options:shuffle(item.options)}));
 
-    if (!selected) unanswered.push(index + 1);
+ document.getElementById("quizTitle").textContent=lessons[index].name;
+ document.getElementById("quizDescription").textContent=
+  "Choose one answer for each question. You have 10 questions.";
+ document.getElementById("resultArea").innerHTML="";
+
+ const area=document.getElementById("questions");
+ area.innerHTML="";
+
+ currentQuestions.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="question";
+
+  const p=document.createElement("p");
+  p.textContent=(i+1)+". "+q.question;
+  div.appendChild(p);
+
+  q.options.forEach(option=>{
+   const label=document.createElement("label");
+   label.className="option";
+
+   const radio=document.createElement("input");
+   radio.type="radio";
+   radio.name="question"+i;
+   radio.value=option;
+
+   label.appendChild(radio);
+   label.appendChild(document.createTextNode(option));
+   div.appendChild(label);
   });
 
-  if (unanswered.length > 0) {
-    alert("Please answer all 20 questions before submitting.");
-    return;
-  }
+  area.appendChild(div);
+ });
 
-  questions.forEach((item, index) => {
-    const selected = document.querySelector(
-      `input[name="lesson${lessonIndex}_q${index}"]:checked`
-    );
+ document.getElementById("quizArea").classList.remove("hidden");
+ document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
+};
 
-    const selectedAnswer = Number(selected.value);
-    const correctAnswer = item[2];
+window.closeQuiz=function(){
+ document.getElementById("quizArea").classList.add("hidden");
+ document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
+};
 
-    const questionBox = document.getElementById(
-      `q${lessonIndex}_${index}`
-    );
+window.submitQuiz=async function(){
+ if(submitted)return;
 
-    const options = questionBox.querySelectorAll(".option");
+ let score=0;
+ let unanswered=0;
 
-    options.forEach((option, optionIndex) => {
-      const input = option.querySelector("input");
-      input.disabled = true;
+ currentQuestions.forEach((q,i)=>{
+  const selected=document.querySelector(
+   'input[name="question'+i+'"]:checked'
+  );
+  if(!selected)unanswered++;
+  else if(selected.value===q.correct)score++;
+ });
 
-      if (optionIndex === correctAnswer) {
-        option.classList.add("correct");
-      }
+ if(unanswered>0){
+  alert("Please answer all questions before submitting.");
+  return;
+ }
 
-      if (optionIndex === selectedAnswer &&
-          selectedAnswer !== correctAnswer) {
-        option.classList.add("wrong");
-      }
-    });
+ submitted=true;
+ const total=currentQuestions.length;
+ const percentage=Math.round((score/total)*100);
+ const resultArea=document.getElementById("resultArea");
 
-    if (selectedAnswer === correctAnswer) {
-      score++;
-    }
+ resultArea.innerHTML=
+  '<div class="result"><h2>Your Result</h2>'+
+  '<h3>'+score+' / '+total+'</h3>'+
+  '<p>Percentage: '+percentage+'%</p>'+
+  '<p id="saveStatus">Saving your result...</p></div>';
 
-    const explanation = document.getElementById(
-      `explain${lessonIndex}_${index}`
-    );
+ document.querySelectorAll("#questions input").forEach(input=>{
+  input.disabled=true;
+ });
 
-    let explanationHTML = `
-      <p>
-        <strong>
-          ${selectedAnswer === correctAnswer
-            ? "Correct Answer!"
-            : "Incorrect Answer"}
-        </strong>
-      </p>
+ try{
+  await addDoc(
+   collection(db,"users",currentUser.uid,"quizResults"),
+   {
+    unit:"Unit Two",
+    lesson:lessons[currentLesson].name,
+    score:score,
+    totalQuestions:total,
+    percentage:percentage,
+    submittedAt:serverTimestamp()
+   }
+  );
 
-      <p><strong>Your answer:</strong>
-        ${String.fromCharCode(65 + selectedAnswer)}.
-        ${item[1][selectedAnswer]}
-      </p>
-
-      <p><strong>Correct answer:</strong>
-        ${String.fromCharCode(65 + correctAnswer)}.
-        ${item[1][correctAnswer]}
-      </p>
-
-      <hr>
-      <strong>Why is each answer right or wrong?</strong>
-    `;
-
-    item[1].forEach((option, optionIndex) => {
-      const letter = String.fromCharCode(65 + optionIndex);
-      const isCorrect = optionIndex === correctAnswer;
-
-      explanationHTML += `
-        <p>
-          <strong>${letter}. ${option}</strong><br>
-          <span style="color:${isCorrect ? '#4B8B63' : '#C45B55'};">
-            ${isCorrect ? "Correct: " : "Incorrect: "}
-            ${item[3][optionIndex]}
-          </span>
-        </p>
-      `;
-    });
-
-    explanation.innerHTML = explanationHTML;
-    explanation.style.display = "block";
-  });
-
-  const percentage = (score / 20) * 100;
-
-  let message = "";
-
-  if (score >= 18) {
-    message = "Outstanding! Excellent performance!";
-  } else if (score >= 15) {
-    message = "Very Good! You understand the lesson well.";
-  } else if (score >= 11) {
-    message = "Good effort! Keep improving.";
-  } else if (score >= 7) {
-    message = "You need more practice. Review the lesson.";
-  } else {
-    message = "Keep studying and try again!";
-  }
-
-  const result = document.getElementById("result" + lessonIndex);
-
-  result.style.display = "block";
-
-  result.innerHTML = `
-    <h3>Quiz Result</h3>
-    <p><strong>Your Score: ${score} / 20</strong></p>
-    <p>Percentage: ${percentage}%</p>
-    <p>${message}</p>
-    <hr>
-    <strong>Review your answers above.</strong>
-    <p>Green = Correct answer</p>
-    <p>Red = Your incorrect answer</p>
-    <p>Every question includes an explanation for all four choices.</p>
-  `;
-
-  document.getElementById("submit" + lessonIndex).style.display = "none";
-
-  result.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function closeQuiz(lessonIndex) {
-  const area = document.getElementById("quiz" + lessonIndex);
-  area.innerHTML = "";
-  area.style.display = "none";
-}
-
+  document.getElementById("saveStatus").textContent=
+   "Your result was successfully saved.";
+ }catch(error){
+  console.error(error);
+  document.getElementById("saveStatus").textContent=
+   "Your result could not be saved. Please check your connection and try again.";
+ }
+};
 </script>
-
 </body>
 </html>
