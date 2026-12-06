@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +6,7 @@
 <title>Unit One - Information Technology and Society</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -20,160 +17,166 @@ body {
 }
 
 header {
-  text-align: center;
-  padding: 25px 15px;
-  margin-bottom: 25px;
   background: #1B2A41;
-  color: #F5F0E8;
-  border-radius: 16px;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 25px;
 }
 
-header h1 {
-  margin: 0 0 10px;
-}
-
-header p {
-  margin: 0;
-  color: #D8C5A5;
-}
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; color: #E8DFD0; }
 
 .container {
   max-width: 950px;
   margin: auto;
 }
 
-.lesson {
+.lesson-card {
   background: white;
-  border: 1px solid #D8C5A5;
-  border-radius: 15px;
+  border: 1px solid #E8DFD0;
+  border-radius: 12px;
   padding: 22px;
   margin-bottom: 22px;
-  box-shadow: 0 4px 12px rgba(27,42,65,.07);
+  box-shadow: 0 3px 10px rgba(27,42,65,0.06);
 }
 
-.lesson h2 {
-  margin-top: 0;
-  color: #1B2A41;
-}
+.lesson-card h2 { margin-top: 0; }
+.lesson-card p { line-height: 1.6; }
 
-.lesson p {
-  line-height: 1.7;
+.lesson-number {
+  color: #8A7658;
+  font-size: 14px;
+  font-weight: bold;
 }
 
 button {
-  border: none;
-  border-radius: 9px;
-  padding: 12px 18px;
-  margin: 5px 4px 5px 0;
   background: #D8C5A5;
   color: #1B2A41;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 18px;
   font-family: Georgia, serif;
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
+  margin: 6px 5px 6px 0;
+  transition: 0.2s;
 }
 
-button:hover {
-  background: #C5AD83;
-}
+button:hover { background: #C7B18D; }
 
 button:disabled {
-  opacity: .6;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-.quiz {
+.quiz-area {
   display: none;
   margin-top: 20px;
   padding-top: 18px;
-  border-top: 1px solid #D8C5A5;
+  border-top: 1px solid #E8DFD0;
 }
 
 .question {
   background: #F5F0E8;
-  padding: 16px;
-  border-radius: 12px;
-  margin-bottom: 17px;
+  border: 1px solid #E8DFD0;
+  border-radius: 9px;
+  padding: 15px;
+  margin-bottom: 15px;
 }
 
 .question h3 {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.5;
+  margin-top: 0;
 }
 
-.level {
+.question-level {
   display: inline-block;
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: #D8C5A5;
   font-size: 12px;
   font-weight: bold;
+  color: #806A49;
+  margin-bottom: 9px;
 }
 
 .option {
   display: block;
-  width: 100%;
-  text-align: left;
-  margin: 8px 0;
   background: white;
-  border: 1px solid #D8C5A5;
-  font-weight: normal;
+  border: 1px solid #E8DFD0;
+  border-radius: 7px;
+  padding: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+  line-height: 1.4;
 }
 
-.option:hover {
-  background: #F5EAD8;
+.option:hover { background: #F1E8D8; }
+
+.option input {
+  margin-right: 8px;
+  accent-color: #1B2A41;
 }
 
 .option.correct {
-  background: #D8EBD8;
-  border: 2px solid #39834A;
+  border: 2px solid #4B8B63;
+  background: #EAF4EC;
 }
 
-.option.incorrect {
-  background: #F4DADA;
-  border: 2px solid #B34242;
+.option.wrong {
+  border: 2px solid #C45B55;
+  background: #FBEDEC;
 }
 
 .explanation {
   display: none;
-  margin-top: 12px;
-  padding: 12px;
   background: white;
-  border-left: 4px solid #D8C5A5;
-  border-radius: 7px;
+  border: 1px solid #D8C5A5;
+  border-radius: 8px;
+  padding: 13px;
+  margin-top: 12px;
   line-height: 1.6;
 }
 
+.explanation p { margin: 7px 0; }
+
 .result {
   display: none;
-  padding: 20px;
-  margin-top: 20px;
-  border-radius: 12px;
-  background: #1B2A41;
-  color: white;
+  background: #F5F0E8;
+  border: 1px solid #D8C5A5;
+  border-radius: 9px;
+  padding: 18px;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+
+.result h3 { margin-top: 0; }
+
+.firebase-status {
   text-align: center;
-}
-
-.result h2 {
-  color: #D8C5A5;
-}
-
-.status {
+  padding: 10px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #E8DFD0;
   font-size: 14px;
-  margin-top: 10px;
-  color: #1B2A41;
 }
 
 footer {
   text-align: center;
+  color: #6B7280;
   padding: 20px;
-  color: #1B2A41;
+  margin-top: 20px;
 }
 
-@media(max-width:600px) {
-  body { padding: 10px; }
-  .lesson { padding: 16px; }
-  button { width: 100%; }
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  .lesson-card { padding: 16px; }
+  button {
+    width: 100%;
+    margin: 5px 0;
+  }
 }
 </style>
 </head>
@@ -182,22 +185,139 @@ footer {
 
 <header>
   <h1>Unit One</h1>
-  <h2>Information Technology and Society</h2>
-  <p>Programming and Artificial Intelligence</p>
+  <p>Information Technology and Society</p>
 </header>
 
-<div class="container" id="lessons"></div>
+<div class="container">
+
+<div class="firebase-status" id="firebaseStatus">
+  Connecting to Firebase...
+</div>
+
+<section class="lesson-card">
+  <span class="lesson-number">LESSON 01</span>
+  <h2>Development of Information Technology</h2>
+  <p>Learn about the development of computers, the Internet, mobile phones, cloud computing, and the major stages of information technology.</p>
+  <button onclick="watchLesson('Development of Information Technology')">Watch Lessons on YouTube</button>
+  <button onclick="startQuiz(0)">Start Quiz</button>
+  <div class="quiz-area" id="quiz0"></div>
+</section>
+
+<section class="lesson-card">
+  <span class="lesson-number">LESSON 02</span>
+  <h2>How Artificial Intelligence Works</h2>
+  <p>Understand artificial intelligence, machine learning, data, algorithms, and generative AI.</p>
+  <button onclick="watchLesson('How Artificial Intelligence Works')">Watch Lessons on YouTube</button>
+  <button onclick="startQuiz(1)">Start Quiz</button>
+  <div class="quiz-area" id="quiz1"></div>
+</section>
+
+<section class="lesson-card">
+  <span class="lesson-number">LESSON 03</span>
+  <h2>AI in Daily Life and Industry</h2>
+  <p>Explore how artificial intelligence is used in education, healthcare, transportation, business, and everyday activities.</p>
+  <button onclick="watchLesson('AI in Daily Life and Industry')">Watch Lessons on YouTube</button>
+  <button onclick="startQuiz(2)">Start Quiz</button>
+  <div class="quiz-area" id="quiz2"></div>
+</section>
+
+<section class="lesson-card">
+  <span class="lesson-number">LESSON 04</span>
+  <h2>Ethical Issues with AI</h2>
+  <p>Discover important ethical issues related to artificial intelligence, including privacy, bias, fairness, and responsibility.</p>
+  <button onclick="watchLesson('Ethical Issues with Artificial Intelligence')">Watch Lessons on YouTube</button>
+  <button onclick="startQuiz(3)">Start Quiz</button>
+  <div class="quiz-area" id="quiz3"></div>
+</section>
+
+</div>
 
 <footer>
-  Unit One - Programming and AI
+  Information Technology and Society - Unit One
 </footer>
 
-<script>
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import { getAuth, onAuthStateChanged }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import { getFirestore, collection, addDoc, serverTimestamp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyADnpLtvv3sKjeTMbInBbx7KgJh9JjlNs",
+  authDomain: "programming-ai-platform.firebaseapp.com",
+  projectId: "programming-ai-platform",
+  storageBucket: "programming-ai-platform.firebasestorage.app",
+  messagingSenderId: "690483595941",
+  appId: "1:690483595941:web:cfdac31fc3cffaa52c9b4c",
+  measurementId: "G-2XGZD9XX0W"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
 window.currentUser = null;
 
 window.firebaseReady = new Promise((resolve) => {
-  window.resolveFirebaseReady = resolve;
+  onAuthStateChanged(auth, (user) => {
+    window.currentUser = user;
+
+    const status = document.getElementById("firebaseStatus");
+
+    if (user) {
+      status.textContent = "Connected to Firebase - Signed in";
+    } else {
+      status.textContent = "Please sign in to save your quiz results.";
+    }
+
+    resolve(user);
+  });
 });
+
+window.saveQuizResult = async function(
+  lessonIndex,
+  score,
+  totalQuestions
+) {
+  await window.firebaseReady;
+
+  if (!window.currentUser) {
+    alert("Please sign in before submitting your quiz. Your score was not saved.");
+    return false;
+  }
+
+  try {
+    await addDoc(
+      collection(
+        db,
+        "users",
+        window.currentUser.uid,
+        "quizResults"
+      ),
+      {
+        unit: "Unit One",
+        lesson: lessonNames[lessonIndex],
+        score: score,
+        totalQuestions: totalQuestions,
+        percentage: Math.round(
+          (score / totalQuestions) * 100
+        ),
+        submittedAt: serverTimestamp()
+      }
+    );
+
+    return true;
+
+  } catch (error) {
+    console.error("Firebase save error:", error);
+    alert("Could not save your result. Please try again.");
+    return false;
+  }
+};
 
 const lessonNames = [
   "Development of Information Technology",
@@ -207,459 +327,924 @@ const lessonNames = [
 ];
 
 window.lessonNames = lessonNames;
+</script>
 
-const lessons = [
-{
-title: "1. Development of Information Technology",
-description: "Learn about the development of information technology through different historical periods.",
-topic: "Development of Information Technology Programming and AI",
-questions: [
-{q:"Which technology was commonly used in computers between 1940 and 1960?",a:["Vacuum tubes","Personal computers","Cloud computing","Smartphones"],c:0,e:"Vacuum tubes were used in early computers during this period. Personal computers, cloud computing and smartphones appeared later."},
-{q:"What was an important development between 1960 and 1980?",a:["The invention of cloud computing","The appearance of personal computers","The invention of smartphones","The appearance of social media"],c:1,e:"Personal computers became an important development. Cloud computing and smartphones became widespread later."},
-{q:"What major development became important during the 1990s?",a:["Vacuum tubes","Personal computers only","The Internet and the World Wide Web","Cloud computing"],c:2,e:"The Internet and World Wide Web expanded greatly during the 1990s."},
-{q:"Which technology became increasingly important during the 2000s?",a:["Vacuum tubes","Mobile phones","Mainframe computers only","Mechanical calculators"],c:1,e:"Mobile phones became increasingly widespread during the 2000s."},
-{q:"Which technology became important during the 2010s?",a:["Vacuum tubes","Punch cards","Cloud computing","Mechanical typewriters"],c:2,e:"Cloud computing became a major technology during the 2010s."},
-{q:"What is information technology mainly concerned with?",a:["Processing and communicating information","Only manufacturing machines","Only building houses","Only producing electricity"],c:0,e:"Information technology involves using digital systems to process, store and communicate information."},
-{q:"What was a major limitation of early computers?",a:["They were too small","They used advanced cloud services","They were large and expensive","They had unlimited memory"],c:2,e:"Early computers were often large, expensive and required significant space."},
-{q:"What does PC stand for?",a:["Private Connection","Personal Computer","Program Control","Primary Cloud"],c:1,e:"PC stands for Personal Computer."},
-{q:"What is the World Wide Web?",a:["A type of computer processor","A system of connected web pages and resources","A computer battery","An operating system"],c:1,e:"The Web provides connected pages and resources that can be accessed through the Internet."},
-{q:"Which statement best describes cloud computing?",a:["Storing and accessing computing services over the Internet","Using only offline calculators","Removing all computer networks","Replacing every computer with a phone"],c:0,e:"Cloud computing provides services such as storage and processing through Internet-based systems."},
-{q:"Which sequence best represents the historical development described in this unit?",a:["Cloud computing, vacuum tubes, Internet, PCs","Vacuum tubes, PCs, Internet and Web, mobile phones, cloud computing","Mobile phones, PCs, vacuum tubes, cloud computing","Internet, vacuum tubes, PCs, mobile phones"],c:1,e:"The sequence follows the historical periods: vacuum tubes, PCs, Internet and Web, mobile phones, then cloud computing."},
-{q:"Why did personal computers change people's lives?",a:["They made computing more accessible to individuals","They stopped communication","They removed the need for information","They made computers impossible to use"],c:0,e:"Personal computers allowed more individuals to use computing technology."},
-{q:"Which technology allows users to access online services from different devices?",a:["Vacuum tubes","Cloud computing","Paper files","Mechanical switches"],c:1,e:"Cloud services can be accessed through connected devices over the Internet."},
-{q:"What is one important effect of the Internet?",a:["It prevents communication","It connects people and information worldwide","It removes all digital data","It works only without networks"],c:1,e:"The Internet supports worldwide communication and information sharing."},
-{q:"Which period is associated with the appearance of the Internet and Web in this unit?",a:["1940s","1960s","1990s","2010s"],c:2,e:"The 1990s are associated with the expansion of the Internet and Web."},
-{q:"Which of the following is an example of information technology?",a:["A digital database","A wooden chair","A paper cup","A manual broom"],c:0,e:"A digital database is used to store and organize information."},
-{q:"How did mobile phones contribute to technological development?",a:["They reduced communication options","They made communication more portable","They eliminated the Internet","They replaced all computers"],c:1,e:"Mobile phones made communication more portable and accessible."},
-{q:"Why is the history of IT important?",a:["It explains how technology developed and affected society","It proves technology never changes","It describes only old machines","It removes the need to learn technology"],c:0,e:"Studying IT history helps us understand technological progress and its effects on society."},
-{q:"Which development helped people access computing resources without owning powerful local hardware?",a:["Cloud computing","Vacuum tubes","Typewriters","Paper notebooks"],c:0,e:"Cloud computing allows people to use remote computing resources."},
-{q:"What is the best description of technological development?",a:["A process that never changes","A continuous improvement in tools and systems","A return to manual work only","The removal of communication"],c:1,e:"Technology develops over time through new tools, systems and improvements."}
-]
-},
-{
-title: "2. How Artificial Intelligence Works",
-description: "Understand data, algorithms, models, machine learning, training and inference.",
-topic: "How Artificial Intelligence Works Programming and AI",
-questions: [
-{q:"What is Artificial Intelligence?",a:["Technology that enables machines to perform tasks requiring human-like intelligence","A type of printer","A computer cable","A storage device"],c:0,e:"AI enables computer systems to perform tasks such as learning, recognizing patterns and making predictions."},
-{q:"What is data in AI?",a:["Information used by AI systems","A computer screen","A type of keyboard","An electrical cable"],c:0,e:"Data is the information used to train or operate AI systems."},
-{q:"What is an algorithm?",a:["A set of steps used to solve a problem","A computer monitor","A storage battery","A social media account"],c:0,e:"An algorithm is a sequence of instructions or steps for solving a problem."},
-{q:"What is a machine learning model?",a:["A system trained to identify patterns and make predictions","A computer desk","A type of network cable","A paper document"],c:0,e:"A machine learning model learns patterns from data and uses them to make predictions."},
-{q:"What happens during training?",a:["The model learns patterns from data","The computer is switched off","All data is deleted","The screen changes color"],c:0,e:"During training, the model processes examples and adjusts its internal parameters."},
-{q:"What is inference?",a:["Using a trained model to produce an output","Deleting a model","Building a keyboard","Turning off the Internet"],c:0,e:"Inference is the process of using a trained model to make predictions or generate outputs."},
-{q:"Why is data quality important in AI?",a:["Poor data can lead to unreliable results","Data quality never matters","AI does not use data","It changes the computer color"],c:0,e:"The quality of training data affects how well an AI model performs."},
-{q:"What does a model learn during machine learning?",a:["Patterns and relationships in data","How to physically move a computer","How to manufacture electricity","How to replace the Internet"],c:0,e:"Machine learning identifies useful patterns and relationships from examples."},
-{q:"What is a prediction in AI?",a:["An estimated output based on learned patterns","A computer's physical size","A type of keyboard","A network password"],c:0,e:"A prediction is an output estimated by a model using its learned patterns."},
-{q:"What is the purpose of testing an AI model?",a:["To evaluate its performance on data","To change the screen brightness","To delete its algorithm","To stop all processing"],c:0,e:"Testing helps measure how well the model performs on data it did not train on."},
-{q:"What is generalization?",a:["The ability to perform well on new, unseen data","Memorizing only training examples","Deleting all training data","Using only one answer"],c:0,e:"Generalization means that a model can apply what it learned to new examples."},
-{q:"What can happen when a model memorizes training data too closely?",a:["Overfitting","Cloud storage","Networking","Data encryption"],c:0,e:"Overfitting occurs when a model learns training examples too closely and performs poorly on new data."},
-{q:"Why should training data be representative?",a:["It should reflect the situations where the model will be used","It should contain only one example","It should always be empty","It should never change"],c:0,e:"Representative data helps a model learn patterns that apply to real-world situations."},
-{q:"Which is an example of supervised learning?",a:["Learning from labeled examples","Learning without any data","Turning off a model","Deleting labels"],c:0,e:"Supervised learning uses examples that include the correct labels or answers."},
-{q:"What is the role of an AI model after training?",a:["It uses learned patterns to process new inputs","It becomes a physical computer","It stops needing instructions","It deletes the dataset automatically"],c:0,e:"A trained model applies learned patterns to new inputs."},
-{q:"What is a dataset?",a:["A collection of data","A computer mouse","A screen resolution","A programming keyboard"],c:0,e:"A dataset is an organized collection of information used for analysis or machine learning."},
-{q:"What is the relationship between an algorithm and a model?",a:["An algorithm describes a learning procedure; a model is the learned result","They are always physical devices","They are unrelated to AI","A model is always a keyboard"],c:0,e:"The algorithm describes how learning happens, while the model contains the learned patterns."},
-{q:"Why should AI results be evaluated?",a:["To check accuracy, reliability and performance","To make the computer heavier","To remove all information","To avoid testing"],c:0,e:"Evaluation helps determine whether the system produces useful and reliable results."},
-{q:"What is a feature in machine learning?",a:["An input characteristic used by a model","A computer brand","A type of battery","A website address"],c:0,e:"Features are the input characteristics that a model uses to identify patterns."},
-{q:"Which statement about AI is correct?",a:["AI systems depend on data, algorithms and models","AI always gives perfect answers","AI never needs evaluation","AI works without any input"],c:0,e:"AI systems use data and computational methods, and their results should be evaluated."}
-]
-},
-{
-title: "3. AI in Daily Life and Industry",
-description: "Explore how AI is used in recommendations, healthcare, manufacturing, navigation and more.",
-topic: "AI in Daily Life and Industry Programming and AI",
-questions: [
-{q:"How do recommendation systems use AI?",a:["They suggest content based on user interests and behavior","They manufacture phones","They repair roads","They print books"],c:0,e:"Recommendation systems analyze patterns in user activity to suggest relevant content."},
-{q:"How can AI help in healthcare?",a:["By supporting medical image analysis","By replacing every hospital","By stopping medical research","By removing patient records"],c:0,e:"AI can assist healthcare professionals by analyzing images and supporting decisions."},
-{q:"How is AI used in manufacturing?",a:["Monitoring equipment and identifying defects","Writing paper letters only","Replacing all factories with websites","Removing quality checks"],c:0,e:"AI can help detect defects and monitor production processes."},
-{q:"How can AI improve navigation?",a:["By analyzing traffic and suggesting routes","By switching off roads","By removing maps","By stopping GPS signals"],c:0,e:"Navigation systems can use AI to analyze traffic and recommend routes."},
-{q:"What is predictive maintenance?",a:["Using data to predict when equipment may need maintenance","Repairing everything randomly","Ignoring equipment problems","Replacing all machines daily"],c:0,e:"Predictive maintenance analyzes equipment data to identify possible problems before failure."},
-{q:"How can AI help agriculture?",a:["Monitoring crops and supporting farming decisions","Removing all plants","Stopping irrigation","Replacing all farmland"],c:0,e:"AI can analyze agricultural information to support crop monitoring and farm management."},
-{q:"How can banks use AI?",a:["Detecting unusual transactions","Printing money automatically","Removing customer accounts","Stopping online payments"],c:0,e:"AI can help identify unusual transaction patterns that may indicate fraud."},
-{q:"How can AI support transportation?",a:["Analyzing traffic and improving route planning","Removing public transport","Closing all roads","Deleting traffic information"],c:0,e:"AI can analyze traffic data and support transportation planning."},
-{q:"What is an example of AI in everyday life?",a:["A voice assistant","A wooden table","A paper notebook","A manual pencil"],c:0,e:"Voice assistants use AI to understand and respond to user requests."},
-{q:"What is the purpose of AI-powered spam filters?",a:["Identifying unwanted or suspicious messages","Increasing screen size","Manufacturing computers","Removing Internet access"],c:0,e:"Spam filters analyze message patterns to identify unwanted messages."},
-{q:"How can AI support education?",a:["Providing personalized learning recommendations","Removing teachers from every school","Stopping students from learning","Deleting educational content"],c:0,e:"AI can help personalize learning resources according to student needs."},
-{q:"What can AI help retailers understand?",a:["Customer preferences and buying patterns","The color of every building","The age of every computer","The weather on another planet"],c:0,e:"Retailers can analyze customer data to understand preferences and trends."},
-{q:"What is computer vision used for?",a:["Analyzing and understanding images and videos","Producing electricity","Connecting paper documents","Measuring keyboard weight"],c:0,e:"Computer vision enables systems to process visual information."},
-{q:"How can AI help with translation?",a:["Processing language and generating translated text","Changing computer hardware","Repairing phone screens","Creating electrical power"],c:0,e:"AI language systems can analyze text and produce translations."},
-{q:"What is one benefit of AI in manufacturing?",a:["Improving quality control","Removing all safety procedures","Stopping production permanently","Making data unavailable"],c:0,e:"AI can identify product defects and help improve quality control."},
-{q:"How can AI help manage energy?",a:["Predicting demand and supporting efficient energy use","Removing electricity meters","Stopping all power stations","Deleting energy records"],c:0,e:"AI can analyze usage patterns to help manage energy demand."},
-{q:"Why do navigation applications use real-time information?",a:["To respond to changing traffic conditions","To remove destinations","To stop route planning","To avoid using maps"],c:0,e:"Real-time information helps navigation systems adapt routes to current conditions."},
-{q:"Which AI application can help detect fraudulent activity?",a:["Analyzing unusual transaction patterns","Changing website colors","Printing receipts only","Playing music"],c:0,e:"Fraud detection systems identify unusual patterns in transactions."},
-{q:"What is an important consideration when using AI in healthcare?",a:["Human professionals should review important decisions","AI should always work without supervision","Patient information should be public","Medical results should never be checked"],c:0,e:"Human oversight is important for responsible and safe healthcare decisions."},
-{q:"Which statement best describes AI in industry?",a:["It can support analysis, automation and decision-making","It is only used for entertainment","It cannot process data","It replaces every human decision"],c:0,e:"AI is used in many industries to support tasks and improve processes."}
-]
-},
-{
-title: "4. Ethical Issues with AI",
-description: "Learn about fairness, privacy, bias, transparency and responsible AI.",
-topic: "Ethical Issues with AI Programming and AI",
-questions: [
-{q:"What is AI bias?",a:["Unfair results caused by problems in data or system design","A type of computer screen","A network connection","A storage device"],c:0,e:"Bias can cause AI systems to produce unfair results for certain people or groups."},
-{q:"What does privacy mean in AI?",a:["Protecting personal information","Publishing every user's data","Removing all passwords","Sharing private records publicly"],c:0,e:"Privacy involves protecting personal information from inappropriate access or use."},
-{q:"What is transparency in AI?",a:["Making it possible to understand how a system works and makes decisions","Hiding every system decision","Deleting all explanations","Making data unavailable"],c:0,e:"Transparency helps people understand the system and the reasons behind its decisions."},
-{q:"Why is human oversight important?",a:["People can review important AI decisions","AI should never be checked","It removes responsibility","It makes systems impossible to evaluate"],c:0,e:"Human oversight allows people to review outcomes and correct problems."},
-{q:"What is fairness in AI?",a:["Treating people fairly and avoiding unjust discrimination","Giving everyone incorrect results","Using biased data","Hiding system errors"],c:0,e:"Fairness means reducing unjust differences in how AI systems treat people."},
-{q:"What is data minimization?",a:["Collecting only the information needed for a specific purpose","Collecting every possible detail","Sharing all personal data","Keeping unnecessary data forever"],c:0,e:"Data minimization reduces privacy risks by limiting unnecessary information collection."},
-{q:"Why should AI systems be tested for bias?",a:["To identify and reduce unfair outcomes","To make them more expensive","To remove all data","To prevent transparency"],c:0,e:"Testing can reveal unfair patterns and help developers improve the system."},
-{q:"What is accountability in AI?",a:["Taking responsibility for the system and its effects","Avoiding responsibility","Deleting user feedback","Hiding decisions"],c:0,e:"Accountability means that people and organizations are responsible for AI outcomes."},
-{q:"Which action helps protect personal data?",a:["Using appropriate security and access controls","Publishing private records","Sharing passwords publicly","Collecting unnecessary information"],c:0,e:"Security controls help prevent unauthorized access to personal information."},
-{q:"Why is transparency useful?",a:["It helps users understand and question AI decisions","It prevents evaluation","It hides mistakes","It removes user rights"],c:0,e:"Transparency supports trust and makes it easier to identify problems."},
-{q:"What is a possible consequence of biased training data?",a:["Unfair predictions or decisions","Perfect results for everyone","No effect on the model","Automatic data protection"],c:0,e:"Biased data can lead to biased predictions and unfair outcomes."},
-{q:"What should happen when an AI system makes an important mistake?",a:["The result should be reviewed and corrected","The mistake should always be hidden","All feedback should be deleted","The system should never be evaluated"],c:0,e:"Review and correction help improve safety and reliability."},
-{q:"Why should organizations explain how they use personal data?",a:["To help people understand how their information is handled","To make information public","To avoid responsibility","To remove privacy protections"],c:0,e:"Clear explanations support informed choices and responsible data use."},
-{q:"Which is an example of responsible AI use?",a:["Testing systems and monitoring their effects","Ignoring unfair results","Collecting unnecessary personal data","Removing human review"],c:0,e:"Responsible AI includes evaluation, monitoring and attention to possible harm."},
-{q:"What does informed consent mean?",a:["People understand and agree to the use of their information","Information is collected secretly","Data is shared without explanation","Users cannot ask questions"],c:0,e:"Informed consent means people are given relevant information before agreeing."},
-{q:"Why is accuracy important in AI?",a:["Incorrect results can lead to poor decisions","Accuracy never matters","It removes the need for testing","It guarantees fairness automatically"],c:0,e:"Accuracy matters because unreliable outputs can affect real-world decisions."},
-{q:"What is the purpose of AI evaluation?",a:["Checking performance, reliability and possible risks","Hiding system weaknesses","Preventing improvements","Removing all explanations"],c:0,e:"Evaluation helps determine whether a system is reliable and responsible."},
-{q:"What should developers consider when collecting data?",a:["Purpose, privacy and necessity","Only the amount of data","How to publish private information","How to avoid security"],c:0,e:"Data collection should be limited to legitimate needs and protect privacy."},
-{q:"Which statement about AI ethics is correct?",a:["AI should be fair, transparent and accountable","AI decisions never need review","Privacy is unimportant","Bias cannot affect AI"],c:0,e:"Ethical AI requires attention to fairness, transparency, privacy and accountability."},
-{q:"What is the main goal of responsible AI?",a:["Developing and using AI in ways that benefit people and reduce harm","Replacing every human decision","Collecting unlimited data","Avoiding all testing"],c:0,e:"Responsible AI aims to provide benefits while reducing risks and protecting people."}
-]
-}
-];
-
-const levels = [
-"EASY","EASY","EASY","EASY","EASY",
-"MEDIUM","MEDIUM","MEDIUM","MEDIUM","MEDIUM",
-"HARD","HARD","HARD","HARD","HARD",
-"EXTREMELY HARD","EXTREMELY HARD","EXTREMELY HARD","EXTREMELY HARD","EXTREMELY HARD"
-];
-
-const letters = ["A","B","C","D"];
-
-function renderLessons() {
-  const root = document.getElementById("lessons");
-
-  lessons.forEach((lesson, index) => {
-    const card = document.createElement("section");
-    card.className = "lesson";
-
-    card.innerHTML = `
-      <h2>${lesson.title}</h2>
-      <p>${lesson.description}</p>
-      <button onclick="watchLesson(${index})">
-        Watch Lessons on YouTube
-      </button>
-      <button onclick="startQuiz(${index})">
-        Start Quiz
-      </button>
-      <div class="quiz" id="quiz-${index}">
-        <h3>Quiz - 20 Questions</h3>
-        <div id="questions-${index}"></div>
-        <button id="submit-${index}" onclick="submitQuiz(${index})">
-          Submit Answers
-        </button>
-        <div class="result" id="result-${index}"></div>
-        <div class="status" id="status-${index}"></div>
-      </div>
-    `;
-
-    root.appendChild(card);
-  });
-}
-
-function watchLesson(index) {
-  const topic = encodeURIComponent(
-    lessons[index].topic + " English explanation"
+<script>
+function watchLesson(topic) {
+  const search = encodeURIComponent(
+    topic + " Programming and AI English explanation"
   );
 
   window.open(
-    "https://www.youtube.com/results?search_query=" + topic,
+    "https://www.youtube.com/results?search_query=" + search,
     "_blank"
   );
 }
 
-function startQuiz(index) {
-  const quiz = document.getElementById("quiz-" + index);
-  quiz.style.display = "block";
-
-  const questionsContainer =
-    document.getElementById("questions-" + index);
-
-  questionsContainer.innerHTML = "";
-
-  document.getElementById("result-" + index).style.display = "none";
-  document.getElementById("status-" + index).textContent = "";
-
-  const submitButton = document.getElementById("submit-" + index);
-  submitButton.disabled = false;
-  submitButton.style.display = "block";
-  submitButton.textContent = "Submit Answers";
-  submitButton.dataset.submitted = "false";
-
-  submitButton.onclick = () => submitQuiz(index);
-
-  lessons[index].questions.forEach((question, qIndex) => {
-    const div = document.createElement("div");
-    div.className = "question";
-
-    div.innerHTML = `
-      <span class="level">${levels[qIndex]}</span>
-      <h3>${qIndex + 1}. ${question.q}</h3>
-      <div id="options-${index}-${qIndex}"></div>
-      <div class="explanation" id="explanation-${index}-${qIndex}"></div>
-    `;
-
-    const optionsContainer =
-      div.querySelector(`#options-${index}-${qIndex}`);
-
-    question.a.forEach((option, optionIndex) => {
-      const button = document.createElement("button");
-      button.className = "option";
-      button.textContent = letters[optionIndex] + ". " + option;
-
-      button.onclick = () => selectAnswer(
-        index,
-        qIndex,
-        optionIndex
-      );
-
-      optionsContainer.appendChild(button);
-    });
-
-    questionsContainer.appendChild(div);
-  });
-
-  quiz.scrollIntoView({behavior:"smooth"});
-}
-
-function selectAnswer(lessonIndex, questionIndex, optionIndex) {
-  const question = lessons[lessonIndex].questions[questionIndex];
-
-  const options = document.querySelectorAll(
-    `#options-${lessonIndex}-${questionIndex} .option`
-  );
-
-  const explanation = document.getElementById(
-    `explanation-${lessonIndex}-${questionIndex}`
-  );
-
-  if (explanation.dataset.answered === "true") return;
-
-  explanation.dataset.answered = "true";
-
-  options.forEach((button, i) => {
-    button.disabled = true;
-
-    if (i === question.c) {
-      button.classList.add("correct");
-    } else if (i === optionIndex) {
-      button.classList.add("incorrect");
-    }
-  });
-
-  let message = "";
-
-  if (optionIndex === question.c) {
-    message = "<strong>Correct!</strong> ";
-  } else {
-    message =
-      "<strong>Incorrect.</strong> The correct answer is: " +
-      letters[question.c] + ". " +
-      question.a[question.c] + ". ";
-  }
-
-  message += question.e;
-
-  explanation.innerHTML = message;
-  explanation.style.display = "block";
-}
-
-async function saveQuizResult(lessonIndex, score, totalQuestions) {
-  await window.firebaseReady;
-
-  if (!window.currentUser) {
-    throw new Error("Please sign in before saving your result.");
-  }
-
-  if (
-    !window.firebaseDb ||
-    !window.firebaseCollection ||
-    !window.firebaseAddDoc ||
-    !window.firebaseServerTimestamp
-  ) {
-    throw new Error("Firebase is not ready. Please try again.");
-  }
-
-  const percentage = Math.round(
-    (score / totalQuestions) * 100
-  );
-
-  const resultsCollection = window.firebaseCollection(
-    window.firebaseDb,
-    "users",
-    window.currentUser.uid,
-    "quizResults"
-  );
-
-  await window.firebaseAddDoc(resultsCollection, {
-    unit: "Unit One",
-    lesson: window.lessonNames[lessonIndex],
-    score: score,
-    totalQuestions: totalQuestions,
-    percentage: percentage,
-    submittedAt: window.firebaseServerTimestamp()
-  });
-}
-
-async function submitQuiz(index) {
-  const submitButton =
-    document.getElementById("submit-" + index);
-
-  if (submitButton.dataset.submitted === "true") return;
-
-  const questions = lessons[index].questions;
-  let answered = 0;
-  let score = 0;
-
-  questions.forEach((question, qIndex) => {
-    const explanation = document.getElementById(
-      `explanation-${index}-${qIndex}`
-    );
-
-    if (explanation.dataset.answered === "true") {
-      answered++;
-
-      const correctOption =
-        document.querySelector(
-          `#options-${index}-${qIndex} .option.correct`
-        );
-
-      if (correctOption) score++;
-    }
-  });
-
-  if (answered !== questions.length) {
-    alert("Please answer all 20 questions before submitting.");
-    return;
-  }
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Saving Result...";
-
-  const result = document.getElementById("result-" + index);
-  const status = document.getElementById("status-" + index);
-
-  const percentage = Math.round(
-    (score / questions.length) * 100
-  );
-
-  result.innerHTML = `
-    <h2>Quiz Completed!</h2>
-    <h3>Your Score: ${score} / ${questions.length}</h3>
-    <h3>Percentage: ${percentage}%</h3>
-    <p>${getMessage(percentage)}</p>
-  `;
-
-  result.style.display = "block";
-
-  try {
-    await saveQuizResult(index, score, questions.length);
-
-    status.textContent = "Your result has been saved successfully.";
-
-    submitButton.dataset.submitted = "true";
-    submitButton.style.display = "none";
-
-  } catch (error) {
-    console.error("Firebase save error:", error);
-
-    status.textContent =
-      "Your result was not saved. Check your connection and try again.";
-
-    submitButton.disabled = false;
-    submitButton.textContent = "Retry Saving Result";
-
-    submitButton.onclick = async () => {
-      if (submitButton.dataset.submitted === "true") return;
-
-      submitButton.disabled = true;
-      submitButton.textContent = "Saving Result...";
-
-      try {
-        await saveQuizResult(index, score, questions.length);
-
-        status.textContent = "Your result has been saved successfully.";
-        submitButton.dataset.submitted = "true";
-        submitButton.style.display = "none";
-
-      } catch (retryError) {
-        console.error(retryError);
-        status.textContent = "Saving failed. Please try again.";
-        submitButton.disabled = false;
-        submitButton.textContent = "Retry Saving Result";
-      }
-    };
-  }
-}
-
-function getMessage(percentage) {
-  if (percentage >= 90) return "Excellent work! Keep it up.";
-  if (percentage >= 75) return "Very good! You are doing well.";
-  if (percentage >= 50) return "Good effort! Keep practicing.";
-  return "Keep studying and try again!";
-}
-
-renderLessons();
-</script>
-
-<script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-import {
-  getAuth,
-  onAuthStateChanged
-} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyADnpLtwvv3sKjeTMbInBbx7KgJh9JjlNs",
-  authDomain: "programming-ai-platform.firebaseapp.com",
-  projectId: "programming-ai-platform",
-  storageBucket: "programming-ai-platform.firebasestorage.app",
-  messagingSenderId: "690483595941",
-  appId: "1:690483595941:web:cfdac31fc3cffaa52c9b4c",
-  measurementId: "G-2XGZD9XX0W"
-};
-
-try {
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  window.firebaseDb = db;
-  window.firebaseCollection = collection;
-  window.firebaseAddDoc = addDoc;
-  window.firebaseServerTimestamp = serverTimestamp;
-
-  onAuthStateChanged(auth, (user) => {
-    window.currentUser = user;
-
-    if (window.resolveFirebaseReady) {
-      window.resolveFirebaseReady(user);
-      window.resolveFirebaseReady = null;
-    }
-  });
-
-} catch (error) {
-  console.error("Firebase initialization error:", error);
-
-  if (window.resolveFirebaseReady) {
-    window.resolveFirebaseReady(null);
-    window.resolveFirebaseReady = null;
-  }
-}
-</script>
-
-</body>
-</html>
+const levels = [
+  "EASY","EASY","EASY","EASY","EASY",
+  "MEDIUM","MEDIUM","MEDIUM","MEDIUM","MEDIUM",
+  "HARD","HARD","HARD","HARD","HARD",
+  "EXTREMELY HARD","EXTREMELY HARD","EXTREMELY HARD",
+  "EXTREMELY HARD","EXTREMELY HARD"
+];
+
+const quizzes = [
+
+/* LESSON 1: DEVELOPMENT OF INFORMATION TECHNOLOGY */
+
+[
+[
+"What was an important technology used in early computers between 1940 and 1960?",
+["Touch screens","Vacuum tubes","Cloud computing","Smartphones"],
+1,
+[
+"Incorrect. Touch screens became common much later.",
+"Correct. Early computers used vacuum tubes as important electronic components.",
+"Incorrect. Cloud computing developed much later.",
+"Incorrect. Smartphones appeared much later."
+]],
+
+[
+"What was an important development between 1960 and 1980?",
+["Personal computers began to appear","Generative AI became widely used","Smartphones replaced computers","Cloud computing became common"],
+0,
+[
+"Correct. Personal computers began to develop during this period.",
+"Incorrect. Generative AI became prominent much later.",
+"Incorrect. Smartphones did not replace computers during this period.",
+"Incorrect. Cloud computing became important later."
+]],
+
+[
+"What major development happened around 1990?",
+["Vacuum tubes","Personal computers disappeared","The Internet and the Web developed","Smartphones were invented"],
+2,
+[
+"Incorrect. Vacuum tubes belong to an earlier period.",
+"Incorrect. Personal computers continued to develop.",
+"Correct. The Internet and World Wide Web became major developments around this period.",
+"Incorrect. Smartphones appeared later."
+]],
+
+[
+"Which technology became increasingly important around 2000?",
+["Vacuum tubes","Mechanical calculators","Personal computers disappeared","Mobile phones"],
+3,
+[
+"Incorrect. Vacuum tubes were used in early computers.",
+"Incorrect. Mechanical calculators belong to an earlier stage of computing history.",
+"Incorrect. Personal computers continued to be used.",
+"Correct. Mobile phones became increasingly important around 2000."
+]],
+
+[
+"What technology became important around 2010?",
+["Vacuum tubes","Cloud computing","Typewriters","Mechanical computers"],
+1,
+[
+"Incorrect. Vacuum tubes belong to early computing.",
+"Correct. Cloud computing became increasingly important around 2010.",
+"Incorrect. Typewriters are not the technology described.",
+"Incorrect. Mechanical computers belong to an earlier historical period."
+]],
+
+[
+"What is information technology mainly concerned with?",
+["Creating only computer games","Repairing furniture","Using technology to process, store, and communicate information","Replacing all human activities"],
+2,
+[
+"Incorrect. Information technology is much broader than computer games.",
+"Incorrect. Furniture repair is unrelated to information technology.",
+"Correct. IT involves using digital systems to handle information.",
+"Incorrect. IT supports many activities but does not replace all human activities."
+]],
+
+[
+"Which device is an example of information technology?",
+["A wooden chair","A smartphone","A paper notebook","A mechanical door"],
+1,
+[
+"Incorrect. A wooden chair is not an IT device.",
+"Correct. A smartphone processes information and communicates digitally.",
+"Incorrect. A paper notebook stores information without digital technology.",
+"Incorrect. A mechanical door is not an information-processing device."
+]],
+
+[
+"What is the World Wide Web?",
+["A system of linked web pages accessed through the Internet","A type of computer processor","A physical computer cable","A replacement for electricity"],
+0,
+[
+"Correct. The Web consists of linked pages and resources accessed through the Internet.",
+"Incorrect. A processor is a hardware component.",
+"Incorrect. The Web is not a physical cable.",
+"Incorrect. The Web does not replace electricity."
+]],
+
+[
+"What is cloud computing?",
+["Using only offline computers","Printing information from a computer","Storing and accessing computing services over the Internet","Removing all digital data"],
+2,
+[
+"Incorrect. Cloud computing depends on network-based services.",
+"Incorrect. Printing is not the definition of cloud computing.",
+"Correct. Cloud computing provides storage and computing services through the Internet.",
+"Incorrect. Cloud computing does not remove digital data."
+]],
+
+[
+"Which statement best describes the development of information technology?",
+["Technology has remained unchanged since the 1940s","Computers have become more capable and connected over time","The Internet existed before early computers","Mobile phones were the first computers"],
+1,
+[
+"Incorrect. Information technology has changed significantly.",
+"Correct. Computing devices and communication technologies have developed over time.",
+"Incorrect. Early computers appeared before the modern Internet.",
+"Incorrect. Computers existed before mobile phones."
+]],
+
+[
+"Why was the development of personal computers important?",
+["It allowed more individuals and organizations to use computers","It stopped the development of software","It removed the need for information","It made the Internet disappear"],
+0,
+[
+"Correct. Personal computers made computing more accessible to individuals and organizations.",
+"Incorrect. Software continued to develop.",
+"Incorrect. Information remained essential.",
+"Incorrect. The Internet continued to develop."
+]],
+
+[
+"Which technology allows users to access stored files from different connected devices?",
+["Vacuum tubes","Typewriters","Cloud storage","Paper folders only"],
+2,
+[
+"Incorrect. Vacuum tubes are electronic components.",
+"Incorrect. Typewriters do not provide connected digital storage.",
+"Correct. Cloud storage allows access to files through connected devices.",
+"Incorrect. Paper folders are not cloud storage."
+]],
+
+[
+"What is one major advantage of mobile phones?",
+["They work only as calculators","They support communication and access to digital services","They cannot connect to the Internet","They eliminate the need for computers"],
+1,
+[
+"Incorrect. Mobile phones perform many functions beyond calculations.",
+"Correct. Mobile phones support communication, applications, and online services.",
+"Incorrect. Many mobile phones can connect to the Internet.",
+"Incorrect. Mobile phones do not eliminate the need for other computers."
+]],
+
+[
+"Which of the following is an example of digital communication?",
+["Sending an email","Writing on a wall","Using a paper envelope only","Drawing on a notebook"],
+0,
+[
+"Correct. Email sends information electronically.",
+"Incorrect. Writing on a wall is not digital communication.",
+"Incorrect. A paper envelope is part of traditional communication.",
+"Incorrect. A notebook drawing is not digital communication."
+]],
+
+[
+"What is one important difference between early computers and modern computers?",
+["Modern computers do not process information","Early computers were always smaller","Modern computers generally offer greater processing capabilities","Early computers used cloud services"],
+2,
+[
+"Incorrect. Modern computers still process information.",
+"Incorrect. Early computers were often very large.",
+"Correct. Modern computers generally provide much greater processing power and capabilities.",
+"Incorrect. Cloud services were not used by early computers."
+]],
+
+[
+"How did the development of the Internet affect information technology?",
+["It stopped digital communication","It connected computers and enabled information sharing worldwide","It removed the need for networks","It made all information private automatically"],
+1,
+[
+"Incorrect. The Internet expanded digital communication.",
+"Correct. The Internet made worldwide communication and information sharing possible.",
+"Incorrect. The Internet itself depends on networks.",
+"Incorrect. Privacy still requires appropriate protection."
+]],
+
+[
+"Which timeline correctly matches the major developments?",
+["1940-1960: Smartphones; 1960-1980: Cloud computing","1940-1960: Vacuum tubes; 1960-1980: Personal computers; 1990: Internet and Web","1990: Vacuum tubes; 2000: Personal computers","2010: Typewriters; 2000: Mechanical computers"],
+1,
+[
+"Incorrect. Smartphones and cloud computing belong to later developments.",
+"Correct. This matches the historical sequence discussed in the lesson.",
+"Incorrect. Vacuum tubes were used much earlier.",
+"Incorrect. These technologies do not match the timeline."
+]],
+
+[
+"Why is cloud computing useful for organizations?",
+["It prevents employees from communicating","It removes the need for data","It provides access to computing resources and storage over the Internet","It works only without a network"],
+2,
+[
+"Incorrect. Cloud computing can support communication and collaboration.",
+"Incorrect. Organizations still need data.",
+"Correct. Cloud services provide flexible access to computing resources and storage.",
+"Incorrect. Cloud computing requires network connectivity."
+]],
+
+[
+"Which example best demonstrates the impact of information technology on society?",
+["People using online services to communicate and learn","People avoiding all digital devices","Using only handwritten messages","Removing computers from workplaces"],
+0,
+[
+"Correct. Digital communication and online learning demonstrate how IT affects society.",
+"Incorrect. Avoiding digital devices does not demonstrate IT's impact.",
+"Incorrect. Handwritten messages are traditional communication.",
+"Incorrect. Removing computers does not demonstrate the use of IT."
+]],
+
+[
+"Which statement best summarizes the historical development of information technology?",
+["Technology developed in one year only","The development stopped after personal computers","Each stage introduced technologies that expanded computing and communication","Cloud computing appeared before vacuum tubes"],
+2,
+[
+"Incorrect. IT developed over many decades.",
+"Incorrect. Development continued after personal computers appeared.",
+"Correct. Each stage introduced new technologies and expanded how people process and share information.",
+"Incorrect. Vacuum tubes appeared long before cloud computing."
+]]
+],
+
+/* LESSON 2: HOW ARTIFICIAL INTELLIGENCE WORKS */
+
+[
+[
+"What does AI stand for?",
+["Automated Internet","Artificial Intelligence","Advanced Installation","Automatic Information"],
+1,
+[
+"Incorrect. This is not the meaning of AI.",
+"Correct. AI stands for Artificial Intelligence.",
+"Incorrect. This is not the standard expansion.",
+"Incorrect. This is not the standard expansion."
+]],
+
+[
+"What is Artificial Intelligence?",
+["A type of computer screen","A physical storage device","Technology that enables machines to perform tasks associated with human intelligence","A type of keyboard"],
+2,
+[
+"Incorrect. A screen is a hardware component.",
+"Incorrect. Storage devices save information.",
+"Correct. AI enables systems to perform tasks such as learning, recognizing patterns, and making predictions.",
+"Incorrect. A keyboard is an input device."
+]],
+
+[
+"What is Machine Learning?",
+["A method that allows systems to learn patterns from data","A method of repairing machines","A type of computer monitor","A way to increase screen size"],
+0,
+[
+"Correct. Machine Learning uses data to identify patterns and improve task performance.",
+"Incorrect. Machine repair is not the definition of Machine Learning.",
+"Incorrect. A monitor is an output device.",
+"Incorrect. Screen size is unrelated to Machine Learning."
+]],
+
+[
+"What is the role of data in many AI systems?",
+["It replaces the computer","It is used to train and evaluate AI models","It prevents computers from processing information","It is only used for decoration"],
+1,
+[
+"Incorrect. Data does not replace computers.",
+"Correct. Data helps AI systems learn patterns and make predictions.",
+"Incorrect. Data supports processing rather than preventing it.",
+"Incorrect. Data has an important functional role."
+]],
+
+[
+"What is an algorithm?",
+["A physical computer case","A type of Internet connection","A step-by-step set of instructions for solving a problem","A computer's screen"],
+2,
+[
+"Incorrect. A computer case is hardware.",
+"Incorrect. An Internet connection is not an algorithm.",
+"Correct. Algorithms provide instructions for completing tasks or solving problems.",
+"Incorrect. A screen displays information."
+]],
+
+[
+"What is an AI model?",
+["A system trained to recognize patterns or perform a task","A computer desk","A type of printer","A network cable"],
+0,
+[
+"Correct. An AI model is developed or trained to perform a particular task using learned patterns.",
+"Incorrect. A desk is furniture.",
+"Incorrect. A printer is an output device.",
+"Incorrect. A cable connects devices."
+]],
+
+[
+"What does training mean in Machine Learning?",
+["Deleting all data","Turning off a computer","Using data to help a model learn patterns","Changing the computer's color"],
+2,
+[
+"Incorrect. Training does not mean deleting data.",
+"Incorrect. A turned-off computer cannot perform training.",
+"Correct. Training exposes a model to data so it can learn patterns.",
+"Incorrect. Changing color is unrelated to model training."
+]],
+
+[
+"What is a prediction in AI?",
+["A guaranteed future event","An output estimating a possible result based on learned patterns","A computer's physical movement","A type of storage device"],
+1,
+[
+"Incorrect. AI predictions are not guaranteed.",
+"Correct. AI systems can use learned patterns to estimate likely outcomes.",
+"Incorrect. Physical movement is not the definition.",
+"Incorrect. Storage devices store information."
+]],
+
+[
+"What is Generative AI designed to do?",
+["Only store files","Only connect devices","Create new content such as text, images, or audio","Repair computer hardware"],
+2,
+[
+"Incorrect. Generative AI does more than store files.",
+"Incorrect. Connecting devices is not its main purpose.",
+"Correct. Generative AI can create new content based on patterns learned during training.",
+"Incorrect. Hardware repair is not its main purpose."
+]],
+
+[
+"Which is an example of Generative AI?",
+["A calculator performing basic addition","A system generating a new image from a text prompt","A keyboard entering letters","A monitor displaying a document"],
+1,
+[
+"Incorrect. Basic addition is a traditional calculation.",
+"Correct. Generating an image from a prompt is an example of Generative AI.",
+"Incorrect. A keyboard is an input device.",
+"Incorrect. Displaying a document does not itself generate new content."
+]],
+
+[
+"Why is data quality important in AI?",
+["Poor data always improves accuracy","Data quality has no effect on AI","Better-quality data can support more reliable results","AI systems never use data"],
+2,
+[
+"Incorrect. Poor-quality data can create problems.",
+"Incorrect. Data quality can affect AI performance.",
+"Correct. Relevant and reliable data can help produce better results.",
+"Incorrect. Many AI systems depend on data."
+]],
+
+[
+"What is pattern recognition?",
+["Identifying repeated features or relationships in information","Changing the shape of a computer","Deleting every stored file","Connecting a printer"],
+0,
+[
+"Correct. Pattern recognition identifies meaningful similarities or relationships in data.",
+"Incorrect. Computer shape is unrelated.",
+"Incorrect. Deleting files is not pattern recognition.",
+"Incorrect. Printer connections are unrelated."
+]],
+
+[
+"What is the purpose of testing an AI model?",
+["To make the model physically larger","To evaluate how well it performs on data it has not learned from","To remove all algorithms","To prevent the model from producing results"],
+1,
+[
+"Incorrect. Physical size is not the purpose of testing.",
+"Correct. Testing helps evaluate how well a model works on new data.",
+"Incorrect. Algorithms are still part of the system.",
+"Incorrect. Testing evaluates results rather than preventing them."
+]],
+
+[
+"What is a chatbot?",
+["A computer's power supply","A storage device","A program that communicates with users through conversation","A type of network cable"],
+2,
+[
+"Incorrect. A power supply provides electricity.",
+"Incorrect. A storage device saves information.",
+"Correct. Chatbots interact with users through text or voice conversations.",
+"Incorrect. A network cable connects devices."
+]],
+
+[
+"What is Natural Language Processing (NLP)?",
+["A field of AI that works with human language","A way to repair printers","A type of computer battery","A method of increasing Internet speed"],
+0,
+[
+"Correct. NLP helps computers process, understand, and generate human language.",
+"Incorrect. Printer repair is unrelated.",
+"Incorrect. Batteries provide power.",
+"Incorrect. Internet speed is not the definition of NLP."
+]],
+
+[
+"Why can an AI model produce inaccurate results?",
+["Because computers never process data","Because training data or model limitations can affect its output","Because AI always knows the truth","Because algorithms cannot be used in AI"],
+1,
+[
+"Incorrect. Computers process data to produce outputs.",
+"Correct. Data quality, limitations, and other factors can affect accuracy.",
+"Incorrect. AI outputs are not always correct.",
+"Incorrect. Algorithms are commonly used in AI."
+]],
+
+[
+"What is the difference between traditional programming and Machine Learning?",
+["Traditional programming never uses instructions","Machine Learning does not use data","Traditional programming follows explicitly written rules, while Machine Learning learns patterns from data","They are exactly the same"],
+2,
+[
+"Incorrect. Traditional programming uses instructions.",
+"Incorrect. Machine Learning commonly uses data.",
+"Correct. The two approaches differ in how the system obtains the rules or patterns used to perform tasks.",
+"Incorrect. They are related but not identical."
+]],
+
+[
+"An AI system is trained using many examples of pictures of cats and dogs. What is it learning to do?",
+["Increase the brightness of pictures","Identify patterns that distinguish the two categories","Connect the computer to the Internet","Create a new operating system"],
+1,
+[
+"Incorrect. Brightness is not the main learning task.",
+"Correct. The system learns visual patterns that help classify pictures.",
+"Incorrect. Internet connection is unrelated to the classification task.",
+"Incorrect. The system is not creating an operating system."
+]],
+
+[
+"A Generative AI tool produces a convincing answer that contains incorrect information. What should a user understand?",
+["AI-generated answers should always be checked","Every AI answer is guaranteed to be correct","Generative AI cannot produce text","The computer must be broken"],
+0,
+[
+"Correct. AI-generated content can contain errors, so important information should be verified.",
+"Incorrect. AI systems can make mistakes.",
+"Incorrect. Generative AI can produce text.",
+"Incorrect. An inaccurate answer does not necessarily mean the computer is broken."
+]],
+
+[
+"Which sequence best describes a simplified Machine Learning process?",
+["Output, deletion, shutdown","Printing, scanning, typing","Collect data, train a model, test its performance, use it","Install a monitor, connect a keyboard, turn off the computer"],
+2,
+[
+"Incorrect. These actions do not describe the learning process.",
+"Incorrect. These are not the main Machine Learning stages.",
+"Correct. Data collection, training, testing, and use are common stages in a simplified workflow.",
+"Incorrect. These are hardware-related actions."
+]]
+],
+
+/* LESSON 3: AI IN DAILY LIFE AND INDUSTRY */
+
+[
+[
+"Which is an example of AI in daily life?",
+["A wooden table","A recommendation system suggesting videos","A paper notebook","A traditional light switch"],
+1,
+[
+"Incorrect. A wooden table does not use AI.",
+"Correct. Recommendation systems can use AI to suggest content.",
+"Incorrect. A paper notebook does not use AI.",
+"Incorrect. A traditional switch is not an AI system."
+]],
+
+[
+"How can AI help in healthcare?",
+["By replacing every doctor completely","By preventing all diseases","By helping analyze medical images and support diagnosis","By removing medical records"],
+2,
+[
+"Incorrect. AI does not completely replace doctors.",
+"Incorrect. AI cannot prevent every disease.",
+"Correct. AI can support healthcare professionals by analyzing information and images.",
+"Incorrect. Medical records remain important."
+]],
+
+[
+"How can AI support education?",
+["By personalizing learning activities","By preventing students from asking questions","By removing all teachers","By stopping access to information"],
+0,
+[
+"Correct. AI can adapt learning materials and feedback to student needs.",
+"Incorrect. AI can support questions and learning.",
+"Incorrect. AI does not make teachers unnecessary.",
+"Incorrect. AI can help students access information."
+]],
+
+[
+"Which industry can use AI to predict equipment problems?",
+["Entertainment only","Manufacturing","Paper publishing only","Furniture decoration"],
+1,
+[
+"Incorrect. AI has uses beyond entertainment.",
+"Correct. Manufacturing can use AI to monitor equipment and predict maintenance needs.",
+"Incorrect. AI is used in many industries.",
+"Incorrect. Furniture decoration is not the best example."
+]],
+
+[
+"How can AI help transportation?",
+["By removing all traffic rules","By making vehicles invisible","By helping optimize routes and analyze traffic","By eliminating the need for roads"],
+2,
+[
+"Incorrect. Traffic rules remain necessary.",
+"Incorrect. AI does not make vehicles invisible.",
+"Correct. AI can analyze traffic conditions and help improve route planning.",
+"Incorrect. Roads are still needed."
+]],
+
+[
+"What is a recommendation system?",
+["A system that suggests content or products based on information about user interests","A system that repairs computer screens","A type of keyboard","A system that stores electricity"],
+0,
+[
+"Correct. Recommendation systems suggest relevant items based on available data and patterns.",
+"Incorrect. Screen repair is unrelated.",
+"Incorrect. A keyboard is an input device.",
+"Incorrect. Electricity storage is unrelated."
+]],
+
+[
+"How can businesses use AI?",
+["To remove every customer","To analyze data and support decisions","To stop collecting useful information","To eliminate all communication"],
+1,
+[
+"Incorrect. Removing customers is not a business use of AI.",
+"Correct. AI can help businesses analyze data and make informed decisions.",
+"Incorrect. AI often depends on useful information.",
+"Incorrect. AI can support communication."
+]],
+
+[
+"Which is an example of AI in agriculture?",
+["A paper calendar","A manual notebook","Using AI to monitor crops and identify possible plant problems","A traditional wooden fence"],
+2,
+[
+"Incorrect. A calendar does not perform AI analysis.",
+"Incorrect. A notebook is not an AI system.",
+"Correct. AI can analyze agricultural data and support crop monitoring.",
+"Incorrect. A fence is not an AI system."
+]],
+
+[
+"How can AI improve customer service?",
+["By helping chatbots answer common questions","By preventing customers from contacting businesses","By deleting every customer request","By turning off websites"],
+0,
+[
+"Correct. AI chatbots can provide automated responses to common questions.",
+"Incorrect. Customer service should support communication.",
+"Incorrect. Deleting requests is not a useful service function.",
+"Incorrect. Turning off websites does not improve service."
+]],
+
+[
+"What is one possible benefit of AI in healthcare?",
+["Making every diagnosis perfect","Supporting faster analysis of medical information","Removing the need for medical professionals","Guaranteeing that no mistakes occur"],
+1,
+[
+"Incorrect. AI cannot guarantee perfect diagnoses.",
+"Correct. AI can help analyze medical information efficiently.",
+"Incorrect. Medical professionals remain essential.",
+"Incorrect. No technology guarantees that mistakes never occur."
+]],
+
+[
+"How can AI support environmental protection?",
+["By increasing pollution automatically","By preventing the use of scientific data","By analyzing environmental information and monitoring changes","By removing weather observations"],
+2,
+[
+"Incorrect. Increasing pollution is not the purpose.",
+"Incorrect. Scientific data is useful for environmental analysis.",
+"Correct. AI can analyze environmental data and help monitor changes.",
+"Incorrect. Weather observations are useful information."
+]],
+
+[
+"Which example shows AI being used in finance?",
+["Analyzing transactions to identify unusual activity","Changing the color of a bank building","Printing paper money manually","Replacing every bank employee"],
+0,
+[
+"Correct. AI can help identify unusual transaction patterns.",
+"Incorrect. Building color is unrelated.",
+"Incorrect. Manual printing is not an AI application.",
+"Incorrect. AI does not replace every bank employee."
+]],
+
+[
+"What is an important benefit of AI-powered accessibility tools?",
+["Making information harder to access","Supporting people through speech recognition and text-to-speech","Removing all communication tools","Preventing users from using devices"],
+1,
+[
+"Incorrect. Accessibility tools aim to improve access.",
+"Correct. These tools can help users interact with information in different ways.",
+"Incorrect. Communication tools are important for accessibility.",
+"Incorrect. Accessibility tools are intended to support device use."
+]],
+
+[
+"Why might a company use AI to analyze customer feedback?",
+["To ignore customer opinions","To delete all customer records","To identify common opinions and patterns","To prevent customers from giving feedback"],
+2,
+[
+"Incorrect. The purpose is to understand feedback.",
+"Incorrect. Deleting records does not analyze them.",
+"Correct. AI can identify repeated topics and patterns in large amounts of feedback.",
+"Incorrect. Customer feedback can help businesses improve."
+]],
+
+[
+"Which statement about AI in workplaces is most accurate?",
+["AI can automate some tasks and support human workers","AI makes every job unnecessary","AI can never make mistakes","AI is useful only in hospitals"],
+0,
+[
+"Correct. AI can automate certain tasks while people continue to supervise and make decisions.",
+"Incorrect. AI does not make every job unnecessary.",
+"Incorrect. AI systems can make mistakes.",
+"Incorrect. AI is used across many industries."
+]],
+
+[
+"An online store recommends products based on previous purchases. What is this an example of?",
+["Cloud hardware repair","AI-based recommendation","Manual data entry only","A computer operating system"],
+1,
+[
+"Incorrect. Hardware repair is unrelated.",
+"Correct. The system uses information about previous purchases to suggest products.",
+"Incorrect. The example describes automated recommendations.",
+"Incorrect. An operating system manages computer resources."
+]],
+
+[
+"A hospital uses an AI tool to highlight unusual areas in medical images. What is the best way to use this technology?",
+["Accept every result without checking","Allow the tool to make every medical decision","Use it as support for qualified medical professionals","Remove all human review"],
+2,
+[
+"Incorrect. Results should be reviewed.",
+"Incorrect. Medical decisions require appropriate professional judgment.",
+"Correct. AI can support professionals, who evaluate the results and make decisions.",
+"Incorrect. Human review remains important."
+]],
+
+[
+"A delivery company uses AI to plan routes. What is a likely advantage?",
+["It can help reduce travel time and improve route efficiency","It guarantees that traffic never occurs","It removes the need for delivery vehicles","It makes every road shorter"],
+0,
+[
+"Correct. Route optimization can help improve efficiency.",
+"Incorrect. AI cannot guarantee traffic will disappear.",
+"Incorrect. Delivery vehicles are still needed.",
+"Incorrect. AI does not change the physical length of roads."
+]],
+
+[
+"An AI system recommends content based on a user's activity. What should the organization also consider?",
+["Removing all privacy protections","How user data is collected and protected","Making every user's information public","Ignoring user preferences"],
+1,
+[
+"Incorrect. Privacy protections are important.",
+"Correct. Organizations should consider privacy and responsible data use.",
+"Incorrect. Making information public creates privacy risks.",
+"Incorrect. User preferences are part of the recommendation process."
+]],
+
+[
+"Which statement best describes AI's role across different industries?",
+["AI is limited to entertainment","AI is useful only for computers","AI can support different tasks in healthcare, education, business, and transportation","AI always makes decisions without human involvement"],
+2,
+[
+"Incorrect. AI is used in many fields.",
+"Incorrect. AI has applications across different industries.",
+"Correct. AI supports a wide range of tasks in many sectors.",
+"Incorrect. Human oversight can remain important."
+]]
+],
+
+/* LESSON 4: ETHICAL ISSUES WITH AI */
+
+[
+[
+"What does AI ethics focus on?",
+["The color of computer screens","Using AI responsibly and fairly","Increasing computer size","Making all information public"],
+1,
+[
+"Incorrect. Screen color is not the focus of AI ethics.",
+"Correct. AI ethics concerns responsible development and use of AI systems.",
+"Incorrect. Computer size is unrelated.",
+"Incorrect. Making all information public can violate privacy."
+]],
+
+[
+"What is data privacy?",
+["Protecting personal information and controlling how it is used","Sharing every password publicly","Removing all computer security","Allowing anyone to access private records"],
+0,
+[
+"Correct. Data privacy concerns the proper collection, use, and protection of personal information.",
+"Incorrect. Passwords should not be shared publicly.",
+"Incorrect. Privacy depends on appropriate protection.",
+"Incorrect. Private records should not be freely accessible."
+]],
+
+[
+"What is bias in AI?",
+["A computer's physical weight","A type of Internet cable","An unfair pattern in results that may disadvantage certain groups","A method of increasing storage"],
+2,
+[
+"Incorrect. Physical weight is unrelated.",
+"Incorrect. A network cable is hardware.",
+"Correct. AI bias can lead to unfair outcomes for certain people or groups.",
+"Incorrect. Storage capacity is unrelated."
+]],
+
+[
+"Why is fairness important in AI?",
+["To ensure AI systems treat people appropriately and avoid unfair discrimination","To make all users have the same password","To remove all human involvement","To make computers more expensive"],
+0,
+[
+"Correct. Fairness aims to prevent unjust treatment and discriminatory outcomes.",
+"Incorrect. Password management is a separate security issue.",
+"Incorrect. Human involvement may still be necessary.",
+"Incorrect. Cost is not the purpose of fairness."
+]],
+
+[
+"What is transparency in AI?",
+["Hiding how a system works","Making important information about the system understandable","Deleting all training data","Allowing unrestricted access to private information"],
+1,
+[
+"Incorrect. Hiding important information reduces transparency.",
+"Correct. Transparency helps people understand how an AI system is used and its limitations.",
+"Incorrect. Deleting all data is not transparency.",
+"Incorrect. Transparency does not mean exposing private information."
+]],
+
+[
+"Why is human oversight important in AI?",
+["Because AI systems can make errors and require responsible review","Because computers cannot process information","Because AI should never be used","Because humans must enter every letter manually"],
+0,
+[
+"Correct. Human oversight helps identify errors and ensure responsible decisions.",
+"Incorrect. Computers can process information.",
+"Incorrect. AI can be useful when used responsibly.",
+"Incorrect. Oversight does not mean manually entering every letter."
+]],
+
+[
+"What is accountability in AI?",
+["Making every user an administrator","Removing responsibility from organizations","Ensuring people or organizations are responsible for AI decisions and outcomes","Allowing AI systems to operate without rules"],
+2,
+[
+"Incorrect. Administrator access is unrelated.",
+"Incorrect. Responsibility should not disappear.",
+"Correct. Accountability means responsible parties can be identified for decisions and outcomes.",
+"Incorrect. AI systems should follow appropriate rules and oversight."
+]],
+
+[
+"Which is an example of a privacy concern?",
+["Using a computer mouse","Collecting personal information without appropriate permission","Changing a screen background","Printing a public timetable"],
+1,
+[
+"Incorrect. Using a mouse is not a privacy concern by itself.",
+"Correct. Personal information should be collected and used appropriately.",
+"Incorrect. Changing a background is not a privacy issue.",
+"Incorrect. A public timetable normally contains no personal information."
+]],
+
+[
+"What can happen if an AI system is trained using biased data?",
+["It may produce unfair results","It will always become more accurate","It will stop using algorithms","It will automatically protect privacy"],
+0,
+[
+"Correct. Biased training data can lead to unfair or discriminatory results.",
+"Incorrect. Biased data does not guarantee accuracy.",
+"Incorrect. AI systems can still use algorithms.",
+"Incorrect. Bias and privacy are different issues."
+]],
+
+[
+"What is responsible AI development?",
+["Ignoring the effects on people","Focusing only on speed","Considering safety, fairness, privacy, and accountability","Removing all testing"],
+2,
+[
+"Incorrect. Responsible development considers effects on people.",
+"Incorrect. Speed is not the only consideration.",
+"Correct. Responsible AI considers several ethical and safety factors.",
+"Incorrect. Testing is important for responsible development."
+]],
+
+[
+"Why should users verify important AI-generated information?",
+["Because AI outputs can contain errors","Because AI never produces information","Because all AI content is automatically private","Because verification is impossible"],
+0,
+[
+"Correct. AI-generated content can be inaccurate and should be checked when accuracy matters.",
+"Incorrect. AI systems can produce information.",
+"Incorrect. Privacy depends on how information is handled.",
+"Incorrect. Users can verify information using reliable sources."
+]],
+
+[
+"What is one possible ethical concern with AI-generated images?",
+["They always use no data","They may be used to mislead people or create misleading content","They cannot be shared online","They are always accurate representations"],
+1,
+[
+"Incorrect. AI image systems may use training data.",
+"Correct. Generated images can be used in misleading ways, so context and authenticity matter.",
+"Incorrect. Digital images can be shared online.",
+"Incorrect. Generated images are not always accurate representations."
+]],
+
+[
+"What should an organization do before using AI with sensitive personal information?",
+["Publish all personal information","Ignore privacy requirements","Consider privacy, security, and appropriate permissions","Allow every employee unrestricted access"],
+2,
+[
+"Incorrect. Personal information should not be published without proper justification.",
+"Incorrect. Privacy requirements should be considered.",
+"Correct. Sensitive information requires careful handling and appropriate safeguards.",
+"Incorrect. Access should be limited according to responsibilities."
+]],
+
+[
+"Why is explainability useful in AI?",
+["It can help people understand the reasons behind a system's output","It makes all AI systems perfect","It removes the need for data","It prevents every possible error"],
+0,
+[
+"Correct. Explainability can help users understand how a system reached an output.",
+"Incorrect. Explainability does not make a system perfect.",
+"Incorrect. AI systems may still require data.",
+"Incorrect. No method prevents every possible error."
+]],
+
+[
+"Which action can help reduce unfair bias in AI?",
+["Use only one narrow source of data","Ignore model testing","Review training data and evaluate results across different groups","Hide all system information"],
+2,
+[
+"Incorrect. Narrow data may increase bias.",
+"Incorrect. Testing helps identify problems.",
+"Correct. Reviewing data and evaluating outcomes can help identify and reduce unfair bias.",
+"Incorrect. Hiding information does not solve bias."
+]],
+
+[
+"An AI hiring system consistently gives lower scores to qualified applicants from one group. What ethical issue does this suggest?",
+["Data storage","Network speed","Unfair bias and discrimination","Screen resolution"],
+2,
+[
+"Incorrect. Storage is not the issue described.",
+"Incorrect. Network speed is unrelated.",
+"Correct. Different treatment of qualified applicants may indicate unfair bias.",
+"Incorrect. Screen resolution is unrelated."
+]],
+
+[
+"A company uses an AI system to make important decisions but cannot explain who is responsible when the system causes harm. Which ethical principle is most directly missing?",
+["Accountability","Screen brightness","Cloud storage","Data compression"],
+0,
+[
+"Correct. Accountability requires responsibility for decisions and their consequences.",
+"Incorrect. Screen brightness is unrelated.",
+"Incorrect. Cloud storage is a technology service.",
+"Incorrect. Data compression is unrelated."
+]],
+
+[
+"An AI application collects more personal information than it needs for its task. What is the main ethical concern?",
+["The application has too few colors","Unnecessary collection of personal data may threaten privacy","The computer is too small","The Internet is too fast"],
+1,
+[
+"Incorrect. Color choices are not the concern.",
+"Correct. Collecting excessive personal information can create privacy risks.",
+"Incorrect. Computer size is unrelated.",
+"Incorrect. Internet speed is unrelated."
+]],
+
+[
+"An organization wants to deploy an AI system in a sensitive area. Which approach is most responsible?",
+["Deploy it immediately without testing","Ignore user feedback","Evaluate safety, fairness, privacy, and performance before and during use","Allow the system to make every decision without oversight"],
+2,
+[
+"Incorrect. Systems should be evaluated before deployment.",
+"Incorrect. Feedback can help identify problems.",
+"Correct. Responsible deployment requires evaluation and ongoing monitoring.",
+"Incorrect. Human oversight may be important, especially in sensitive areas."
+]],
+
+[
+"Which statement best summarizes ethical AI?",
+["AI should be used without rules","AI should focus only on speed and profit","AI should be developed and used with fairness, privacy, transparency, and accountability","AI systems should never be checked by humans"],
+2,
+[
+"Incorrect. Responsible AI requires appropriate rules and safeguards.",
+"Incorrect. Speed and profit are not the only considerations.",
+"Correct. These principles help guide responsible AI development and use.",
+"Incorrect. Human review can be important for identifying problems."
+]]
+]
+
+];
