@@ -1248,3 +1248,235 @@ const quizzes = [
 ]
 
 ];
+// ===============================
+// QUIZ ENGINE
+// ===============================
+
+const submittedLessons = new Set();
+
+function startQuiz(lessonIndex) {
+  const quizArea = document.getElementById("quiz-" + lessonIndex);
+  const questions = quizzes[lessonIndex];
+
+  if (!quizArea || !questions) return;
+
+  submittedLessons.delete(lessonIndex);
+
+  let html = `
+    <div class="quiz-header">
+      <h2>${window.lessonNames[lessonIndex]}</h2>
+      <p>Answer all 20 questions.</p>
+    </div>
+    <form id="quiz-form-${lessonIndex}">
+  `;
+
+  questions.forEach((question, questionIndex) => {
+    html += `
+      <div class="question" id="question-${lessonIndex}-${questionIndex}">
+        <h3>${questionIndex + 1}. ${question[0]}</h3>
+        <div class="options">
+    `;
+
+    question[1].forEach((option, optionIndex) => {
+      html += `
+        <label class="option" id="option-${lessonIndex}-${questionIndex}-${optionIndex}">
+          <input
+            type="radio"
+            name="question-${questionIndex}"
+            value="${optionIndex}"
+          >
+          ${option}
+        </label>
+      `;
+    });
+
+    html += `
+        </div>
+        <div class="explanation" id="explanation-${lessonIndex}-${questionIndex}" style="display:none;"></div>
+      </div>
+    `;
+  });
+
+  html += `
+      <button type="button" onclick="submitQuiz(${lessonIndex})">
+        Submit Answers
+      </button>
+    </form>
+    <div id="result-${lessonIndex}" class="result" style="display:none;"></div>
+  `;
+
+  quizArea.innerHTML = html;
+  quizArea.style.display = "block";
+  quizArea.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+
+// ===============================
+// SUBMIT QUIZ
+// ===============================
+
+async function submitQuiz(lessonIndex) {
+  if (submittedLessons.has(lessonIndex)) return;
+
+  const questions = quizzes[lessonIndex];
+  let score = 0;
+  let unanswered = [];
+
+  questions.forEach((question, questionIndex) => {
+    const selected = document.querySelector(
+      `input[name="question-${questionIndex}"]:checked`
+    );
+
+    if (!selected) {
+      unanswered.push(questionIndex + 1);
+    }
+  });
+
+  if (unanswered.length > 0) {
+    alert(
+      "Please answer all questions first. Missing questions: " +
+      unanswered.join(", ")
+    );
+    return;
+  }
+
+  submittedLessons.add(lessonIndex);
+
+  questions.forEach((question, questionIndex) => {
+    const correctAnswer = question[2];
+    const explanations = question[3];
+
+    const selected = document.querySelector(
+      `input[name="question-${questionIndex}"]:checked`
+    );
+
+    const selectedAnswer = Number(selected.value);
+
+    if (selectedAnswer === correctAnswer) {
+      score++;
+    }
+
+    question[1].forEach((option, optionIndex) => {
+      const optionElement = document.getElementById(
+        `option-${lessonIndex}-${questionIndex}-${optionIndex}`
+      );
+
+      const radio = optionElement.querySelector("input");
+      radio.disabled = true;
+
+      if (optionIndex === correctAnswer) {
+        optionElement.classList.add("correct");
+      } else if (optionIndex === selectedAnswer) {
+        optionElement.classList.add("wrong");
+      }
+    });
+
+    const explanationBox = document.getElementById(
+      `explanation-${lessonIndex}-${questionIndex}`
+    );
+
+    let explanationHTML = "<strong>Explanation:</strong><br>";
+
+    question[1].forEach((option, optionIndex) => {
+      const isCorrect = optionIndex === correctAnswer;
+
+      explanationHTML += `
+        <p>
+          <strong>${isCorrect ? "Correct answer" : "Option " + String.fromCharCode(65 + optionIndex)}:</strong>
+          ${explanations[optionIndex]}
+        </p>
+      `;
+    });
+
+    explanationBox.innerHTML = explanationHTML;
+    explanationBox.style.display = "block";
+  });
+
+  const percentage = Math.round((score / questions.length) * 100);
+
+  let feedback = "";
+
+  if (percentage >= 90) {
+    feedback = "Excellent work! Outstanding performance.";
+  } else if (percentage >= 75) {
+    feedback = "Very good! Keep improving.";
+  } else if (percentage >= 50) {
+    feedback = "Good effort! Review your mistakes.";
+  } else {
+    feedback = "Keep studying and try again.";
+  }
+
+  const resultBox = document.getElementById("result-" + lessonIndex);
+
+  resultBox.innerHTML = `
+    <h2>Quiz Completed!</h2>
+    <p>Your Score: <strong>${score} / ${questions.length}</strong></p>
+    <p>Percentage: <strong>${percentage}%</strong></p>
+    <p>${feedback}</p>
+    <p id="save-status-${lessonIndex}">
+      Saving your result...
+    </p>
+    <button type="button" onclick="closeQuiz(${lessonIndex})">
+      Close Quiz
+    </button>
+  `;
+
+  resultBox.style.display = "block";
+  resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  const submitButton = document.querySelector(
+    `#quiz-form-${lessonIndex} button`
+  );
+
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitted";
+  }
+
+  // Save result to Firebase
+  const saveStatus = document.getElementById(
+    "save-status-" + lessonIndex
+  );
+
+  try {
+    if (typeof window.saveQuizResult !== "function") {
+      throw new Error("Firebase is not ready.");
+    }
+
+    const saved = await window.saveQuizResult(
+      lessonIndex,
+      score,
+      questions.length
+    );
+
+    if (saved) {
+      saveStatus.textContent = "Your result was saved successfully.";
+    } else {
+      saveStatus.textContent =
+        "Your result could not be saved. Please check your login.";
+    }
+
+  } catch (error) {
+    console.error("Firebase save error:", error);
+    saveStatus.textContent =
+      "Could not save your result. Please check your internet connection and login.";
+  }
+}
+
+
+// ===============================
+// CLOSE QUIZ
+// ===============================
+
+function closeQuiz(lessonIndex) {
+  const quizArea = document.getElementById("quiz-" + lessonIndex);
+
+  if (quizArea) {
+    quizArea.style.display = "none";
+    quizArea.innerHTML = "";
+  }
+}
+
+</script>
+</body>
+</html>
