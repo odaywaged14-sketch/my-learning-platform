@@ -5,129 +5,163 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unit One - Information Technology and Society</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px;background:#F5F0E8;color:#1B2A41;font-family:Georgia,serif}
-.container{max-width:950px;margin:auto}
-header{text-align:center;padding:25px 10px}
-h1{font-size:34px;margin:5px}
-.subtitle{color:#657184;font-size:16px}
-.card{background:white;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 3px 12px #1b2a4110}
-.lesson-number{color:#8A755B;font-size:13px;font-weight:bold}
-h2{margin:8px 0 12px;font-size:23px}
-p{line-height:1.6}
-button{border:0;border-radius:9px;padding:12px 18px;background:#1B2A41;color:white;font-size:15px;cursor:pointer;font-family:inherit}
-button.secondary{background:#E9E1D4;color:#1B2A41}
-button:disabled{opacity:.5;cursor:not-allowed}
-button:hover{opacity:.88}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-#quizArea{display:none}
-.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#657184;font-size:14px}
-.progress{height:8px;background:#E9E1D4;border-radius:20px;overflow:hidden;margin:15px 0}
-.progress div{height:100%;background:#1B2A41;width:0%;transition:.2s}
-.question{font-size:20px;line-height:1.5;margin:22px 0}
-.option{display:block;width:100%;text-align:left;background:#F5F0E8;color:#1B2A41;margin:10px 0;border:2px solid transparent}
-.option.selected{border-color:#1B2A41;background:#E9E1D4}
-.option.correct{border-color:#32845A;background:#E7F3EA}
-.option.wrong{border-color:#B94B4B;background:#F9E8E8}
-.feedback{padding:14px;border-radius:10px;background:#F5F0E8;margin-top:15px;line-height:1.6}
-.result{text-align:center}
-.bigscore{font-size:42px;font-weight:bold;margin:15px}
-.small{font-size:13px;color:#657184}
+body{
+ margin:0;padding:20px;
+ background:#F5F0E8;color:#1B2A41;
+ font-family:Arial,sans-serif;
+}
+.container{max-width:900px;margin:auto}
+.header{
+ background:#1B2A41;color:white;
+ padding:25px;border-radius:18px;
+ text-align:center;margin-bottom:22px;
+}
+.header h1{margin:0 0 8px}
+.card{
+ background:white;padding:22px;
+ border-radius:16px;margin-bottom:18px;
+ box-shadow:0 3px 12px #0000000c;
+}
+h2{color:#1B2A41;margin-top:0}
+.lesson{
+ border:1px solid #e5e0d8;
+ border-radius:13px;padding:18px;
+ margin:14px 0;
+}
+button,.yt{
+ display:inline-block;border:0;
+ border-radius:9px;padding:12px 17px;
+ background:#1B2A41;color:white;
+ font-size:15px;font-weight:bold;
+ cursor:pointer;text-decoration:none;
+ margin:5px 4px 5px 0;
+}
+.yt{background:#D93025}
+button:disabled{opacity:.5}
+.secondary{background:#64748b}
+.question{
+ padding:16px 0;border-bottom:1px solid #eee;
+}
+.question p{font-weight:bold;line-height:1.5}
+.option{
+ display:block;background:#F5F0E8;
+ padding:12px;border-radius:9px;
+ margin:8px 0;cursor:pointer;
+}
+.option input{margin-right:8px}
+.option:has(input:checked){background:#e4edf7}
 .hidden{display:none!important}
-footer{text-align:center;color:#657184;font-size:13px;padding:25px}
-@media(max-width:600px){body{padding:12px}.card{padding:17px}h1{font-size:28px}.question{font-size:18px}}
+.result{
+ background:#eaf5ec;padding:18px;
+ border-radius:12px;margin-top:15px;
+}
+.small{color:#64748b;font-size:13px}
 </style>
 </head>
+
 <body>
 <div class="container">
-<header>
-<h1>Unit One</h1>
-<div class="subtitle">Information Technology and Society</div>
-<p>Choose a lesson to start your quiz.</p>
-</header>
 
-<div id="loading" class="card">Checking your account...</div>
+<div class="header">
+<h1>UNIT ONE</h1>
+<h2 style="color:white">Information Technology and Society</h2>
+<p>Programming and Artificial Intelligence</p>
+</div>
+
+<div id="loading" class="card">Loading...</div>
+
 <div id="loginNotice" class="card hidden">
 <h2>Sign In Required</h2>
-<p>Please sign in to access the lessons and save your quiz results.</p>
-<div class="actions">
-<button onclick="location.href='login.html'">Sign In</button>
-<button class="secondary" onclick="location.href='signup.html'">Create Account</button>
-<button class="secondary" onclick="location.href='index.html'">Home</button>
-</div>
+<p>Please sign in to your account from the main platform before opening this unit.</p>
 </div>
 
 <main id="main" class="hidden">
-<section id="lessons">
+
 <div class="card">
-<div class="lesson-number">LESSON 1</div>
-<h2>Development of Information Technology and Social Transformation</h2>
-<p>Explore the development of information technology and its impact on society.</p>
+<h2>Unit Overview</h2>
+<p>In this unit, you will explore the development of information technology, understand how artificial intelligence works, discover its applications, and learn about its ethical challenges.</p>
+
+<div class="lesson">
+<h3>Lesson 1-1: Development of Information Technology and Social Transformation</h3>
+<p>Learn about the history of information technology and how technological development changed society.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+Development+of+Information+Technology+Social+Transformation">
+Watch Lessons on YT ▶
+</a>
 <button onclick="startQuiz(0)">Start Quiz</button>
 </div>
-<div class="card">
-<div class="lesson-number">LESSON 2</div>
-<h2>How AI Works</h2>
-<p>Learn about Artificial Intelligence, Machine Learning, and related concepts.</p>
+
+<div class="lesson">
+<h3>Lesson 1-2: How AI Works</h3>
+<p>Learn about artificial intelligence, machine learning, data, and how AI systems perform tasks.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+How+AI+Works">
+Watch Lessons on YT ▶
+</a>
 <button onclick="startQuiz(1)">Start Quiz</button>
 </div>
-<div class="card">
-<div class="lesson-number">LESSON 3</div>
-<h2>AI in Daily Life and Industry</h2>
-<p>Explore how AI is used in everyday life and different industries.</p>
+
+<div class="lesson">
+<h3>Lesson 1-3: AI in Daily Life and Industry</h3>
+<p>Discover how artificial intelligence is used in everyday life and different industries.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+AI+in+Daily+Life+and+Industry">
+Watch Lessons on YT ▶
+</a>
 <button onclick="startQuiz(2)">Start Quiz</button>
 </div>
-<div class="card">
-<div class="lesson-number">LESSON 4</div>
-<h2>Ethical Issues with AI</h2>
-<p>Understand fairness, privacy, transparency, and responsibility in AI.</p>
+
+<div class="lesson">
+<h3>Lesson 1-4: Ethical Issues with AI</h3>
+<p>Learn about privacy, bias, fairness, responsibility, and ethical use of artificial intelligence.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+Ethical+Issues+with+AI">
+Watch Lessons on YT ▶
+</a>
 <button onclick="startQuiz(3)">Start Quiz</button>
 </div>
-</section>
 
-<section id="quizArea" class="card">
-<div class="topline">
-<span id="lessonTitle"></span>
-<span id="questionCount"></span>
 </div>
-<div class="progress"><div id="progressBar"></div></div>
-<div id="questionText" class="question"></div>
-<div id="options"></div>
-<div id="feedback" class="feedback hidden"></div>
-<div class="actions">
-<button id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
-<button class="secondary" onclick="exitQuiz()">Back to Lessons</button>
-</div>
-</section>
 
-<section id="resultArea" class="card result hidden">
-<h2>Quiz Completed</h2>
-<div class="bigscore" id="scoreText"></div>
-<p id="percentageText"></p>
-<p id="saveStatus">Saving your result...</p>
-<div class="actions" style="justify-content:center">
-<button onclick="retryQuiz()">Try Again</button>
-<button class="secondary" onclick="exitQuiz()">Back to Lessons</button>
+<div id="quizArea" class="card hidden">
+<h2 id="quizTitle"></h2>
+<p id="quizDescription"></p>
+<div id="questions"></div>
+<button onclick="submitQuiz()">Submit Answers</button>
+<button class="secondary" onclick="closeQuiz()">Back to Lessons</button>
+<div id="resultArea"></div>
 </div>
-</section>
+
+<div class="card">
+<h2>Unit Information</h2>
+<p>Each quiz contains 10 randomly selected questions from a bank of 20 questions.</p>
+<p class="small">Your quiz result will be saved to your signed-in Firebase account.</p>
+</div>
+
 </main>
-<footer>Please sign in to save your quiz results.</footer>
 </div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {getFirestore,collection,addDoc,serverTimestamp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyADnpLtwvv3sKjeTMbInBbx7KgJh9JjlNs",
-authDomain:"programming-ai-platform.firebaseapp.com",
-projectId:"programming-ai-platform",
-storageBucket:"programming-ai-platform.firebasestorage.app",
-messagingSenderId:"690483595941",
-appId:"1:690483595941:web:cfdac31fc3cffaa52c9b4c",
-measurementId:"G-2XGZD9XX0W"
+ apiKey:"AIzaSyADnpLtwvv3sKjeTMbInBbx7KgJh9JjlNs",
+ authDomain:"programming-ai-platform.firebaseapp.com",
+ projectId:"programming-ai-platform",
+ storageBucket:"programming-ai-platform.firebasestorage.app",
+ messagingSenderId:"690483595941",
+ appId:"1:690483595941:web:cfdac31fc3cffaa52c9b4c",
+ measurementId:"G-2XGZD9XX0W"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -136,248 +170,243 @@ const db=getFirestore(app);
 
 let currentUser=null;
 let currentLesson=0;
-let questions=[];
-let questionIndex=0;
-let score=0;
-let selectedAnswer=null;
-let lastLesson=0;
-let answered=false;
+let currentQuestions=[];
+let submitted=false;
+
+const makeQ=(question,correct,a,b,c)=>({
+ question,correct,options:[correct,a,b,c]
+});
 
 const lessons=[
-"Development of Information Technology and Social Transformation",
-"How AI Works",
-"AI in Daily Life and Industry",
-"Ethical Issues with AI"
-];
-
-/* Each question: question, four choices, correct answer, explanation */
-const bank=[
-[
-["Which technology was commonly used in early computers during the 1940s–1960s?",["Vacuum tubes","Smartphones","Cloud computing","Virtual reality"],0,"Vacuum tubes were used in early electronic computers."],
-["Which development became important during the 1960s–1980s?",["Smart watches","Personal computers","Cloud platforms","Social media"],1,"Personal computers became an important development in this period."],
-["Which technology became widely important during the 1990s?",["Virtual reality","Smartphones","The Internet and the Web","Cloud gaming"],2,"The Internet and the Web expanded during the 1990s."],
-["Which device became a major part of everyday life during the 2000s?",["Vacuum tube","Mainframe only","Mechanical calculator","Mobile phones"],3,"Mobile phones became increasingly important during the 2000s."],
-["Which technology became prominent during the 2010s?",["Cloud computing","Vacuum tubes","Floppy disks","Typewriters"],0,"Cloud computing became a major technology during the 2010s."],
-["What is information technology mainly concerned with?",["Growing food","Using computers and digital systems to handle information","Building roads","Producing electricity only"],1,"Information technology uses digital systems to process and manage information."],
-["What is one important effect of the Internet on communication?",["It prevents sharing","It removes all information","It allows people to communicate over long distances","It works only without computers"],2,"The Internet makes long-distance communication easier."],
-["What does digital transformation mean?",["Removing every digital device","Returning to paper-only systems","Stopping online services","Using digital technologies to change activities and services"],3,"Digital transformation applies digital technologies to improve or change processes."],
-["Which is an example of online communication?",["Sending an email","Writing on a paper notebook","Using a printed map","Reading a wall clock"],0,"Email is a digital communication method."],
-["What is one possible benefit of digital services?",["They always need paper forms","They can make services easier to access","They prevent communication","They work only in one building"],1,"Digital services can make information and services more accessible."],
-["What does Moore's Law describe?",["Internet speed always doubles daily","Computer screens become larger yearly","The approximate doubling of transistors on integrated circuits over time","All computers have the same price"],2,"Moore's Law describes the historical trend of transistor counts increasing over time."],
-["What is a digital divide?",["A type of computer screen","A software update","A network cable","The gap between people with and without access to digital technologies"],3,"The digital divide concerns unequal access to digital technologies."],
-["Which activity is an example of e-learning?",["Taking an online lesson","Repairing a bicycle","Cooking without technology","Writing on a chalkboard only"],0,"E-learning uses digital technologies to support learning."],
-["How can digital technology support businesses?",["By stopping all communication","By helping manage information and communicate with customers","By removing all records","By preventing online transactions"],1,"Businesses use digital systems to manage information and communicate."],
-["Which is an example of cloud computing?",["Saving information only on paper","Using a typewriter","Accessing files stored on remote Internet servers","Using a mechanical clock"],2,"Cloud computing allows access to computing services and stored data over a network."],
-["What is one challenge caused by increased use of digital technology?",["No need for security","No information is created","All devices become identical","Protecting personal information"],3,"Privacy and data protection are important challenges."],
-["Which sequence best matches the development periods described in the lesson?",["Vacuum tubes, personal computers, Internet and Web, mobile phones, cloud computing","Cloud computing, vacuum tubes, mobile phones, Web, personal computers","Mobile phones, vacuum tubes, cloud computing, personal computers, Web","Internet, cloud computing, vacuum tubes, mobile phones, personal computers"],0,"This sequence follows the development timeline used in the lesson."],
-["What is a connected society?",["A society without communication","A society where digital networks connect people and services","A society using only printed books","A society without information"],1,"Digital networks connect people, organizations, and services."],
-["Why is digital literacy important?",["It makes computers unnecessary","It prevents people from learning","It helps people use digital tools safely and effectively","It removes the need to check information"],2,"Digital literacy supports effective and responsible technology use."],
-["Which statement best describes social transformation through technology?",["Technology affects only computer shops","Technology never changes daily activities","Technology changes only screen design","Technology can change how people learn, work, communicate, and access services"],3,"Digital technologies can influence many parts of social life."]
-],
-[
-["What does AI stand for?",["Artificial Intelligence","Automatic Internet","Advanced Information","Applied Interface"],0,"AI stands for Artificial Intelligence."],
-["What is Artificial Intelligence designed to do?",["Replace every computer","Perform tasks that normally require human-like intelligence","Work without any instructions or data","Only store files"],1,"AI systems perform tasks such as recognizing patterns, making predictions, or understanding language."],
-["What is Narrow AI?",["An AI that has human-level ability in every field","An AI that never uses data","An AI designed for a specific task or limited range of tasks","An AI that works only offline"],2,"Narrow AI is designed for particular tasks."],
-["What is Machine Learning?",["A computer hardware part","A type of printer","A method for deleting data","A field of AI where systems learn patterns from data"],3,"Machine Learning uses data to learn patterns and make predictions."],
-["What is the main purpose of training data?",["To help a model learn patterns","To decorate the screen","To replace the operating system","To connect a keyboard"],0,"Training data is used to teach a model patterns."],
-["What is a machine learning model?",["A physical computer desk","A system trained to identify patterns and produce outputs","A type of Internet cable","A printed textbook"],1,"A model is the learned system used to make predictions or generate outputs."],
-["What is Deep Learning?",["A method for charging computers","A type of database only","A form of Machine Learning using multi-layer neural networks","A computer monitor setting"],2,"Deep Learning uses neural networks with multiple layers."],
-["What is an Artificial Neural Network inspired by?",["A telephone network only","A road map","A filing cabinet","The way networks of neurons process information"],3,"Artificial Neural Networks are loosely inspired by biological neural networks."],
-["What is Generative AI mainly used for?",["Creating new content such as text or images","Only deleting duplicate files","Only measuring temperature","Only connecting devices"],0,"Generative AI can create content based on patterns learned during training."],
-["What is an AI prompt?",["A computer battery","An instruction or input given to an AI system","A type of screen","A storage device"],1,"A prompt tells a generative AI system what output is requested."],
-["What is an AI hallucination?",["A computer overheating","A correct result every time","An AI-generated answer that sounds convincing but is false or unsupported","A type of computer network"],2,"A hallucination is an incorrect or unsupported output presented as if it were true."],
-["What is the role of data in Machine Learning?",["Data is never needed","Data is only used for decoration","Data replaces the model","Data provides examples from which patterns can be learned"],3,"Machine Learning systems learn patterns from data."],
-["What is supervised learning?",["Learning from data that includes examples with known labels or answers","Learning without any examples","Learning only by switching off a computer","Learning from screen brightness"],0,"Supervised learning uses labeled examples."],
-["What is unsupervised learning?",["Learning from a teacher's spoken instructions only","Finding patterns in data without provided labels","Copying a completed answer sheet","Using no data"],1,"Unsupervised learning looks for patterns in unlabeled data."],
-["What is reinforcement learning based on?",["Changing the computer's wallpaper","Sorting files by name only","Learning through actions, feedback, and rewards or penalties","Reading printed pages only"],2,"Reinforcement learning improves behavior through feedback from an environment."],
-["What is the purpose of testing an AI model?",["To make the screen brighter","To remove all training data","To change its name","To evaluate how well it performs on data it was not trained on"],3,"Testing checks how well a model performs on separate data."],
-["Why can biased training data affect an AI model?",["The model may learn unfair or unbalanced patterns","The model will always become faster","The model stops using electricity","The model becomes a keyboard"],0,"Biased data can lead to biased outputs."],
-["Which statement about AI is most accurate?",["AI systems are always correct","AI outputs should be checked because errors can occur","AI never uses data","AI understands every topic perfectly"],1,"AI can make mistakes, so important outputs should be checked."],
-["What is Natural Language Processing concerned with?",["Repairing computer hardware","Measuring network cables","Helping computers process and work with human language","Producing electricity"],2,"Natural Language Processing focuses on human language."],
-["What is computer vision concerned with?",["Writing paper documents","Managing bank accounts only","Charging mobile phones","Helping computers interpret images and videos"],3,"Computer vision enables systems to analyze visual information."]
-],
-[
-["Which is an example of AI in daily life?",["A voice assistant responding to a spoken request","A plain wooden chair","A paper notebook","A manual door handle"],0,"Voice assistants use AI to process requests."],
-["How can recommendation systems help users?",["By turning off the Internet","By suggesting content based on interests and previous activity","By deleting every account","By replacing all websites"],1,"Recommendation systems use information about preferences and activity."],
-["Which AI application can analyze medical images?",["A music player","A text editor","An image-analysis system used to support medical professionals","A calculator without image input"],2,"AI image analysis can support the review of medical images."],
-["How can AI support transportation?",["By removing all traffic signs","By preventing navigation","By replacing every road","By helping analyze traffic and support route planning"],3,"AI can help analyze traffic conditions and routes."],
-["What can a smart home system use AI for?",["Managing connected devices based on information and commands","Printing paper books","Making furniture","Replacing the electricity supply"],0,"Smart home systems can use AI to respond to commands and patterns."],
-["How can AI help in agriculture?",["By removing the need for farms","By analyzing crop or soil information to support decisions","By stopping weather observations","By replacing all plants"],1,"AI can help analyze agricultural data."],
-["What is predictive maintenance in industry?",["Painting machines regularly","Replacing every machine daily","Using data to predict when equipment may need maintenance","Turning off factory monitoring"],2,"Predictive maintenance uses data to identify possible equipment problems."],
-["How can AI support quality control in manufacturing?",["By hiding product defects","By stopping production records","By removing product checks","By analyzing images or sensor data to identify defects"],3,"AI systems can help detect defects during production."],
-["What is a chatbot commonly used for?",["Answering user questions through conversation","Repairing computer screens","Printing photographs","Measuring room temperature only"],0,"Chatbots interact with users and answer questions."],
-["How can AI support translation?",["By changing a phone battery","By helping convert text or speech from one language to another","By deleting documents","By creating a Wi-Fi signal"],1,"AI translation systems process language to produce translations."],
-["How can AI help detect unusual financial activity?",["By changing the bank logo","By printing receipts only","By identifying patterns that may indicate suspicious transactions","By removing account records"],2,"AI can analyze transaction patterns to flag unusual activity."],
-["Which is an example of AI in education?",["A classroom chair","A printed ruler","A wall clock","A learning system that adapts practice to student progress"],3,"Adaptive learning systems can use student progress to suggest suitable practice."],
-["What is one benefit of AI in customer service?",["It can help answer common questions quickly","It guarantees every answer is correct","It removes the need for human support in every case","It prevents customers from asking questions"],0,"AI tools can assist with common customer questions."],
-["Why is human oversight important when AI is used in healthcare?",["AI never makes mistakes","Professionals need to review important results and decisions","Medical information is always simple","AI does not use information"],1,"Human professionals should review important medical decisions."],
-["What is one limitation of AI systems?",["They never need updates","They always understand context perfectly","They can produce inaccurate results","They never depend on data"],2,"AI systems can make errors and have limitations."],
-["Which industry can use AI for equipment monitoring?",["Only the entertainment industry","Only schools","Only libraries","Manufacturing and industrial production"],3,"Industrial systems can use AI to monitor equipment."],
-["How can AI support accessibility?",["By providing tools such as speech recognition and text-to-speech","By removing captions","By preventing voice input","By making digital services harder to use"],0,"AI-powered accessibility tools can help people interact with digital content."],
-["What information might a recommendation system analyze?",["Only the color of a device","User preferences and previous interactions","The weather on another planet","The weight of a keyboard"],1,"Recommendation systems can use user preferences and interaction history."],
-["Why should AI-generated information be checked?",["Because AI cannot produce text","Because every AI answer is guaranteed","Because AI can generate inaccurate or misleading information","Because checking always deletes the answer"],2,"Checking helps identify incorrect or misleading AI outputs."],
-["Which statement best describes AI in industry?",["AI is used only for entertainment","AI can replace every worker in every situation","AI has no role in production","AI can support analysis, monitoring, prediction, and automation"],3,"AI supports several industrial processes, including monitoring and prediction."]
-],
-[
-["What does fairness in AI mean?",["Treating people and groups without unjust discrimination","Giving every user the same password","Making every computer the same size","Removing all training data"],0,"Fairness aims to avoid unjust discrimination."],
-["What is algorithmic bias?",["A faster Internet connection","Unfair outcomes caused by biased data or system design","A type of computer memory","A software installation method"],1,"Bias can enter through data or the design of an AI system."],
-["What does transparency in AI involve?",["Hiding how a system is used","Removing explanations","Making relevant information about the system and its use understandable","Sharing every user's password"],2,"Transparency helps people understand how and why AI is used."],
-["What does accountability mean in AI?",["Allowing systems to make every decision without review","Deleting all system records","Avoiding responsibility","Taking responsibility for AI systems and their outcomes"],3,"Accountability means people or organizations are answerable for AI outcomes."],
-["What does privacy protection involve?",["Handling personal information carefully and securely","Publishing private information","Collecting information without limits","Sharing passwords with everyone"],0,"Privacy requires responsible handling and protection of personal information."],
-["Why is data security important in AI systems?",["It makes all answers correct","It helps protect information from unauthorized access","It removes the need for privacy","It prevents models from learning"],1,"Security helps protect data and systems from unauthorized access."],
-["What is explainable AI concerned with?",["Making computers smaller","Increasing screen resolution","Making AI decisions easier to understand","Removing all human involvement"],2,"Explainable AI aims to make system outputs and decisions more understandable."],
-["Why should AI decisions be reviewed in important situations?",["AI is always fair","AI never uses data","Reviewing makes systems slower only","Errors or unfair outcomes may affect people"],3,"Human review can help identify errors and unfair outcomes."],
-["Which situation is an example of a privacy concern?",["An app collecting personal information without clear permission","A user changing screen brightness","A computer opening a calculator","A printer running out of paper"],0,"Collecting personal data without clear permission raises privacy concerns."],
-["Which action can help reduce bias in AI?",["Ignoring the training data","Using diverse and representative data and evaluating results","Removing all testing","Hiding system performance"],1,"Representative data and careful evaluation can help identify and reduce bias."],
-["What is informed consent?",["Using data without telling anyone","Sharing information automatically","Giving permission after receiving understandable information about its use","Deleting a user account"],2,"Informed consent means a person understands what they are agreeing to."],
-["What does human oversight mean?",["AI systems are never checked","People must avoid AI tools","Only machines can review decisions","People monitor or review AI use and important outcomes"],3,"Human oversight keeps people involved in monitoring and reviewing AI."],
-["Why is transparency useful to users?",["It helps them understand how AI is being used","It guarantees that AI never makes mistakes","It removes all data","It prevents users from asking questions"],0,"Transparency helps users understand AI use and its possible effects."],
-["Which is an example of accountability?",["Blaming the computer for every problem","An organization investigating and addressing a harmful AI outcome","Hiding a system's errors","Removing user feedback"],1,"Organizations should take responsibility for the systems they deploy."],
-["What is a possible result of unfair AI decisions?",["Every user receives better service","No one is affected","Some people may be treated unfairly","All information becomes private"],2,"Unfair AI decisions can negatively affect individuals or groups."],
-["Why should personal data be limited to what is necessary?",["To make all systems identical","To remove the need for security","To stop all digital services","To reduce unnecessary collection of personal information"],3,"Limiting data collection supports privacy."],
-["What is one way to make AI use more responsible?",["Test systems, monitor their effects, and address problems","Ignore complaints","Hide system limitations","Use data without checking it"],0,"Testing and monitoring help identify and address problems."],
-["Why should AI-generated decisions be documented in important settings?",["To make the computer heavier","To support review and understand how decisions were made","To prevent all future updates","To replace every human decision"],1,"Documentation can support transparency and accountability."],
-["What is the purpose of ethical guidelines for AI?",["To make AI impossible to use","To remove all technology","To guide responsible development and use of AI","To guarantee that every model is perfect"],2,"Ethical guidelines help guide responsible AI development and use."],
-["Which statement best describes responsible AI?",["AI should operate without any rules","AI outputs should never be questioned","Only speed matters when developing AI","AI should be developed and used with fairness, privacy, transparency, and accountability"],3,"Responsible AI considers its effects on people and society."]
-]
+{
+ name:"Lesson 1-1: Development of Information Technology and Social Transformation",
+ questions:[
+ makeQ("What does IT stand for?","Information Technology","Internet Transfer","Intelligent Tools","Information Training"),
+ makeQ("What is Information Technology mainly concerned with?","Using technology to process, store, and communicate information","Manufacturing food","Building roads","Producing electricity only"),
+ makeQ("Which technology was important in early computers from 1940 to 1960?","Vacuum tubes","Cloud computing","Smartphones","Social media"),
+ makeQ("Which development is associated with the period from 1960 to 1980 in the lesson timeline?","The appearance of the personal computer (PC)","The appearance of smartphones","The development of cloud computing","The beginning of social media"),
+ makeQ("Which major development is associated with the 1990s?","The Internet and the World Wide Web","Vacuum tubes","Smartphones","Cloud computing"),
+ makeQ("Which technology became widely important in the 2000s?","Mobile phones","Vacuum tubes","Personal computers for the first time","Cloud computing"),
+ makeQ("Which technology is associated with the 2010s in the lesson timeline?","Cloud computing","Vacuum tubes","The first personal computer","The first World Wide Web"),
+ makeQ("What is a personal computer (PC)?","A computer designed for individual use","A large public television","A type of network cable","A cloud storage service"),
+ makeQ("What is the Internet?","A global network connecting computers and devices","A single computer program","A type of printer","A local folder"),
+ makeQ("What is the World Wide Web?","A system of interlinked web pages and resources accessed through the Internet","Another name for a computer processor","A type of mobile battery","A computer operating system"),
+ makeQ("What is cloud computing?","Using computing services over the Internet","Storing data only on paper","Using vacuum tubes in computers","Connecting a keyboard to a monitor"),
+ makeQ("What is social transformation?","Major changes in how people live, work, and communicate","A change in computer screen brightness","A method of deleting files","A type of computer memory"),
+ makeQ("How has IT changed communication?","It has made communication faster and easier across distances","It has stopped people from communicating","It has removed all communication methods","It allows communication only through letters"),
+ makeQ("How can IT support education?","By providing digital learning resources and online communication","By preventing access to information","By replacing every teacher with a computer","By removing educational materials"),
+ makeQ("How can IT affect workplaces?","It can improve productivity and support remote work","It prevents people from sharing information","It removes the need for communication","It stops businesses from using data"),
+ makeQ("What is one benefit of mobile technology?","Accessing information and services while moving","Using the Internet only at school","Removing the need for communication","Preventing access to digital services"),
+ makeQ("What is one benefit of cloud computing?","Accessing stored data and services through the Internet","Using data only on one physical computer","Preventing online collaboration","Removing the need for digital storage"),
+ makeQ("What is a digital society?","A society where digital technologies play an important role","A society without communication","A society using only printed books","A society without computers"),
+ makeQ("What is an example of social transformation caused by IT?","People using online services for communication and shopping","People stopping all communication","The disappearance of all businesses","The end of education"),
+ makeQ("Why is understanding IT development important?","It helps us understand how technology changes society","It helps us avoid all technology","It explains only computer colors","It removes the need to learn new skills")
+ ]
+},
+{
+ name:"Lesson 1-2: How AI Works",
+ questions:[
+ makeQ("What does AI stand for?","Artificial Intelligence","Automated Internet","Advanced Information","Artificial Internet"),
+ makeQ("What is Artificial Intelligence?","Technology that enables machines to perform tasks requiring human-like intelligence","A type of computer screen","A system used only for storing files","A method for connecting printers"),
+ makeQ("What is Narrow AI?","AI designed to perform specific tasks","AI that can perform every human task","A computer without software","A system that does not use data"),
+ makeQ("What is Machine Learning?","A field of AI that allows systems to learn patterns from data","A method for manually typing every answer","A type of computer hardware","A way to design websites"),
+ makeQ("What is the role of data in Machine Learning?","Data helps the system learn patterns","Data is used only to decorate screens","Data prevents systems from learning","Data replaces all algorithms"),
+ makeQ("What is an algorithm?","A set of instructions or steps to solve a problem","A type of computer monitor","A storage device","A network cable"),
+ makeQ("What is a model in Machine Learning?","A system trained to recognize patterns and make predictions","A physical computer case","A website background","A type of keyboard"),
+ makeQ("What happens during AI training?","A model learns patterns from training data","A computer is painted","A user changes the screen size","A database is printed"),
+ makeQ("What is prediction in AI?","Estimating a likely outcome using available information","Deleting information permanently","Changing a computer's language","Displaying a random image"),
+ makeQ("What is classification in Machine Learning?","Assigning data to categories","Increasing the size of a file","Connecting two monitors","Changing the Internet speed"),
+ makeQ("Which is an example of classification?","Identifying an email as spam or not spam","Choosing the brightness of a monitor","Printing a document","Charging a mobile phone"),
+ makeQ("What is recommendation in AI?","Suggesting items based on patterns and user preferences","Deleting all user choices","Changing a device's hardware","Stopping an application"),
+ makeQ("Which is an example of AI recognition?","Recognizing a face in an image","Printing a paper document","Charging a battery","Changing a keyboard"),
+ makeQ("What is Generative AI?","AI that can create new content such as text or images","AI used only for storing files","A type of computer screen","A system that only deletes data"),
+ makeQ("What is the purpose of training data?","Providing examples from which an AI model can learn","Replacing the computer processor","Changing the screen resolution","Preventing the model from learning"),
+ makeQ("What is a neural network inspired by?","The way biological neural networks process information","The design of a keyboard","The shape of a computer monitor","The structure of a printer"),
+ makeQ("What is an AI input?","Information provided to an AI system","The final result only","A computer's power cable","A printed report"),
+ makeQ("What is an AI output?","The result produced by an AI system","The information supplied before processing","A computer's physical case","A network connection"),
+ makeQ("Why does AI need evaluation?","To check how accurately and reliably it performs","To make it use more electricity","To remove all training data","To prevent it from producing results"),
+ makeQ("Which statement about current AI is generally correct?","Most AI systems today are designed for specific tasks","All AI systems have human-level general intelligence","Every AI system can perform every task","AI never uses data")
+ ]
+},
+{
+ name:"Lesson 1-3: AI in Daily Life and Industry",
+ questions:[
+ makeQ("Which is an example of AI in daily life?","Voice assistants","A regular light switch","A paper notebook","A mechanical ruler"),
+ makeQ("How can AI help in healthcare?","Supporting medical image analysis and decision-making","Replacing every medical professional","Guaranteeing that no illness occurs","Preventing doctors from accessing information"),
+ makeQ("How can AI be used in education?","Providing personalized learning recommendations","Removing all learning materials","Preventing students from asking questions","Replacing every school"),
+ makeQ("How can AI help in transportation?","Supporting traffic prediction and route planning","Removing all roads","Preventing vehicles from moving","Replacing traffic signs with paper"),
+ makeQ("How can AI support agriculture?","Helping monitor crops and identify possible problems","Preventing plants from growing","Removing the need for water","Replacing all farmland"),
+ makeQ("How can AI be used in banking?","Detecting unusual transactions","Printing money automatically","Removing all customer accounts","Preventing secure transactions"),
+ makeQ("How can AI support customer service?","Using chatbots to answer common questions","Removing all customer communication","Preventing customers from asking questions","Deleting company information"),
+ makeQ("How can AI help in manufacturing?","Detecting defects and supporting quality control","Stopping all production","Removing all machines","Preventing product inspection"),
+ makeQ("What is a recommendation system?","A system that suggests content or products based on user data","A system that prints documents","A system that charges devices","A system that changes screen brightness"),
+ makeQ("Which service commonly uses recommendation systems?","Streaming platforms","Traditional paper notebooks","Mechanical clocks","Simple light switches"),
+ makeQ("What is speech recognition?","Technology that converts spoken language into digital information","Technology that changes screen colors","Technology that prints photographs","Technology that stores paper documents"),
+ makeQ("What is image recognition?","Identifying objects or patterns in images","Changing the size of a screen","Playing audio files","Printing a webpage"),
+ makeQ("How can AI help with language translation?","It can process text or speech and produce translations","It can only translate printed books manually","It prevents communication between languages","It changes computer hardware"),
+ makeQ("What is predictive maintenance?","Using data to estimate when equipment may need maintenance","Repairing equipment only after it is destroyed","Replacing every machine daily","Stopping all equipment inspections"),
+ makeQ("How can AI help in weather forecasting?","Analyzing data to support weather predictions","Controlling the weather","Preventing all storms","Changing the temperature directly"),
+ makeQ("What is one benefit of AI in industry?","It can improve efficiency and support decision-making","It guarantees that mistakes never happen","It removes the need for human oversight","It prevents the use of data"),
+ makeQ("Why is human supervision important when using AI?","People can review results and make responsible decisions","AI results are always perfect","Humans should never check AI output","AI does not need any evaluation"),
+ makeQ("What is an example of AI in smart homes?","A system that learns patterns to help manage home devices","A traditional paper calendar","A regular wooden door","A manual notebook"),
+ makeQ("How can AI support online shopping?","By recommending products based on user preferences","By preventing customers from viewing products","By removing all product information","By stopping online payments"),
+ makeQ("What should organizations consider when adopting AI?","Its benefits, limitations, and possible risks","Only the appearance of the software","Only the number of computers","Ignoring accuracy and user privacy")
+ ]
+},
+{
+ name:"Lesson 1-4: Ethical Issues with AI",
+ questions:[
+ makeQ("What is AI ethics?","Principles for developing and using AI responsibly","A method for increasing screen brightness","A type of computer hardware","A way to store files"),
+ makeQ("What is data privacy?","Protecting personal information from improper access or use","Sharing every personal detail publicly","Deleting all computer programs","Making all databases public"),
+ makeQ("What is algorithmic bias?","Unfair results caused by biased data or system design","A computer's screen color","A type of network cable","A method for charging a device"),
+ makeQ("Why is fairness important in AI?","AI systems should avoid unfairly treating people differently","AI should always favor one group","AI should ignore its users","AI should hide all results"),
+ makeQ("What is transparency in AI?","Making it understandable how an AI system works and makes decisions","Keeping every system secret","Removing all explanations","Preventing users from asking questions"),
+ makeQ("What is accountability in AI?","Taking responsibility for the effects and decisions of AI systems","Allowing no one to be responsible","Ignoring system failures","Making all decisions anonymous"),
+ makeQ("Why should AI decisions be reviewed in important situations?","To identify errors and ensure responsible decisions","Because AI is always correct","To prevent people from understanding results","To remove all human judgment"),
+ makeQ("What is informed consent?","A person agrees after receiving clear information about how data will be used","A person shares data without knowing why","A company hides its data practices","A system collects all data automatically"),
+ makeQ("Why is personal data protection important?","It helps prevent misuse and protects individuals' privacy","It makes all personal information public","It removes the need for security","It prevents people from using technology"),
+ makeQ("What is one risk of biased training data?","The AI system may produce unfair outcomes","The AI system always becomes more accurate","The computer becomes faster","The data is automatically deleted"),
+ makeQ("What is misinformation?","False or misleading information","Information that is always verified","A type of computer processor","A secure network connection"),
+ makeQ("Why can Generative AI create ethical concerns?","Generated content may be misleading or inaccurate","It cannot create any content","It only stores files","It never produces mistakes"),
+ makeQ("What is a deepfake?","AI-generated or altered media that can imitate a real person","A type of database","A secure password","A computer operating system"),
+ makeQ("Why is human oversight important?","It helps people check AI decisions and handle problems","It guarantees AI never needs data","It removes all responsibility","It prevents users from understanding systems"),
+ makeQ("What does responsible AI development involve?","Considering safety, fairness, privacy, and accountability","Ignoring possible harms","Collecting data without limits","Hiding how systems are used"),
+ makeQ("What is intellectual property?","Legal rights related to creations and original works","A computer's storage capacity","A type of network connection","A method for increasing internet speed"),
+ makeQ("Why should AI-generated content be checked?","It may contain errors, bias, or misleading information","It is always completely accurate","It never needs human review","It cannot contain incorrect facts"),
+ makeQ("What is one way to reduce AI bias?","Using representative data and evaluating results","Ignoring unfair outcomes","Removing all evaluation","Using only one limited example"),
+ makeQ("What is the purpose of AI regulations and guidelines?","To encourage safe and responsible use of AI","To make all AI systems identical","To prevent all technology development","To remove privacy protections"),
+ makeQ("Who should be responsible for using AI ethically?","Developers, organizations, and users all have responsibilities","Only the computer itself","No one","Only people who do not use technology")
+ ]
+}
 ];
 
 function shuffle(array){
-const a=[...array];
-for(let i=a.length-1;i>0;i--){
-const j=Math.floor(Math.random()*(i+1));
-[a[i],a[j]]=[a[j],a[i]];
-}
-return a;
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
 }
 
 onAuthStateChanged(auth,user=>{
-document.getElementById("loading").classList.add("hidden");
-if(!user){
-document.getElementById("loginNotice").classList.remove("hidden");
-document.getElementById("main").classList.add("hidden");
-return;
-}
-currentUser=user;
-document.getElementById("loginNotice").classList.add("hidden");
-document.getElementById("main").classList.remove("hidden");
+ document.getElementById("loading").classList.add("hidden");
+ if(!user){
+  document.getElementById("loginNotice").classList.remove("hidden");
+  document.getElementById("main").classList.add("hidden");
+  return;
+ }
+ currentUser=user;
+ document.getElementById("loginNotice").classList.add("hidden");
+ document.getElementById("main").classList.remove("hidden");
 });
 
 window.startQuiz=function(index){
-currentLesson=index;
-lastLesson=index;
-score=0;
-questionIndex=0;
-selectedAnswer=null;
-answered=false;
+ currentLesson=index;
+ submitted=false;
 
-/* Pick 10 different questions from the lesson's 20-question bank */
-questions=shuffle(bank[index]).slice(0,10).map(q=>{
-const choices=q[1].map((text,i)=>({text,correct:i===q[2]}));
-return {question:q[0],choices:shuffle(choices),explanation:q[3]};
-});
+ currentQuestions=shuffle(lessons[index].questions)
+  .slice(0,10)
+  .map(item=>({...item,options:shuffle(item.options)}));
 
-document.getElementById("lessons").classList.add("hidden");
-document.getElementById("resultArea").classList.add("hidden");
-document.getElementById("quizArea").style.display="block";
-document.getElementById("lessonTitle").textContent=lessons[index];
-showQuestion();
+ document.getElementById("quizTitle").textContent=lessons[index].name;
+ document.getElementById("quizDescription").textContent=
+  "Choose one answer for each question. You have 10 questions.";
+ document.getElementById("resultArea").innerHTML="";
+
+ const area=document.getElementById("questions");
+ area.innerHTML="";
+
+ currentQuestions.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="question";
+
+  const p=document.createElement("p");
+  p.textContent=(i+1)+". "+q.question;
+  div.appendChild(p);
+
+  q.options.forEach(option=>{
+   const label=document.createElement("label");
+   label.className="option";
+
+   const radio=document.createElement("input");
+   radio.type="radio";
+   radio.name="question"+i;
+   radio.value=option;
+
+   label.appendChild(radio);
+   label.appendChild(document.createTextNode(option));
+   div.appendChild(label);
+  });
+
+  area.appendChild(div);
+ });
+
+ document.getElementById("quizArea").classList.remove("hidden");
+ document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
 };
 
-function showQuestion(){
-selectedAnswer=null;
-answered=false;
-const q=questions[questionIndex];
-document.getElementById("questionCount").textContent=
-`Question ${questionIndex+1} of ${questions.length}`;
-document.getElementById("progressBar").style.width=
-`${(questionIndex/questions.length)*100}%`;
-document.getElementById("questionText").textContent=
-`${questionIndex+1}. ${q.question}`;
-const options=document.getElementById("options");
-options.innerHTML="";
-q.choices.forEach((choice,i)=>{
-const button=document.createElement("button");
-button.className="option";
-button.textContent=`${String.fromCharCode(65+i)}) ${choice.text}`;
-button.onclick=()=>chooseAnswer(i);
-options.appendChild(button);
-});
-document.getElementById("feedback").classList.add("hidden");
-document.getElementById("nextBtn").disabled=true;
-document.getElementById("nextBtn").textContent=
-questionIndex===questions.length-1?"Finish Quiz":"Next Question";
-}
-
-function chooseAnswer(index){
-if(answered)return;
-answered=true;
-selectedAnswer=index;
-const q=questions[questionIndex];
-const chosen=q.choices[index];
-if(chosen.correct)score++;
-const buttons=[...document.querySelectorAll(".option")];
-buttons.forEach((button,i)=>{
-button.disabled=true;
-if(q.choices[i].correct)button.classList.add("correct");
-else if(i===index)button.classList.add("wrong");
-});
-const feedback=document.getElementById("feedback");
-feedback.classList.remove("hidden");
-feedback.innerHTML="";
-const heading=document.createElement("strong");
-heading.textContent=chosen.correct?"Correct!":"Not quite.";
-const detail=document.createElement("p");
-detail.textContent=q.explanation;
-const correct=document.createElement("p");
-correct.textContent="Correct answer: "+q.choices.find(x=>x.correct).text;
-feedback.append(heading,detail,correct);
-document.getElementById("nextBtn").disabled=false;
-}
-
-window.nextQuestion=function(){
-if(!answered)return;
-questionIndex++;
-if(questionIndex<questions.length)showQuestion();
-else finishQuiz();
+window.closeQuiz=function(){
+ document.getElementById("quizArea").classList.add("hidden");
+ document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
 };
 
-async function finishQuiz(){
-document.getElementById("quizArea").style.display="none";
-document.getElementById("resultArea").classList.remove("hidden");
-const total=questions.length;
-const percentage=Math.round(score/total*100);
-document.getElementById("scoreText").textContent=`${score} / ${total}`;
-document.getElementById("percentageText").textContent=
-`Your result: ${percentage}%`;
-const status=document.getElementById("saveStatus");
-status.textContent="Saving your result...";
-try{
-if(!currentUser)throw new Error("You are not signed in.");
-await addDoc(collection(db,"users",currentUser.uid,"quizResults"),{
-unit:"Unit One",
-lesson:lessons[currentLesson],
-score:score,
-totalQuestions:total,
-percentage:percentage,
-submittedAt:serverTimestamp()
-});
-status.textContent="Your result was saved successfully.";
-}catch(error){
-console.error("Firebase save error:",error);
-status.textContent="Result calculated, but could not be saved. Please check your Firebase Firestore rules and connection.";
-}
-document.getElementById("progressBar").style.width="100%";
-}
+window.submitQuiz=async function(){
+ if(submitted)return;
 
-window.retryQuiz=function(){
-startQuiz(lastLesson);
-};
+ let score=0;
+ let unanswered=0;
 
-window.exitQuiz=function(){
-document.getElementById("quizArea").style.display="none";
-document.getElementById("resultArea").classList.add("hidden");
-document.getElementById("lessons").classList.remove("hidden");
+ currentQuestions.forEach((q,i)=>{
+  const selected=document.querySelector(
+   'input[name="question'+i+'"]:checked'
+  );
+
+  if(!selected)unanswered++;
+  else if(selected.value===q.correct)score++;
+ });
+
+ if(unanswered>0){
+  alert("Please answer all questions before submitting.");
+  return;
+ }
+
+ submitted=true;
+
+ const total=currentQuestions.length;
+ const percentage=Math.round((score/total)*100);
+ const resultArea=document.getElementById("resultArea");
+
+ resultArea.innerHTML=
+  '<div class="result"><h2>Your Result</h2>'+
+  '<h3>'+score+' / '+total+'</h3>'+
+  '<p>Percentage: '+percentage+'%</p>'+
+  '<p id="saveStatus">Saving your result...</p></div>';
+
+ document.querySelectorAll("#questions input").forEach(input=>{
+  input.disabled=true;
+ });
+
+ try{
+  await addDoc(
+   collection(db,"users",currentUser.uid,"quizResults"),
+   {
+    unit:"Unit One",
+    lesson:lessons[currentLesson].name,
+    score:score,
+    totalQuestions:total,
+    percentage:percentage,
+    submittedAt:serverTimestamp()
+   }
+  );
+
+  document.getElementById("saveStatus").textContent=
+   "Your result was successfully saved.";
+ }catch(error){
+  console.error(error);
+  document.getElementById("saveStatus").textContent=
+   "Your result could not be saved. Please check your connection and try again.";
+ }
 };
 </script>
 </body>
