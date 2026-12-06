@@ -9,309 +9,405 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px;background:#F5F0E8;color:#252D3A;
- font-family:Georgia,serif;text-align:center
+ margin:0;padding:20px;
+ background:#F5F0E8;color:#1B2A41;
+ font-family:Arial,sans-serif;
 }
-header{
- background:#1B2A41;color:white;padding:25px 15px;
- border-radius:12px;margin-bottom:25px
+.container{max-width:900px;margin:auto}
+.header{
+ background:#1B2A41;color:white;
+ padding:25px;border-radius:18px;
+ text-align:center;margin-bottom:22px;
 }
-header h1{margin:0 0 8px;font-size:27px}
-header p{margin:0;color:#E8DFD0}
-.container{max-width:950px;margin:auto}
-.lesson-card{
- background:white;border:1px solid #E8DFD0;border-radius:12px;
- padding:22px;margin-bottom:22px;box-shadow:0 3px 10px #0000000a
+.header h1{margin:0 0 8px}
+.card{
+ background:white;padding:22px;
+ border-radius:16px;margin-bottom:18px;
+ box-shadow:0 3px 12px #0000000c;
 }
-.lesson-number{color:#8A7658;font-size:14px;font-weight:bold}
-.lesson-card h2{color:#1B2A41;margin:10px 0}
-.lesson-card p{line-height:1.6}
-button{
- background:#D8C5A5;color:#252D3A;border:0;border-radius:7px;
- padding:11px 18px;font-family:Georgia,serif;font-size:15px;
- cursor:pointer;margin:6px
+h2{color:#1B2A41;margin-top:0}
+.lesson{
+ border:1px solid #e5e0d8;
+ border-radius:13px;padding:18px;
+ margin:14px 0;
 }
-button:hover{background:#C7B18D}
-.quiz-area{
- display:none;text-align:left;margin-top:22px;padding-top:18px;
- border-top:1px solid #E8DFD0
+button,.yt{
+ display:inline-block;border:0;
+ border-radius:9px;padding:12px 17px;
+ background:#1B2A41;color:white;
+ font-size:15px;font-weight:bold;
+ cursor:pointer;text-decoration:none;
+ margin:5px 4px 5px 0;
 }
+.yt{background:#D93025}
+button:disabled{opacity:.5}
+.secondary{background:#64748b}
 .question{
- background:#F5F0E8;border:1px solid #E8DFD0;
- border-radius:9px;padding:15px;margin:15px 0
+ padding:16px 0;border-bottom:1px solid #eee;
 }
-.question-level{font-size:13px;font-weight:bold;color:#8A7658}
-.question h3{font-size:17px;line-height:1.5}
+.question p{font-weight:bold;line-height:1.5}
 .option{
- display:block;background:white;border:1px solid #E8DFD0;
- border-radius:7px;padding:11px;margin:8px 0;cursor:pointer;
- line-height:1.4
+ display:block;background:#F5F0E8;
+ padding:12px;border-radius:9px;
+ margin:8px 0;cursor:pointer;
 }
-.option:hover{background:#F1E8D8}
-.option input{margin-right:8px;accent-color:#1B2A41}
-.option.correct{border:2px solid #27834A;background:#E9F6ED}
-.option.wrong{border:2px solid #C74747;background:#FCECEC}
-.explanation{
- display:none;background:white;border:1px solid #E8DFD0;
- border-radius:8px;padding:12px;margin-top:12px;line-height:1.5
-}
-.explanation p{margin:7px 0}
+.option input{margin-right:8px}
+.option:has(input:checked){background:#e4edf7}
+.hidden{display:none!important}
 .result{
- display:none;background:#F5F0E8;border:1px solid #D8C5A5;
- border-radius:9px;padding:18px;margin:18px 0;text-align:center
+ background:#eaf5ec;padding:18px;
+ border-radius:12px;margin-top:15px;
 }
-.result h2{color:#1B2A41}
-.quiz-actions{text-align:center;margin-top:15px}
-footer{color:#777;font-size:13px;margin:30px 0 10px}
-@media(max-width:600px){
- body{padding:12px}
- .lesson-card{padding:16px}
- button{width:100%;margin:6px 0}
- .question h3{font-size:16px}
-}
+.small{color:#64748b;font-size:13px}
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<header>
- <h1>Web and Media Design</h1>
- <p>Unit Four - Programming and Artificial Intelligence</p>
-</header>
+<div class="header">
+<h1>UNIT FOUR</h1>
+<h2 style="color:white">Web and Media Design</h2>
+<p>Programming and Artificial Intelligence</p>
+</div>
 
-<div class="container" id="lessons"></div>
+<div id="loading" class="card">Loading...</div>
 
-<footer>Web and Media Design - Unit Four</footer>
+<div id="loginNotice" class="card hidden">
+<h2>Sign In Required</h2>
+<p>Please sign in to your account from the main platform before opening this unit.</p>
+</div>
 
-<script>
-const lessons = [
+<main id="main" class="hidden">
+
+<div class="card">
+<h2>Unit Overview</h2>
+<p>In this unit, you will learn about media types, information design, user experience, website evaluation, and continuous website improvement.</p>
+
+<div class="lesson">
+<h3>Lesson 4-1: Types and Characteristics of Media</h3>
+<p>Learn about different media types, their characteristics, and how people receive and interact with information.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+Types+and+Characteristics+of+Media">
+Watch Lessons on YT ▶
+</a>
+<button onclick="startQuiz(0)">Start Quiz</button>
+</div>
+
+<div class="lesson">
+<h3>Lesson 4-2: Information Design and User Experience for Websites</h3>
+<p>Learn about user personas, wireframes, CRAP principles, and user-centered design.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+Information+Design+User+Experience+Websites">
+Watch Lessons on YT ▶
+</a>
+<button onclick="startQuiz(1)">Start Quiz</button>
+</div>
+
+<div class="lesson">
+<h3>Lesson 4-3: Methods for Evaluating Websites</h3>
+<p>Learn how to evaluate a website and understand whether it meets users' needs.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+Methods+for+Evaluating+Websites">
+Watch Lessons on YT ▶
+</a>
+<button onclick="startQuiz(2)">Start Quiz</button>
+</div>
+
+<div class="lesson">
+<h3>Lesson 4-4: The Iterative Improvement Process for Websites</h3>
+<p>Learn how websites can be tested, evaluated, and improved through repeated cycles.</p>
+<a class="yt" target="_blank" rel="noopener"
+href="https://www.youtube.com/results?search_query=Programming+AI+Egypt+2nd+Baccalaureate+Languages+Iterative+Improvement+Process+Websites">
+Watch Lessons on YT ▶
+</a>
+<button onclick="startQuiz(3)">Start Quiz</button>
+</div>
+
+</div>
+
+<div id="quizArea" class="card hidden">
+<h2 id="quizTitle"></h2>
+<p id="quizDescription"></p>
+<div id="questions"></div>
+<button onclick="submitQuiz()">Submit Answers</button>
+<button class="secondary" onclick="closeQuiz()">Back to Lessons</button>
+<div id="resultArea"></div>
+</div>
+
+<div class="card">
+<h2>Unit Information</h2>
+<p>Each quiz contains 10 randomly selected questions from a bank of 20 questions.</p>
+<p class="small">Your quiz result will be saved to your signed-in Firebase account.</p>
+</div>
+
+</main>
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {getFirestore,collection,addDoc,serverTimestamp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyADnpLtwvv3sKjeTMbInBbx7KgJh9JjlNs",
+ authDomain:"programming-ai-platform.firebaseapp.com",
+ projectId:"programming-ai-platform",
+ storageBucket:"programming-ai-platform.firebasestorage.app",
+ messagingSenderId:"690483595941",
+ appId:"1:690483595941:web:cfdac31fc3cffaa52c9b4c",
+ measurementId:"G-2XGZD9XX0W"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let currentUser=null;
+let currentLesson=0;
+let currentQuestions=[];
+let submitted=false;
+
+const makeQ=(question,correct,a,b,c)=>({
+ question,correct,options:[correct,a,b,c]
+});
+
+const lessons=[
 {
- title:"Types and Characteristics of Media",
- desc:"Compare different media, understand their strengths and limitations, and choose the suitable medium for a purpose and audience.",
- video:"Types and Characteristics of Media",
+ name:"Lesson 4-1: Types and Characteristics of Media",
  questions:[
-["Which medium combines text, images, audio and video in one place?",["Radio","Newspaper","Website","Printed book"],2,["Radio mainly uses sound.","A newspaper mainly uses printed text and images.","A website can combine several media types.","A printed book does not normally combine interactive digital media."]],
-["Which medium is mainly based on sound?",["Radio","Television","Newspaper","Website"],0,["Radio communicates mainly through audio.","Television combines moving images and sound.","A newspaper mainly uses printed text and images.","A website can use many media formats."]],
-["What is a major strength of television?",["It only uses written text","It combines moving images and sound","It requires no electricity","It is always interactive"],1,["Television is not limited to written text.","Moving images and sound make television useful for visual communication.","Television requires electrical power.","Traditional television is not always interactive."]],
-["Which medium is most suitable for a detailed printed article?",["Radio","Newspaper","Podcast","Television"],1,["Radio is based mainly on sound.","Newspapers are suitable for detailed written information.","A podcast is audio-based.","Television is mainly audiovisual."]],
-["What should guide the choice of a communication medium?",["The creator's favorite color","The newest device only","The purpose and target audience","The file size only"],2,["Color preference does not determine the best medium.","The newest device is not always suitable.","The purpose and audience are central to choosing a medium.","File size alone is not enough to choose a medium."]],
-["A message must reach people who are driving. Which medium is especially suitable?",["Radio","Newspaper","Printed poster","Text-heavy website"],0,["Audio can be listened to while driving without reading.","A newspaper requires visual attention.","A printed poster must be viewed.","Reading a text-heavy website while driving is unsuitable."]],
-["A teacher wants to demonstrate a process with movement and sound. Which medium is most suitable?",["A text-only article","A video","A printed list","A static table"],1,["Text alone may not demonstrate movement and sound.","Video can show movement and include sound.","A printed list cannot show a moving process.","A static table is not designed to demonstrate movement."]],
-["Why might a website be more flexible than a newspaper?",["It cannot contain images","It can be updated and include interactive content","It must be printed daily","It only communicates one way"],1,["Websites can contain images.","Websites can be updated and may include interactive features.","Websites do not need to be printed.","Websites can support two-way interaction."]],
-["What is a limitation of radio compared with television?",["It cannot communicate information","It does not normally show visual images","It cannot reach an audience","It always costs more"],1,["Radio can communicate information effectively.","Radio is audio-based and does not normally show visual images.","Radio can reach a wide audience.","Cost depends on the situation."]],
-["A campaign needs to explain a complex topic using diagrams and written details. What is a suitable choice?",["A text-and-image website","A short radio announcement only","A silent audio recording","A single spoken sentence"],0,["A website can combine diagrams and written details.","A short radio announcement cannot display diagrams.","An audio recording cannot display diagrams.","One sentence is unlikely to explain a complex topic."]],
-["What does combining media help achieve?",["Removing the need for an audience","Using the strengths of different media together","Making every message identical","Preventing people from accessing information"],1,["Combining media does not remove the audience.","Different media can support different communication needs.","Messages may need different formats for different audiences.","Combining media aims to improve access, not prevent it."]],
-["A public notice must be understood quickly by people passing a street. Which format is suitable?",["A long research report","A clear poster","A lengthy podcast","A multi-page article"],1,["A long report is not designed for quick viewing.","A clear poster can communicate a short message quickly.","A podcast requires listening time.","A multi-page article takes longer to read."]],
-["Which situation best uses social media?",["Sharing updates and encouraging audience interaction","Printing a daily newspaper","Broadcasting only through radio waves","Replacing every form of communication"],0,["Social media is useful for updates and interaction.","Printing a newspaper is a different publishing method.","Radio waves are associated with broadcasting.","Social media does not replace every medium."]],
-["Why should the audience be considered before selecting a medium?",["Different audiences have different needs and access","All audiences use the same devices","The audience never affects communication","Only the creator matters"],0,["Audience needs and access affect whether a medium is suitable.","Audiences do not all use the same devices.","The audience strongly affects communication choices.","The creator is not the only factor."]],
-["A school wants to publish a timetable that changes frequently. Which medium is practical?",["A website that can be updated","A poster that cannot be changed","A printed book published once","A radio message with no written record"],0,["A website can be updated when the timetable changes.","A fixed poster is difficult to update.","A book published once may become outdated.","A radio message may not provide an easy written reference."]],
-["Which statement best describes a website as a medium?",["It only supports sound","It can present information in multiple formats","It cannot be updated","It always works without internet access"],1,["Websites can support more than sound.","Websites can combine text, images, audio and video.","Websites can be updated.","Internet access is commonly required for online websites."]],
-["A company uses a video, a website and social media for one campaign. What is the main reason?",["Each medium can serve a different communication role","All media have exactly the same strengths","It removes the need to plan","It guarantees every person will respond"],0,["Different media can serve complementary roles.","Media have different strengths and limitations.","A campaign still needs planning.","No medium guarantees that everyone will respond."]],
-["Which choice is least suitable for someone who cannot hear audio?",["A radio-only message","A captioned video","A written webpage","An illustrated poster"],0,["A radio-only message depends on hearing audio.","Captions make video information accessible through text.","A written webpage can be read.","An illustrated poster communicates visually."]],
-["A news organization wants immediate updates and audience comments. Which medium best supports this?",["A website with interactive features","A printed annual report","A static poster","A traditional printed book"],0,["A website can publish updates and support comments.","An annual report is not designed for immediate updates.","A static poster does not support comments.","A printed book is not designed for immediate interaction."]],
-["A media planner selects a platform only because it is popular, without checking the audience. What is the main mistake?",["Ignoring the purpose and target audience","Using more than one media type","Considering the message length","Checking the medium's limitations"],0,["The planner should match the medium to the purpose and audience.","Using more than one medium can be useful.","Message length is a valid consideration.","Checking limitations is part of good media selection."]]
-]
+ makeQ("What is media?","A means of communicating information and messages","A type of computer processor","A database password","A network cable"),
+ makeQ("Which type of media mainly communicates through sound?","Radio","Newspaper","Photograph","Printed poster"),
+ makeQ("Which media type combines moving images and sound?","Television","Newspaper","Text message","Printed book"),
+ makeQ("Which media type commonly combines text and images on paper?","Newspaper","Radio","Audio recording","Podcast"),
+ makeQ("What is a major characteristic of traditional television broadcasting?","It commonly communicates in one direction","It always requires users to reply","It contains only written text","It cannot include sound"),
+ makeQ("What is one-way communication?","Information travels from sender to receiver without a direct response through the same channel","Both sides always exchange messages","The receiver controls the sender","Information is never transmitted"),
+ makeQ("What is two-way communication?","Both sides can send and receive messages","Only the sender can communicate","Only printed information is allowed","Information travels in one direction only"),
+ makeQ("Which is an example of two-way communication?","A website with interactive comments","A traditional radio broadcast","A printed newspaper","A recorded television program"),
+ makeQ("Which media type can combine text, images, sound, and video?","A multimedia website","A radio broadcast only","A printed text page only","A simple audio recording"),
+ makeQ("What is multimedia?","Combining different types of media in one communication experience","Using only written text","Using only radio signals","Storing information without displaying it"),
+ makeQ("What is a common advantage of radio?","People can listen while doing other activities","It always displays moving images","It requires users to read text","It always provides two-way communication"),
+ makeQ("What is a limitation of printed newspapers?","They cannot easily be updated after printing","They always require an internet connection","They cannot contain text","They always include interactive video"),
+ makeQ("What is an advantage of websites as a media type?","Their content can be updated and can combine different media","They can only communicate through sound","They cannot include images","They are always printed on paper"),
+ makeQ("What is a limitation of traditional television broadcasting?","Viewers usually cannot directly respond through the broadcast itself","It cannot use video","It cannot reach large audiences","It contains no sound"),
+ makeQ("Which media type is most suitable for listening to spoken information without watching a screen?","Radio","Newspaper","Photograph","Infographic"),
+ makeQ("What is a receiver in communication?","The person or audience that receives a message","The person who creates every message","A type of website database","A device used only for printing"),
+ makeQ("What is a sender in communication?","The person or source that sends a message","The audience receiving the message","A type of screen","A database record"),
+ makeQ("Which is an example of one-way communication?","A traditional recorded announcement","A live conversation","An interactive discussion","A two-way video call"),
+ makeQ("Which is an example of a digital interactive medium?","A social networking service","A printed poster","A traditional newspaper","A radio broadcast without interaction"),
+ makeQ("Why is choosing the right media important?","Different media types have different strengths and limitations","All media types work in exactly the same way","Media choice never affects communication","Every audience prefers only one media type")
+ ]
 },
 {
- title:"Information Design and User Experience for Websites",
- desc:"Learn how Persona, Wireframe, CRAP principles and User-Centered Design help create clear and usable websites.",
- video:"Information Design and User Experience for Websites",
+ name:"Lesson 4-2: Information Design and User Experience for Websites",
  questions:[
-["What should good website design begin with?",["Choosing colors","Understanding the user","Adding animations","Selecting a font"],1,["Colors are considered after understanding the design needs.","Good design begins by understanding the user.","Animations are not the first design step.","Fonts are one design detail, not the starting point."]],
-["What is a Persona in website design?",["A real website server","A fictional representation of a typical user","A programming language","A type of image file"],1,["A Persona describes a user, not a server.","A Persona represents a typical user and their needs.","A Persona is not a programming language.","A Persona is not an image format."]],
-["What is the main purpose of a Wireframe?",["To show the basic layout of a page","To store user passwords","To publish the finished website","To measure internet speed"],0,["A Wireframe shows page structure and element placement.","Password storage is unrelated to wireframes.","A wireframe is a planning draft, not the published site.","It does not measure network speed."]],
-["What does UCD stand for?",["Universal Code Design","User-Centered Design","Unified Color Display","User-Created Database"],1,["This is not the meaning of UCD in the lesson.","UCD means User-Centered Design.","This is not the correct expansion.","A database is not the meaning of UCD."]],
-["Which CRAP principle uses differences to make important elements stand out?",["Repetition","Alignment","Contrast","Proximity"],2,["Repetition creates consistency.","Alignment organizes elements along shared lines.","Contrast makes differences visible and highlights important elements.","Proximity groups related items."]],
-["Which CRAP principle keeps similar design elements consistent?",["Repetition","Contrast","Proximity","Alignment"],0,["Repetition maintains consistency across elements.","Contrast emphasizes differences.","Proximity groups related elements.","Alignment arranges elements along common lines."]],
-["Which principle organizes elements along a common edge or line?",["Contrast","Alignment","Proximity","Repetition"],1,["Contrast emphasizes differences.","Alignment arranges elements along a shared line or edge.","Proximity groups related items.","Repetition reuses design elements."]],
-["Which principle places related items close together?",["Proximity","Contrast","Alignment","Repetition"],0,["Proximity groups related items by placing them close together.","Contrast makes elements visually different.","Alignment arranges elements along lines.","Repetition reuses consistent elements."]],
-["A website uses the same button style on every page. Which principle is being applied?",["Contrast","Repetition","Proximity","Randomness"],1,["Contrast highlights differences.","Repetition creates consistency by reusing styles.","Proximity groups related items.","Randomness is not a CRAP principle."]],
-["A designer places a heading close to the paragraph it describes. Which principle is this?",["Alignment","Contrast","Proximity","Repetition"],2,["Alignment concerns shared lines and edges.","Contrast highlights differences.","Proximity groups related information.","Repetition concerns consistent reuse."]],
-["Why is a Persona useful?",["It helps designers understand user needs and challenges","It writes the website code automatically","It replaces all user testing","It chooses the internet provider"],0,["A Persona helps designers focus on a typical user's needs and challenges.","A Persona does not generate code.","It does not replace testing with real users.","Internet providers are unrelated to Persona creation."]],
-["What is usually created before detailed visual styling?",["A Wireframe","A final advertisement","A completed database","A finished animation"],0,["A Wireframe plans the structure before detailed styling.","An advertisement is not the basic layout plan.","A database is not the visual page plan.","A finished animation is not needed before layout planning."]],
-["A page has buttons placed in different positions on every screen. Which principle could improve this?",["Alignment","Proximity","Contrast","Audio"],0,["Alignment can make elements consistently arranged.","Proximity groups related items but does not primarily fix inconsistent positioning.","Contrast concerns visual differences.","Audio is not a CRAP design principle."]],
-["A warning button needs to stand out from ordinary buttons. Which principle helps?",["Repetition only","Contrast","Proximity only","Wireframe"],1,["Repetition alone does not necessarily make the warning stand out.","Contrast helps important elements stand out.","Proximity groups related items.","A wireframe is a layout draft, not the contrast principle."]],
-["What is the main idea of User-Centered Design?",["Designing around the creator's preferences","Designing around users' needs and experiences","Using the most complex technology","Adding as many features as possible"],1,["The creator's preferences should not replace user needs.","UCD focuses on users and their experience.","Complex technology is not the main goal.","More features do not automatically improve usability."]],
-["A website is difficult for new users to navigate. What should the design team examine first?",["User needs and page structure","The website's logo color only","The number of animations","The designer's favorite font"],0,["User needs and page structure directly affect navigation.","Logo color alone does not solve navigation problems.","Animations do not automatically improve navigation.","Personal font preference is not the main issue."]],
-["Which statement best describes the relationship between Persona and Wireframe?",["Persona describes the user; Wireframe plans the page layout","Persona is the final page; Wireframe is a database","Both are programming languages","Wireframe describes the user; Persona draws the layout"],0,["Persona represents the user, while Wireframe plans page structure.","Neither is a database or final page.","Neither is a programming language.","Their roles are reversed in this option."]],
-["A designer groups a title, image and description about the same product together. Which principle is most relevant?",["Proximity","Contrast","Repetition","Encryption"],0,["Proximity helps users recognize related content as a group.","Contrast is about visual difference.","Repetition is about consistency.","Encryption is unrelated to visual design."]],
-["A website is readable on a phone and easy to navigate. Which outcome does this best demonstrate?",["Usability","File compression","Server authentication","Media broadcasting"],0,["Usability concerns how easy a website is to use.","File compression reduces file size.","Authentication verifies identity.","Broadcasting distributes media content."]],
-["A team creates a Persona but never considers it while designing the website. What is the main weakness?",["The design process is not truly guided by user needs","The website automatically becomes accessible","The wireframe becomes unnecessary","The CRAP principles stop working"],0,["A Persona should guide design decisions about users.","Creating a Persona does not automatically ensure accessibility.","Wireframes can still be useful.","CRAP principles remain useful regardless."]]
-]
+ makeQ("What does UX stand for?","User Experience","User Extension","Universal Exchange","User Example"),
+ makeQ("What does user experience describe?","How a person feels and interacts while using a product or website","The computer's physical size","The website's hosting cost only","The number of files on a server"),
+ makeQ("What is information design?","Organizing information so users can understand and find it easily","Adding random colors to a webpage","Increasing the number of website pages","Making every text element the same size"),
+ makeQ("What is a user persona?","A research-based representation of a typical target user","A real user's password","A website programming language","A type of image format"),
+ makeQ("What information can a persona include?","User goals, needs, behaviors, and challenges","Only the website's background color","Only the computer's model","Only the developer's name"),
+ makeQ("Why are personas useful?","They help designers understand the needs of target users","They replace all website testing","They automatically create a website","They remove the need for research"),
+ makeQ("What is a wireframe?","A basic visual outline of a webpage's structure","A finished website with all colors","A database backup","A type of audio file"),
+ makeQ("What does a wireframe mainly show?","The placement and organization of page elements","The final animation effects","The website's internet speed","The users' passwords"),
+ makeQ("Why are wireframes created before detailed visual design?","To plan structure and layout before focusing on appearance","To publish the finished website immediately","To avoid understanding user needs","To replace the website's content"),
+ makeQ("What does CRAP stand for in design?","Contrast, Repetition, Alignment, Proximity","Color, Reading, Action, Picture","Create, Review, Apply, Publish","Contrast, Response, Access, Planning"),
+ makeQ("What is contrast in visual design?","Creating clear differences between elements to show importance","Placing every element at the same distance","Repeating the same element everywhere","Removing all visual differences"),
+ makeQ("What is repetition in design?","Repeating design features to create consistency","Placing unrelated items together","Using different styles on every page","Removing all headings"),
+ makeQ("What is alignment?","Arranging elements along a common line or edge","Changing the size of every image","Making all content move","Using only one color"),
+ makeQ("What is proximity?","Placing related elements close to each other","Making all elements the same size","Removing spaces between all items","Changing the website's language"),
+ makeQ("How does contrast improve a webpage?","It helps users notice important information","It makes all text equally important","It prevents users from reading headings","It removes the need for organization"),
+ makeQ("How does repetition help website design?","It creates consistency across different pages","It makes every page look unrelated","It removes visual patterns","It prevents users from navigating"),
+ makeQ("How does alignment improve a layout?","It makes the page look organized and structured","It makes information harder to scan","It removes all spacing","It hides important content"),
+ makeQ("What is user-centered design (UCD)?","A design approach that focuses on users' needs throughout the process","A method focused only on the developer's preferences","A process that avoids user feedback","A method used only to choose colors"),
+ makeQ("Which activity is important in user-centered design?","Testing the design with users","Ignoring user needs","Avoiding research","Publishing without evaluation"),
+ makeQ("What is a main goal of good website UX?","Helping users complete their tasks easily and effectively","Making navigation confusing","Hiding important information","Adding unnecessary steps")
+ ]
 },
 {
- title:"Methods for Evaluating Websites",
- desc:"Understand qualitative and quantitative evaluation, web analytics indicators, and heuristic evaluation.",
- video:"Methods for Evaluating Websites",
+ name:"Lesson 4-3: Methods for Evaluating Websites",
  questions:[
-["What does qualitative evaluation mainly help explain?",["Why users behave in a certain way","How many page views occurred","The total number of visits only","The website's file size"],0,["Qualitative evaluation explores reasons behind user behavior.","Page views are quantitative data.","Visit totals are numerical measurements.","File size is not the main focus of qualitative evaluation."]],
-["What does quantitative evaluation mainly measure?",["User feelings only","Numerical data and amounts","Personal opinions only","The colors users prefer"],1,["Feelings are explored through qualitative methods.","Quantitative evaluation uses numerical data.","Personal opinions alone are qualitative.","Color preferences are not necessarily numerical measurements."]],
-["What does PV stand for in web analytics?",["Page View","Personal Visit","Program Value","Page Version"],0,["PV means Page View.","Personal Visit is not the defined indicator.","Program Value is unrelated.","Page Version is not the meaning of PV."]],
-["What does a Page View measure?",["The number of times a page is viewed","The number of users who registered","The time needed to load a page","The number of errors in code"],0,["Page View counts page views.","Registrations relate to conversion actions.","Loading time is a different performance measure.","Code errors are not measured by PV."]],
-["What is bounce rate?",["The proportion of visits ending after only the first page","The number of pages on a website","The percentage of users who buy a product","The total number of page views"],0,["Bounce rate concerns visits that end after viewing only the first page.","It is not a count of all website pages.","Purchases are possible conversion actions.","Page views are measured by PV."]],
-["What does CVR stand for?",["Content View Record","Conversion Rate","Computer Visit Ratio","Customer Video Review"],1,["This is not the standard term used in the lesson.","CVR means Conversion Rate.","This is not the defined indicator.","This is not the meaning of CVR."]],
-["What does Conversion Rate measure?",["The proportion of visits achieving a target action","The total number of images","The number of pages viewed","The percentage of pages with videos"],0,["Conversion Rate measures visits that achieve a target action.","Image totals are unrelated.","Page views are measured by PV.","Video presence is not the definition of CVR."]],
-["Which is an example of a conversion action?",["Registering for an account","Opening a browser tab","Scrolling without a target","Changing screen brightness"],0,["Registration can be a target action.","Opening a tab is not necessarily a website conversion.","Scrolling alone may not be the defined target action.","Screen brightness is a device setting."]],
-["Which method observes users while they perform real tasks?",["Usability testing","Page View counting","Conversion calculation","File inspection"],0,["Usability testing observes users completing tasks.","PV is a numerical indicator.","Conversion calculation is quantitative.","File inspection does not directly observe user tasks."]],
-["Which method directly collects users' spoken opinions?",["Interviews","Bounce rate","PV","CVR"],0,["Interviews collect users' views and experiences.","Bounce rate is a numerical indicator.","PV counts page views.","CVR measures target actions."]],
-["What is heuristic evaluation?",["Experts checking a website using rules of thumb","Users counting every page view","A tool that automatically writes websites","A method for choosing media files"],0,["Heuristic evaluation uses expert judgment and usability principles.","Counting page views is quantitative analytics.","It does not write websites.","It is an evaluation method, not media selection."]],
-["Heuristic evaluation is mainly considered which type of evaluation?",["Qualitative","Quantitative","Financial","Network"],0,["Heuristic checks identify usability issues through expert judgment.","It is not a numerical analytics indicator.","It is not defined as financial evaluation.","It is not a network evaluation method."]],
-["Which perspective checks whether design and operations are unified across a website?",["Consistency","Error prevention","Conversion","Bounce rate"],0,["Consistency checks whether elements and behavior are unified.","Error prevention focuses on avoiding user mistakes.","Conversion is a target action measurement.","Bounce rate is an analytics indicator."]],
-["Which perspective asks whether the design makes user mistakes difficult?",["Visibility of system status","Error prevention","Page View","Consistency"],1,["Visibility concerns showing users what the system is doing.","Error prevention reduces the chance of mistakes.","PV counts page views.","Consistency concerns uniformity across the site."]],
-["A website shows a processing message after a user submits a form. Which perspective does this demonstrate?",["Visibility of system status","Conversion Rate","Proximity","Bounce rate"],0,["A processing message informs users about the system's current state.","CVR measures target actions.","Proximity is a visual grouping principle.","Bounce rate measures visits ending after one page."]],
-["A form clearly displays an error message when information is missing. Which evaluation perspective is relevant?",["Visibility of system status","Page View","Media selection","Repetition only"],0,["An error message communicates the system's state to the user.","PV counts views.","Media selection concerns choosing a medium.","Repetition is a design principle, not the relevant evaluation perspective here."]],
-["A site has many page views but users leave after one page. Which indicator describes this behavior?",["Bounce rate","CVR","Consistency","Heuristic rule"],0,["Bounce rate describes visits ending after the first page.","CVR measures target actions.","Consistency concerns unified design and operation.","A heuristic is a usability rule of thumb."]],
-["Why combine qualitative and quantitative evaluation?",["To understand both how much and why","To avoid collecting any data","To replace users with experts","To measure only page views"],0,["Combining methods gives numerical results and explanations of user behavior.","Evaluation depends on collecting useful evidence.","Experts do not replace all user feedback.","Page views alone cannot explain the full user experience."]],
-["An expert checks whether buttons and menus behave consistently across pages. Which method is being used?",["Heuristic evaluation","Conversion tracking","Page View counting","A/B testing"],0,["An expert is checking usability rules and consistency.","Conversion tracking measures target actions.","PV counts page views.","A/B testing compares two versions using user data."]],
-["A website owner wants to know both how many users register and why others abandon the form. What is the best approach?",["Combine CVR data with usability testing or interviews","Use Page Views only","Use interviews only and ignore all numbers","Check the website colors only"],0,["CVR measures registrations while usability testing or interviews help explain user difficulties.","PV alone does not measure registration success or explain abandonment.","Interviews help explain why but do not provide the conversion proportion.","Colors alone cannot answer both questions."]]
-]
+ makeQ("What is website evaluation?","Assessing how well a website meets its goals and users' needs","Changing a website's domain name","Creating a new computer","Increasing the number of website colors"),
+ makeQ("Why should a website be evaluated?","To identify strengths, weaknesses, and areas for improvement","To make the website more confusing","To remove all user feedback","To prevent future updates"),
+ makeQ("What is usability?","How easily users can use a website to achieve their goals","The website's file size only","The number of images on a page","The color of the browser"),
+ makeQ("What does accessibility mean in website design?","Making the website usable by people with different abilities","Making the website available only to experts","Using the largest possible images","Removing all text"),
+ makeQ("What is navigation in a website?","The way users move between pages and sections","The website's background image","The process of saving a password","The computer's power settings"),
+ makeQ("What is user feedback?","Opinions and information provided by people who use the website","A list of server passwords","A website's source code","A type of image file"),
+ makeQ("What is a usability test?","Observing users as they perform tasks on a website","Changing the website's domain","Measuring only the screen size","Deleting user comments"),
+ makeQ("Why are real users involved in usability testing?","They can reveal problems designers may not notice","They automatically write all website content","They replace every evaluation method","They guarantee the website has no errors"),
+ makeQ("What is a website evaluation criterion?","A standard used to judge a website's quality","A random website decoration","A user's login password","A computer's serial number"),
+ makeQ("Which is an example of a website evaluation criterion?","Ease of navigation","The developer's favorite color","The computer's brand","The number of keyboard keys"),
+ makeQ("What does website performance relate to?","How efficiently and quickly the website responds","How many colors a logo uses","How long the website name is","How many people designed the logo"),
+ makeQ("Why is content quality important?","Users need accurate, relevant, and understandable information","Users prefer incorrect information","Content does not affect user experience","All content should be hidden"),
+ makeQ("What is a questionnaire useful for in website evaluation?","Collecting feedback from users","Changing the website's layout automatically","Storing server files","Replacing all website pages"),
+ makeQ("What is an interview useful for?","Understanding users' opinions and experiences in more detail","Measuring only internet speed","Creating images automatically","Removing navigation menus"),
+ makeQ("What is an observation method?","Watching how users interact with a website","Guessing what users want without evidence","Changing colors without testing","Reading only the website title"),
+ makeQ("What does consistency mean in website evaluation?","Similar elements behave and appear in predictable ways","Every page uses unrelated layouts","Buttons change their purpose randomly","Navigation changes without reason"),
+ makeQ("Why is mobile compatibility important?","Many users access websites through mobile devices","All users use desktop computers only","Mobile devices cannot access websites","It removes the need for accessibility"),
+ makeQ("What can analytics help website owners understand?","Patterns in how visitors use the website","The personal thoughts of every visitor","The exact identity of every anonymous visitor","The physical location of every computer"),
+ makeQ("What is the purpose of comparing a website against its goals?","To determine whether it achieves its intended purpose","To choose a random design style","To remove all website content","To prevent users from giving feedback"),
+ makeQ("What should happen after evaluation identifies a problem?","The problem should be considered for improvement","The results should always be ignored","The website should never be changed","All user feedback should be deleted")
+ ]
 },
 {
- title:"The Iterative Improvement Process for Websites",
- desc:"Learn the PDCA cycle, Design Thinking stages, A/B testing and continuous website improvement.",
- video:"The Iterative Improvement Process for Websites",
+ name:"Lesson 4-4: The Iterative Improvement Process for Websites",
  questions:[
-["What does PDCA stand for?",["Plan, Do, Check, Act","Prepare, Design, Create, Analyze","Plan, Develop, Change, Apply","Process, Do, Compare, Answer"],0,["PDCA means Plan, Do, Check, Act.","These are not the four PDCA stages.","This is not the standard PDCA sequence.","This is not the standard expansion."]],
-["What happens during the Plan stage?",["Set goals and plan a suitable change","Measure the final result","Adopt the successful change","Ask users to test the finished version"],0,["Planning defines goals and the proposed change.","Measuring results belongs to Check.","Adopting or deciding the next improvement belongs to Act.","User testing may happen in design thinking or testing activities."]],
-["What happens during the Do stage?",["Implement the planned change","Choose a new goal only","Compare results with the baseline","Decide whether to repeat the cycle"],0,["Do means carrying out the planned change.","Choosing goals is part of Plan.","Comparing results belongs to Check.","Deciding the next action belongs to Act."]],
-["What is the main purpose of the Check stage?",["Measure results against the goal or baseline","Create the first plan","Ignore the collected data","Publish a completely unrelated website"],0,["Check measures the results against the goal or baseline.","Creating the plan belongs to Plan.","The data must be examined, not ignored.","An unrelated website is not part of checking the planned change."]],
-["What happens during the Act stage?",["Decide the next improvement or adopt a successful change","Start measuring before making a change","Write the original goal","Create a user Persona"],0,["Act uses the results to decide what to do next.","Measurement belongs to Check.","Writing the goal belongs to Plan.","Persona creation is associated with understanding users."]],
-["Why is PDCA described as a cycle?",["Because the improvement process is repeated","Because it has no stages","Because it ends after Plan","Because it avoids checking results"],0,["PDCA repeats so the website can keep improving.","It has four defined stages.","It does not end after Plan.","Checking results is an essential stage."]],
-["What is the first stage of Design Thinking?",["Empathize","Define","Ideate","Prototype"],0,["Empathize comes first.","Define follows Empathize.","Ideate comes after Define.","Prototype comes after generating ideas."]],
-["What does Empathize involve?",["Understanding users' needs and challenges","Choosing the final solution immediately","Writing the website code","Measuring page views"],0,["Empathize focuses on understanding the user's perspective.","The solution is not selected immediately.","Coding is not the definition of Empathize.","Page views are an analytics measure."]],
-["What happens during Define?",["Clarify the problem using information from empathy","Generate as many solutions as possible","Build a quick prototype","Ask users to test the prototype"],0,["Define clarifies the problem based on what was learned.","Generating ideas belongs to Ideate.","Building a prototype belongs to Prototype.","Testing the prototype belongs to Test."]],
-["What is the purpose of Ideate?",["Generate many possible ideas","Measure the conversion rate","Clarify the problem only","Launch the final website"],0,["Ideate is about generating possible solutions.","CVR is a website analytics indicator.","Clarifying the problem belongs to Define.","Launching the final website is not the purpose of Ideate."]],
-["What is a prototype?",["A quick draft that can be tested","The final published website","A numerical analytics report","A type of target audience"],0,["A prototype is a quick testable version or draft.","A prototype is not necessarily the final product.","An analytics report is different.","A target audience is a group of users."]],
-["What happens during the Test stage of Design Thinking?",["Users try the prototype","The team first identifies the users","The team generates the first ideas","The team writes the initial problem statement"],0,["Test involves users trying the prototype.","Understanding users is part of Empathize.","Generating ideas is Ideate.","Clarifying the problem is Define."]],
-["What is A/B testing used for?",["Comparing two versions using real user data","Testing two different programming languages","Measuring only website loading speed","Replacing all user research"],0,["A/B testing compares two alternatives using data from actual users.","It does not specifically compare programming languages.","Loading speed alone is not the definition of A/B testing.","It does not replace every form of user research."]],
-["In an A/B test, what are A and B?",["Two versions of an element or design","Two different target audiences only","Two stages of PDCA","Two types of web analytics"],0,["A and B are the two alternatives being compared.","The test may involve users, but A and B are the versions.","They are not PDCA stages.","They are not analytics indicators."]],
-["Why should only one element be changed at a time in an A/B test?",["To identify which change caused the result","To make both versions identical","To avoid collecting data","To guarantee that version B wins"],0,["Changing one element helps link the result to that change.","The versions must differ in the element being tested.","A/B testing depends on collecting data.","Neither version is guaranteed to win."]],
-["Why should a team collect sufficient data before deciding an A/B test result?",["To make the comparison more reliable","To avoid comparing the two versions","To make the test finish immediately","To remove the need for users"],0,["Enough data helps make the comparison more reliable.","Comparing the versions is the purpose of the test.","A rushed decision may be unreliable.","Actual users are part of the test."]],
-["A team changes a button's color and wording at the same time. What is the main problem?",["It becomes difficult to know which change affected the result","The website automatically becomes faster","The test becomes a Persona","The two versions cannot be displayed"],0,["Changing two elements makes it harder to identify the cause of the result.","A color or wording change does not automatically improve speed.","A Persona represents a typical user.","A/B versions can still be displayed."]],
-["Which sequence correctly shows the Design Thinking stages?",["Empathize, Define, Ideate, Prototype, Test","Define, Empathize, Test, Ideate, Prototype","Ideate, Prototype, Empathize, Define, Test","Prototype, Test, Define, Empathize, Ideate"],0,["This is the correct five-stage sequence.","The first two stages are reversed and the order is incorrect.","The stages are not in the correct order.","The stages are not in the correct order."]],
-["A team measures whether a new homepage design meets its target after implementation. Which PDCA stage is this?",["Check","Plan","Do","Act"],0,["Check measures the results against the target.","Plan sets the goal and proposed change.","Do implements the change.","Act decides what to do based on the results."]],
-["A website team repeats improvements after users test a prototype and provide feedback. What idea does this demonstrate?",["Iteration","A one-time launch","Ignoring feedback","Static design"],0,["Iteration means repeating a process to improve the result.","The process is repeated, not limited to one launch.","Feedback is used to guide improvements.","Static design does not describe repeated improvement."]]
-]
+ makeQ("What does iterative improvement mean?","Improving a product through repeated cycles of evaluation and changes","Designing once and never reviewing","Removing all website features","Changing a website randomly"),
+ makeQ("Why is iteration useful in website design?","It allows continuous improvement based on feedback and testing","It prevents designers from learning","It guarantees no updates are needed","It removes the need for users"),
+ makeQ("What usually happens after creating an initial website design?","The design is tested and evaluated","The design is permanently frozen","All user feedback is deleted","The website is immediately abandoned"),
+ makeQ("What is the purpose of testing a website?","Finding problems and understanding how well it works","Making the website more confusing","Avoiding user feedback","Changing the domain name"),
+ makeQ("What should designers do with useful evaluation results?","Use them to guide improvements","Ignore them completely","Delete the results","Prevent future testing"),
+ makeQ("What is feedback in an improvement cycle?","Information that helps identify what works and what needs change","A type of website decoration","A computer's storage capacity","A method for hiding problems"),
+ makeQ("Why is repeated testing important?","Changes may introduce new problems or reveal further improvements","One test guarantees perfection","Testing prevents all design changes","Users never notice website problems"),
+ makeQ("What is a prototype?","An early model used to explore and test a design","The final website database","A permanent user password","A type of network cable"),
+ makeQ("Why can prototypes be useful?","They allow ideas to be tested before full implementation","They prevent all design feedback","They replace every website page","They are always the final product"),
+ makeQ("What is a common first step in improving a website?","Identifying user needs and problems","Deleting all website content","Ignoring the website's purpose","Removing all navigation"),
+ makeQ("What does user feedback help designers decide?","Which parts of the website need improvement","Which passwords should be shared","Which computers should be removed","Which users should be ignored"),
+ makeQ("What is the purpose of prioritizing improvements?","Focusing on the most important problems first","Making every change randomly","Avoiding important issues","Removing all website goals"),
+ makeQ("What is a design revision?","A change made to improve an existing design","A permanent ban on updates","A type of website advertisement","A method for deleting user feedback"),
+ makeQ("What is the relationship between evaluation and improvement?","Evaluation identifies issues that guide improvement","They are unrelated activities","Improvement must happen without evaluation","Evaluation always prevents changes"),
+ makeQ("What can happen after a website is improved?","It can be tested again to check the changes","It must never be reviewed again","All previous results become useless","Users can no longer access it"),
+ makeQ("Which sequence best represents an iterative process?","Plan, design, test, evaluate, improve, and repeat","Publish, ignore, delete, and stop","Test, delete, abandon, and restart randomly","Design once, publish, and never review"),
+ makeQ("Why should improvements be based on evidence?","Evidence helps designers make informed decisions","Guessing is always more accurate","Evidence prevents user research","Changes should never have a reason"),
+ makeQ("What is continuous improvement?","Making ongoing changes to improve quality over time","Making only one change ever","Removing all evaluation activities","Keeping every problem unchanged"),
+ makeQ("What should designers consider when making changes?","User needs, evaluation results, and website goals","Only personal preferences","Only the number of website colors","Only the designer's computer"),
+ makeQ("What is the main goal of the iterative improvement process?","Creating a better website through repeated learning and refinement","Finishing without testing","Avoiding all feedback","Making the website harder to use")
+ ]
 }
 ];
 
-let currentLesson = -1;
-let submitted = false;
-
-function renderLessons(){
- const container = document.getElementById("lessons");
- lessons.forEach((lesson,index)=>{
-  const card = document.createElement("section");
-  card.className = "lesson-card";
-  card.innerHTML = `
-   <div class="lesson-number">LESSON ${index+1}</div>
-   <h2>${lesson.title}</h2>
-   <p>${lesson.desc}</p>
-   <button onclick="watchLesson(${index})">Watch Lessons on YouTube</button>
-   <button onclick="startQuiz(${index})">Start Quiz</button>
-   <div class="quiz-area" id="quiz-${index}"></div>
-  `;
-  container.appendChild(card);
- });
+function shuffle(array){
+ const copy=[...array];
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [copy[i],copy[j]]=[copy[j],copy[i]];
+ }
+ return copy;
 }
 
-function watchLesson(index){
- const search = encodeURIComponent(lessons[index].video + " Programming and AI 2nd Year Baccalaureate");
- window.open("https://www.youtube.com/results?search_query="+search,"_blank");
-}
+onAuthStateChanged(auth,user=>{
+ document.getElementById("loading").classList.add("hidden");
+ if(!user){
+  document.getElementById("loginNotice").classList.remove("hidden");
+  document.getElementById("main").classList.add("hidden");
+  return;
+ }
+ currentUser=user;
+ document.getElementById("loginNotice").classList.add("hidden");
+ document.getElementById("main").classList.remove("hidden");
+});
 
-function startQuiz(index){
- currentLesson = index;
- submitted = false;
- const area = document.getElementById("quiz-"+index);
- document.querySelectorAll(".quiz-area").forEach(el=>el.style.display="none");
- area.style.display="block";
- area.innerHTML = `
-  <h2>Quiz: ${lessons[index].title}</h2>
-  <p>20 Questions - Choose one answer for each question.</p>
-  <div id="questions-${index}"></div>
-  <div class="quiz-actions">
-   <button onclick="submitQuiz(${index})">Submit Answers</button>
-  </div>
-  <div class="result" id="result-${index}"></div>
- `;
- const list = document.getElementById("questions-"+index);
- const levels = ["EASY","MEDIUM","HARD","EXTREMELY HARD"];
- lessons[index].questions.forEach((q,i)=>{
-  const question = document.createElement("div");
-  question.className = "question";
-  question.id = `q-${index}-${i}`;
-  question.innerHTML = `
-   <div class="question-level">${levels[Math.floor(i/5)]} - QUESTION ${i+1}</div>
-   <h3>${i+1}. ${q[0]}</h3>
-   ${q[1].map((option,j)=>`
-    <label class="option" id="opt-${index}-${i}-${j}">
-     <input type="radio" name="answer-${index}-${i}" value="${j}">
-     ${String.fromCharCode(65+j)}. ${option}
-    </label>
-   `).join("")}
-   <div class="explanation" id="exp-${index}-${i}"></div>
-  `;
-  list.appendChild(question);
- });
- area.scrollIntoView({behavior:"smooth",block:"start"});
-}
+window.startQuiz=function(index){
+ currentLesson=index;
+ submitted=false;
 
-function submitQuiz(index){
- if(submitted && currentLesson===index) return;
- const lesson = lessons[index];
- let score = 0;
- let answered = 0;
+ currentQuestions=shuffle(lessons[index].questions)
+  .slice(0,10)
+  .map(item=>({...item,options:shuffle(item.options)}));
 
- lesson.questions.forEach((q,i)=>{
-  const selected = document.querySelector(`input[name="answer-${index}-${i}"]:checked`);
-  const correct = q[2];
-  const explanation = document.getElementById(`exp-${index}-${i}`);
-  if(selected) answered++;
-  const chosen = selected ? Number(selected.value) : -1;
+ document.getElementById("quizTitle").textContent=lessons[index].name;
+ document.getElementById("quizDescription").textContent=
+  "Choose one answer for each question. You have 10 questions.";
+ document.getElementById("resultArea").innerHTML="";
 
-  if(chosen===correct) score++;
+ const area=document.getElementById("questions");
+ area.innerHTML="";
 
-  q[1].forEach((option,j)=>{
-   const label = document.getElementById(`opt-${index}-${i}-${j}`);
-   const input = label.querySelector("input");
-   input.disabled = true;
+ currentQuestions.forEach((q,i)=>{
+  const div=document.createElement("div");
+  div.className="question";
 
-   if(j===correct) label.classList.add("correct");
-   else if(j===chosen) label.classList.add("wrong");
+  const p=document.createElement("p");
+  p.textContent=(i+1)+". "+q.question;
+  div.appendChild(p);
+
+  q.options.forEach(option=>{
+   const label=document.createElement("label");
+   label.className="option";
+
+   const radio=document.createElement("input");
+   radio.type="radio";
+   radio.name="question"+i;
+   radio.value=option;
+
+   label.appendChild(radio);
+   label.appendChild(document.createTextNode(option));
+   div.appendChild(label);
   });
 
-  const status = chosen===correct
-   ? "<strong style='color:#27834A'>Correct!</strong>"
-   : chosen===-1
-    ? "<strong style='color:#C74747'>Not answered.</strong>"
-    : "<strong style='color:#C74747'>Incorrect.</strong>";
-
-  explanation.innerHTML = `
-   <p>${status} Correct answer: <strong>${String.fromCharCode(65+correct)}. ${q[1][correct]}</strong></p>
-   <hr>
-   ${q[1].map((option,j)=>`
-    <p><strong>${String.fromCharCode(65+j)}. ${option}:</strong>
-    ${q[3][j]}</p>
-   `).join("")}
-  `;
-  explanation.style.display="block";
+  area.appendChild(div);
  });
 
- const result = document.getElementById("result-"+index);
- result.style.display="block";
- result.innerHTML = `
-  <h2>Your Result</h2>
-  <h1>${score} / 20</h1>
-  <p>Answered: ${answered} / 20</p>
-  <p>${score>=18?"Excellent work!":score>=14?"Very good! Keep practicing.":score>=10?"Good effort! Review the explanations.":"Keep learning and try again!"}</p>
-  <button onclick="startQuiz(${index})">Try Again</button>
- `;
- submitted = true;
- result.scrollIntoView({behavior:"smooth",block:"center"});
-}
+ document.getElementById("quizArea").classList.remove("hidden");
+ document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
+};
 
-renderLessons();
+window.closeQuiz=function(){
+ document.getElementById("quizArea").classList.add("hidden");
+ document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
+};
+
+window.submitQuiz=async function(){
+ if(submitted)return;
+
+ let score=0;
+ let unanswered=0;
+
+ currentQuestions.forEach((q,i)=>{
+  const selected=document.querySelector(
+   'input[name="question'+i+'"]:checked'
+  );
+
+  if(!selected)unanswered++;
+  else if(selected.value===q.correct)score++;
+ });
+
+ if(unanswered>0){
+  alert("Please answer all questions before submitting.");
+  return;
+ }
+
+ submitted=true;
+
+ const total=currentQuestions.length;
+ const percentage=Math.round((score/total)*100);
+ const resultArea=document.getElementById("resultArea");
+
+ resultArea.innerHTML=
+  '<div class="result"><h2>Your Result</h2>'+
+  '<h3>'+score+' / '+total+'</h3>'+
+  '<p>Percentage: '+percentage+'%</p>'+
+  '<p id="saveStatus">Saving your result...</p></div>';
+
+ document.querySelectorAll("#questions input").forEach(input=>{
+  input.disabled=true;
+ });
+
+ try{
+  await addDoc(
+   collection(db,"users",currentUser.uid,"quizResults"),
+   {
+    unit:"Unit Four",
+    lesson:lessons[currentLesson].name,
+    score:score,
+    totalQuestions:total,
+    percentage:percentage,
+    submittedAt:serverTimestamp()
+   }
+  );
+
+  document.getElementById("saveStatus").textContent=
+   "Your result was successfully saved.";
+ }catch(error){
+  console.error(error);
+  document.getElementById("saveStatus").textContent=
+   "Your result could not be saved. Please check your connection and try again.";
+ }
+};
 </script>
 </body>
 </html>
